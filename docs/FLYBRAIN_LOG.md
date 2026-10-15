@@ -25,3 +25,14 @@ Run: `python scripts/flybrain/part1_build.py` → `test_runs/flybrain/part1_buil
     neurons 9,862,789 (38.55 %), from neurons with no clear transmitter 301,565
     (1.18 %, weight 0). By synapse count: 60.77 % excitatory, 38.38 % inhibitory.
   - Neurons: 104,951 excitatory, 59,649 inhibitory, 2,100 unclear.
+
+## Part 2: public sensor data (15 October 2026)
+
+Run: `python scripts/flybrain/part2_data.py` → `test_runs/flybrain/part2_data.json`;
+clean copies in `data/public/clean/`. No random seeds (deterministic).
+
+- All three sources downloaded without blocking (Mendeley public API, Zenodo
+  via curl; Zenodo refused Python's default client with HTTP 403, curl worked).
+  Checksums match the published SHA-256 (Mendeley) and MD5 (Zenodo).
+- Clean rows: radish (device DVC-E08CFE365C50) 21,359; jute 5,235; grapevine
+  1,511 days. Data cards and rules: [FLYBRAIN_DATA.md](FLYBRAIN_DATA.md).
