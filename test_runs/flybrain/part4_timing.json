@@ -1,0 +1,54 @@
+{
+ "timing": {
+  "real_mapping_A": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 500,
+    "readout": "two_step",
+    "score": "distance"
+   },
+   "readings": 256,
+   "batch": 128,
+   "seconds": 23.8,
+   "seconds_per_reading": 0.0929
+  },
+  "real_mapping_B": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 1500,
+    "readout": "two_step",
+    "score": "zscore"
+   },
+   "readings": 256,
+   "batch": 128,
+   "seconds": 93.0,
+   "seconds_per_reading": 0.3633
+  }
+ },
+ "seconds_per_reading_all_16_graph_runs": 4.4608,
+ "full_test_estimates": {
+  "radish": {
+   "test_rows": 6408,
+   "injected": 240,
+   "readings": 6648,
+   "estimated_hours_all_16_graph_runs": 8.24,
+   "use_sample": true
+  },
+  "jute": {
+   "test_rows": 1571,
+   "injected": 240,
+   "readings": 1811,
+   "estimated_hours_all_16_graph_runs": 2.24,
+   "use_sample": false
+  },
+  "grapevine": {
+   "test_rows": 454,
+   "injected": 180,
+   "readings": 634,
+   "estimated_hours_all_16_graph_runs": 0.79,
+   "use_sample": false
+  }
+ },
+ "limit_hours": 4.0,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

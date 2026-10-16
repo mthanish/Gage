@@ -1,0 +1,248 @@
+radish_syn A0 rate 2.0: simulated 460 in 11s
+radish_syn A0 rate 4.0: simulated 460 in 13s
+radish_syn A0 rate 8.0: simulated 460 in 14s
+radish_syn A1 rate 2.0: simulated 460 in 13s
+radish_syn A1 rate 4.0: simulated 460 in 15s
+radish_syn A1 rate 8.0: simulated 460 in 15s
+radish_syn A2 rate 2.0: simulated 460 in 11s
+radish_syn A2 rate 4.0: simulated 460 in 13s
+radish_syn A2 rate 8.0: simulated 460 in 14s
+radish_syn A3 rate 2.0: simulated 460 in 11s
+radish_syn A3 rate 4.0: simulated 460 in 14s
+radish_syn A3 rate 8.0: simulated 460 in 15s
+radish_syn A4 rate 2.0: simulated 460 in 10s
+radish_syn A4 rate 4.0: simulated 460 in 12s
+radish_syn A4 rate 8.0: simulated 460 in 14s
+radish_syn live7 rate 2.0: simulated 460 in 11s
+radish_syn live7 rate 4.0: simulated 460 in 12s
+radish_syn live7 rate 8.0: simulated 460 in 13s
+radish_real A0 rate 2.0: simulated 460 in 219s
+radish_real A0 rate 4.0: simulated 460 in 222s
+radish_real A0 rate 8.0: simulated 460 in 224s
+radish_real A1 rate 2.0: simulated 460 in 255s
+radish_real A1 rate 4.0: simulated 460 in 306s
+radish_real A1 rate 8.0: simulated 460 in 294s
+radish_real A2 rate 2.0: simulated 460 in 207s
+radish_real A2 rate 4.0: simulated 460 in 226s
+radish_real A2 rate 8.0: simulated 460 in 234s
+radish_real A3 rate 2.0: simulated 460 in 258s
+radish_real A3 rate 4.0: simulated 460 in 295s
+radish_real A3 rate 8.0: simulated 460 in 349s
+radish_real A4 rate 2.0: simulated 460 in 203s
+radish_real A4 rate 4.0: simulated 460 in 211s
+radish_real A4 rate 8.0: simulated 460 in 250s
+radish_real B rate 2.0: simulated 460 in 277s
+radish_real B rate 4.0: simulated 460 in 279s
+radish_real B rate 8.0: simulated 460 in 281s
+{
+ "sizes": {
+  "baseline": 150,
+  "validation_normal": 150,
+  "validation_anomalies": {
+   "spike": 40,
+   "drift": 40,
+   "stuck": 40,
+   "impossible": 40
+  },
+  "injections_value_unchanged": {
+   "spike": 0,
+   "drift": 0,
+   "stuck": 8,
+   "impossible": 0
+  }
+ },
+ "live_setting_on_validation": {
+  "A0/synthetic": 0.8294,
+  "A1/synthetic": 0.8244,
+  "A2/synthetic": 0.824,
+  "A3/synthetic": 0.8299,
+  "A4/synthetic": 0.8266,
+  "live7/synthetic": 0.8293,
+  "A0/real": 0.7621,
+  "A1/real": 0.699,
+  "A2/real": 0.544,
+  "A3/real": 0.7456,
+  "A4/real": 0.7344,
+  "B/real": 0.7751
+ },
+ "synthetic_mapping_A": {
+  "rate_scale": 8.0,
+  "steps": 3000,
+  "readout": "two_step",
+  "score": "mahalanobis_0.5",
+  "validation_auroc_mean": 0.8518,
+  "validation_auroc_per_mapping": [
+   0.8517,
+   0.852,
+   0.8515,
+   0.8526,
+   0.851
+  ],
+  "runner_up": [
+   {
+    "setting": [
+     8.0,
+     3000,
+     "all",
+     "mahalanobis_0.5"
+    ],
+    "auroc_mean": 0.8518
+   },
+   {
+    "setting": [
+     8.0,
+     1500,
+     "two_step",
+     "mahalanobis_0.5"
+    ],
+    "auroc_mean": 0.85
+   },
+   {
+    "setting": [
+     8.0,
+     1500,
+     "all",
+     "mahalanobis_0.5"
+    ],
+    "auroc_mean": 0.85
+   },
+   {
+    "setting": [
+     4.0,
+     3000,
+     "two_step",
+     "mahalanobis_0.9"
+    ],
+    "auroc_mean": 0.85
+   },
+   {
+    "setting": [
+     4.0,
+     3000,
+     "all",
+     "mahalanobis_0.9"
+    ],
+    "auroc_mean": 0.85
+   }
+  ]
+ },
+ "real_mapping_A": {
+  "rate_scale": 8.0,
+  "steps": 500,
+  "readout": "two_step",
+  "score": "distance",
+  "validation_auroc_mean": 0.8146,
+  "validation_auroc_per_mapping": [
+   0.7936,
+   0.824,
+   0.8205,
+   0.809,
+   0.8258
+  ],
+  "runner_up": [
+   {
+    "setting": [
+     8.0,
+     500,
+     "all",
+     "distance"
+    ],
+    "auroc_mean": 0.8145
+   },
+   {
+    "setting": [
+     2.0,
+     500,
+     "two_step",
+     "mahalanobis_0.5"
+    ],
+    "auroc_mean": 0.8125
+   },
+   {
+    "setting": [
+     2.0,
+     500,
+     "all",
+     "mahalanobis_0.5"
+    ],
+    "auroc_mean": 0.8125
+   },
+   {
+    "setting": [
+     2.0,
+     500,
+     "two_step",
+     "mahalanobis_0.1"
+    ],
+    "auroc_mean": 0.8104
+   },
+   {
+    "setting": [
+     2.0,
+     500,
+     "all",
+     "mahalanobis_0.1"
+    ],
+    "auroc_mean": 0.8104
+   }
+  ]
+ },
+ "real_mapping_B": {
+  "rate_scale": 8.0,
+  "steps": 1500,
+  "readout": "two_step",
+  "score": "zscore",
+  "validation_auroc_mean": 0.8393,
+  "validation_auroc_per_mapping": [
+   0.8393
+  ],
+  "runner_up": [
+   {
+    "setting": [
+     8.0,
+     1500,
+     "all",
+     "zscore"
+    ],
+    "auroc_mean": 0.8387
+   },
+   {
+    "setting": [
+     4.0,
+     1500,
+     "two_step",
+     "mahalanobis_0.9"
+    ],
+    "auroc_mean": 0.8298
+   },
+   {
+    "setting": [
+     4.0,
+     1500,
+     "all",
+     "mahalanobis_0.9"
+    ],
+    "auroc_mean": 0.8291
+   },
+   {
+    "setting": [
+     4.0,
+     1500,
+     "two_step",
+     "mahalanobis_0.5"
+    ],
+    "auroc_mean": 0.8281
+   },
+   {
+    "setting": [
+     4.0,
+     1500,
+     "two_step",
+     "mahalanobis_0.1"
+    ],
+    "auroc_mean": 0.8277
+   }
+  ]
+ }
+}
+EXIT:0

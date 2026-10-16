@@ -1,0 +1,35 @@
+{
+ "graph_load_seconds": 0.8,
+ "liftorch_seconds_per_reading": 2.97,
+ "batch_B1_seconds": 3.2,
+ "same_drive_seed_comparison": {
+  "steps": 1500,
+  "total_spikes_liftorch": 2085,
+  "total_spikes_batch": 2085,
+  "neurons_firing_liftorch": 696,
+  "neurons_firing_batch": 696,
+  "neurons_with_identical_count": 166700,
+  "neurons": 166700,
+  "max_abs_count_difference": 0
+ },
+ "batch_timing_1500_steps": {
+  "16": {
+   "seconds": 5.25,
+   "seconds_per_reading": 0.3284,
+   "all_rows_equal_B1": true,
+   "gpu_peak_GiB": 0.36
+  },
+  "64": {
+   "seconds": 14.04,
+   "seconds_per_reading": 0.2194,
+   "all_rows_equal_B1": true,
+   "gpu_peak_GiB": 0.57
+  },
+  "128": {
+   "seconds": 26.37,
+   "seconds_per_reading": 0.206,
+   "all_rows_equal_B1": true,
+   "gpu_peak_GiB": 0.85
+  }
+ }
+}

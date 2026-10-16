@@ -60,3 +60,43 @@ mapping B soil channel 0.
 - **Two-step readout** (inputs plus everything one or two synapses downstream):
   mapping A 142,050–152,277 neurons (almost the whole graph), mapping B 136,339
   with soil, 42,783 for the two-channel grapevine data.
+
+## Part 4: settings chosen on radish validation (15-16 October 2026)
+
+Runs (in order): `part4_engine_check.py` → `part4_engine_check.json`;
+`part4_tune.py` → `part4_grid.json`, `part4_choice.json`, `part4_stdout.txt`;
+`part4_timing.py` → `part4_timing.json`; `part4_gage_check.py` → `part4_gage_check.json`.
+Seeds: baseline sample 0, validation sample 1, validation injection 11, Poisson
+999 for every reading, mapping seeds as Part 3, live encoder seed 7.
+
+- **Engine:** `scripts/flybrain/fbsim.py` runs flycns's LIF step for many readings
+  at once on the GPU, with flycns's own counter-based Poisson events. Same
+  drive and seed as flycns's `LIFTorch`: identical spike counts on all 166,700
+  neurons (2,085 spikes each). 1500 steps: `LIFTorch` 2.97 s per reading,
+  batched 0.206 s per reading at batch 128.
+- **Data:** radish validation slice only. 150 baseline readings, 150 validation
+  normal readings, 40 injected anomalies of each of 4 types (8 of the 40 stuck
+  injections equal the true value).
+- **Grid:** input rate scale 2 / 4 / 8 (x50 Hz per unit), length 500 / 1500 /
+  3000 steps (one 3000-step run, counts read at each length), readout all
+  neurons / two-step, score distance / per-neuron z (spread floored at one
+  spike per run) / Mahalanobis with shrinkage 0.1, 0.5, 0.9.
+- **Chosen, mapping A** (mean validation AUROC over seeds 0-4): rate 8, 500
+  steps, two-step readout, distance; AUROC 0.8146 (per seed 0.7936, 0.824,
+  0.8205, 0.809, 0.8258).
+- **Chosen, mapping B:** rate 8, 1500 steps, two-step readout, z-score; AUROC
+  0.8393. **B is better on validation**, so the Part 5 controls and Gage use B.
+- **The old live setting** (rate 4, 1500 steps, RMS z with a 1e-6 floor) on the
+  real graph, same validation set: AUROC 0.544-0.7621 for mapping A seeds,
+  0.7751 for B.
+- **GPU time, chosen settings:** mapping A 0.0929 s, mapping B 0.3633 s per
+  reading (batch 128, RTX 3050). Scoring the full test slices with all 16 graph
+  runs of Part 5 would take radish 8.24 h, jute 2.24 h, grapevine 0.79 h:
+  radish uses a fixed stratified sample of 300 normal test readings, the
+  others the full slice.
+- **Gage reading 534** (bench test, not a real farm; reported only, never used
+  to choose settings). Farm 1 now has 634 readings, 183 clean, 165 clean normal;
+  live procedure (40 baseline, 60 held-out, p99 threshold). Flagged by mapping A
+  seeds 0, 1, 2, 4; not by A3 (2114.5 vs threshold 3911.3) or B (1.087 vs
+  1.239). Reading 299 was itself in the baseline/held-out sample, so its
+  "normal" result is not independent.

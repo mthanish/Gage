@@ -3,6 +3,27 @@
 Things that are not finished, or that need someone with access, a decision or
 hardware. Each says what was seen and where the evidence is.
 
+## From the real-connectome FlyBrain pass (branch flybrain-real, October 2026)
+
+### The task instructions arrived in two pieces (resolved)
+- The first message stopped in the middle of Part 5; the rest (Parts 5-7) came
+  later and replaces the stop-gap comparison set noted here earlier. Part 5 now
+  compares, on the same readings: the real graph with mappings A and B; a random
+  graph with the same neuron and connection counts (5 seeds); the real graph
+  with links shuffled so every neuron keeps its number of links (5 seeds); a
+  z-score baseline and IsolationForest. Metrics: AUROC, AUPRC, recall at 1 %
+  false alarms, overall and per anomaly type, mean and spread over seeds, and
+  a Wilcoxon signed-rank test of the real graph against each control.
+  Results: docs/FLYBRAIN_RESULTS.md.
+- Reading 534 (farm 1) came from the old bench test, not a real farm. It is
+  scored and reported, but never used to choose settings.
+
+### Radish dataset: two of the four described files are not public
+- Mendeley lists only "Raw Dataset of Radish Microgreens.csv" and "Radish
+  Microgreens Training Dataset.csv" for https://data.mendeley.com/datasets/3cppktpvwj
+  (version 1); the evaluation and labelled files the description mentions are
+  not in the file list. Not needed here (own split, own injected anomalies).
+
 ## From the finishing pass (October 2026)
 
 ### Q8 acceptance note conflicts with today's date

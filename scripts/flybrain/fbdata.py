@@ -169,6 +169,7 @@ def inject(slice_df: pd.DataFrame, channels, norm: Norm, n_per_type: int, window
             i = int(rng.choice(pos_all[pos_all >= 2 * window])) if kind == "stuck" else int(rng.choice(pos_all))
             x = {ch: float(slice_df.at[i, ch]) for ch in channels}
             ch = channels[int(rng.integers(len(channels)))]
+            original = x[ch]
             sign = 1.0 if rng.random() < 0.5 else -1.0
             if kind == "spike":
                 x[ch] += sign * 6 * norm.std[ch]
@@ -184,5 +185,5 @@ def inject(slice_df: pd.DataFrame, channels, norm: Norm, n_per_type: int, window
                 lo, hi = LIMITS[c2]
                 x[c2] = float(min(max(x[c2], lo), hi))
             out.append({"kind": kind, "row": i, "channel": ch if kind != "impossible" else "soil+humidity",
-                        **x})
+                        "unchanged": kind != "impossible" and x[ch] == original, **x})
     return out
