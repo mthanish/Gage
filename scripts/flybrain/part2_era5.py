@@ -1,7 +1,9 @@
 """Part 2 for ERA5-Land: convert, clean and profile the three Karnataka sites.
 
     python scripts/flybrain/part2_era5.py
-Needs data/public/era5_land/<site>.<zip|csv> (scripts/flybrain/era5_download.py).
+Needs data/public/era5_land/era5_land_karnataka.csv (the combined, already converted
+file) or per-site downloads data/public/era5_land/<site>.<zip|csv>
+(scripts/flybrain/era5_download.py).
 Writes data/public/clean/era5_<site>.csv and test_runs/flybrain/part2_era5.json.
 """
 import hashlib
@@ -18,8 +20,9 @@ def main():
     (fbdata.PUB / "clean").mkdir(parents=True, exist_ok=True)
     for name, loader in fbdata.era5_available().items():
         site = name.removeprefix("era5_")
-        src = sorted((fbdata.PUB / "era5_land").glob(f"{site}.*"))[0]
-        raw = fbdata.era5_raw(site)
+        per_site = fbdata._per_site_file(site)
+        src = per_site or fbdata.ERA5_COMBINED
+        raw = fbdata.era5_raw(site) if per_site else fbdata.era5_combined(site)
         df, counts = loader()
         dt = raw.t.diff().dt.total_seconds()
         sp = fbdata.split(df)

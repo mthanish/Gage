@@ -162,6 +162,28 @@ function flyBrainCard(fb) {
       <p class="muted" style="margin:4px 0 0;font-size:13px">A statistical flag, not a diagnosis${esc(rows)}</p></div>`;
 }
 
+// Stuck-sensor rule: shown on its own, never mixed into the FlyBrain score.
+function stuckSensorCard(st) {
+  if (!st || !st.nodes) return "";
+  const multi = st.nodes.length > 1;
+  let body;
+  if (!st.nodes.length) body = `<p style="margin:6px 0 0">No sensor readings yet.</p>`;
+  else if (st.any_stuck) {
+    body = st.stuck.map((c) => {
+      const run = `${c.run_is_at_least ? "at least " : ""}${c.run}`;
+      const where = multi ? ` (node ${esc(c.node_id)})` : "";
+      return `<div class="alert"><span class="ic">${icon("warning")}</span><div style="flex:1">
+        <div class="sev">${esc(c.label)}${where}: same value ${esc(run)} readings in a row</div>
+        <div class="msg">${esc(String(c.value))}${esc(c.unit)} since ${esc(ago(c.since))}. A stuck sensor does this, but so does a value that genuinely isn't changing (soil moisture often holds steady for hours). Check the sensor if it still doesn't move after watering or a change in weather.</div></div></div>`;
+    }).join("");
+  } else {
+    body = `<p style="margin:6px 0 0">No stuck sensor: no channel repeated the same value ${esc(String(st.run_length))} readings in a row.</p>`;
+  }
+  return `<div class="section-title">Stuck sensor check</div>
+    <div class="card flat"><div class="calc-title">Repeated readings</div>${body}
+      <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(st.rule)} A simple rule, separate from FlyBrain.</p></div>`;
+}
+
 function clientHealth(o, alerts = []) {
   let s = 100;
   if (o.soil_moisture != null && o.soil_moisture < TH.soilMin) s -= 20;
@@ -281,6 +303,7 @@ VIEWS.home = async () => {
   const resolved = recentAlerts.filter((a) => a.resolved).slice(0, 3);
   const nodes = await cachedGet(`/farms/${state.farmId}/nodes`).catch(() => state.nodes);
   const fb = await cachedGet(`/farm/${state.farmId}/anomaly`).catch(() => null);
+  const stuck = await cachedGet(`/farm/${state.farmId}/stuck-sensors`).catch(() => null);
   state.lastSummary = s; state.node = nodes[0] || state.node;
   const nh = state.node?.health || {};
   const snap = s.sensor_snapshot || {}, o = s.latest_observation || {};
@@ -329,6 +352,8 @@ VIEWS.home = async () => {
       <div class="sensor m-batt"><div class="top"><span class="ic">${icon("battery")}</span></div><span class="v">${nh.battery != null ? fmt(nh.battery) + "<small>%</small>" : "—"}</span><span class="l">Node battery</span></div>
       ${o.gps_lat != null ? `<div class="sensor wide"><div class="top"><span class="ic">${icon("pin")}</span></div><span class="v word">${(+o.gps_lat).toFixed(4)}, ${(+o.gps_long).toFixed(4)}</span><span class="l">Last capture location</span></div>` : ""}
     </div>
+
+    ${stuckSensorCard(stuck)}
 
     ${flyBrainCard(fb)}
 

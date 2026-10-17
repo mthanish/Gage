@@ -18,26 +18,75 @@ hardware. Each says what was seen and where the evidence is.
 - Reading 534 (farm 1) came from the old bench test, not a real farm. It is
   scored and reported, but never used to choose settings.
 
-### ERA5-Land download needs a Copernicus CDS key (blocked)
-- Requested: ERA5-Land hourly time series (reanalysis-era5-land-timeseries, doi
-  10.24381/ee82e357, CC-BY) for Mandya 12.52 N 76.90 E, Belagavi 15.85 N 74.50 E,
-  Mudhol 16.33 N 75.28 E, 2015-2025: 2 m temperature, 2 m dewpoint, volumetric
-  soil water layer 1.
-- On 16 October 2026 there was no `~/.cdsapirc` on this machine
-  (C:\Users\MOHAMMED ZAID\.cdsapirc), none under D:\Zaids Work, and no CDSAPI_*
-  environment variables. scripts/flybrain/era5_download.py stopped with
-  "Missing/incomplete configuration file".
-- To finish: put the key file at C:\Users\MOHAMMED ZAID\.cdsapirc (two lines,
-  `url: https://cds.climate.copernicus.eu/api` and `key: <your key>`), accept the
-  dataset licence once on the CDS website, then run in order:
-  `python scripts/flybrain/era5_download.py`,
-  `python scripts/flybrain/part2_era5.py`,
-  `python scripts/flybrain/part5_eval.py` (cached results are reused; the ERA5
-  sites are added with the Part 4 settings, nothing tuned on them).
-- Until then the default reference baseline (FLYBRAIN_REFERENCE=karnataka_era5)
-  cannot be built: a farm without 2000 clean readings over 14 days gets no
-  FlyBrain score, and the API and dashboard say the Karnataka reference data is
-  missing. FLYBRAIN_REFERENCE=radish uses the radish reference meanwhile.
+### ERA5-Land data: on disk, reference baseline built (resolved); evaluation still to run
+- The download was blocked on 16 October (no Copernicus CDS key). On 17 October
+  the data arrived already converted, as one file:
+  data/public/era5_land/era5_land_karnataka.csv (+ _DATA_CARD.md): Mandya,
+  Belagavi, Mudhol, hourly 2015-2025, 96,432 hours each, in C and %. It is
+  gitignored (the `data/` rule) and not committed. No CDS key is needed any more.
+- scripts/flybrain/fbdata.py reads the combined file (per-site downloads still
+  work if they ever appear); `python scripts/flybrain/part2_era5.py` cleaned it
+  with the usual rules: nothing dropped, 96,432 rows per site
+  (test_runs/flybrain/part2_era5.json), written to data/public/clean/era5_<site>.csv.
+- **The reference baseline itself is not fitted yet.** The files the live service
+  reads for FLYBRAIN_REFERENCE=karnataka_era5 now exist, so nothing is "missing"
+  any more; the first farm that needs the reference triggers the fit (150 baseline
+  + 150 validation readings on the real graph, then cached in
+  data/flybrain_reference/). The end-to-end check on 17 October
+  (`FLYBRAIN_REFERENCE=karnataka_era5 python scripts/flybrain/part6_api_check.py
+  part8_era5_reference_check.json`) stopped with **"CUDA error: out of memory"**:
+  the 6 GB RTX 3050 was already held by four other FlyBrain workers that this
+  pass did not start (a Gage server on port 8091 started 15:35, and three
+  orphaned workers started 15:28-15:32, their parent processes gone). Each
+  loads the 25.6 M-connection graph. Evidence: the check's server log
+  (CUDA OOM in the reference fit) and part8_era5_reference_check.json.
+- To finish: stop those processes (or reboot), then rerun the command above and
+  `python -m pytest tests/test_flybrain_real.py -s`. Not done on the CPU instead:
+  the CPU engine has never been checked against the GPU engines (only GPU vs GPU,
+  part4_engine_check.json), and the reference cache key doesn't include the
+  engine, so a CPU-fitted reference would be reused silently by the GPU server.
+- **Still open: the Part 5 evaluation on the three sites has not been run.**
+  `python scripts/flybrain/part5_eval.py` would add them with the Part 4 settings
+  (nothing tuned on them). It runs 16 graph variants (mapping A x 5 seeds,
+  mapping B, random x 5, shuffled x 5), and for long series uses its 300-reading
+  test sample. Estimate, not measured: about 840 simulated readings per site
+  (150 baseline + 150 validation + 300 test + 240 injected) x 16 runs x 0.36 s on
+  the RTX 3050 = about 1.3 GPU hours per site, about 4 for all three. Until it runs
+  there are no ERA5 results in FLYBRAIN_RESULTS.md.
+- Caveat for the reference: ERA5-Land is model reanalysis on a ~9 km grid, not a
+  field sensor. Its soil moisture is volumetric water content, not the ESP32
+  probe's calibrated percentage (data card note 1); each channel is normalised to
+  its own baseline range, so the score is relative, but a farm's first scores are
+  against a smoother, irrigation-blind picture of the region.
+
+### Stuck-sensor rule: 12 in a row is too short for slow channels (decision needed)
+- Added as asked (backend/services/stuck_sensor.py, GET /farm/{id}/stuck-sensors,
+  its own dashboard card): a channel is flagged when its latest 12 readings are
+  exactly equal. It catches simulated stuck faults that last at least 12 readings
+  (60/60 on radish, jute and the ERA5 sites; 0/60 on daily grapevine, whose
+  7-reading faults are too short). Evidence: test_runs/flybrain/part8_stuck_rule.json.
+- But normal readings repeat far more often than that on this hardware, because
+  values arrive rounded (soil moisture in whole percent) and change slowly. Share
+  of normal readings the rule would flag:
+
+  | Data | temperature | humidity | soil moisture |
+  |---|---|---|---|
+  | Gage's own node (demo-node-1, 634 readings) | 18.5 % | 0.6 % | 51.4 % |
+  | radish (same ESP32 + DHT22 + capacitive probe) | 11.9 % | 0.0 % | 65.5 % |
+  | ERA5 Mandya / Belagavi / Mudhol | 0 % | 0 % | 6.3 / 3.6 / 12.8 % |
+  | jute (10-second readings) | 0 % | 0 % | 0 % |
+
+  On 17 October the rule flags demo-node-1's soil moisture right now.
+- Run length needed to stay under 1 % false flags
+  (test_runs/flybrain/part8_stuck_run_lengths.json): humidity 12 everywhere;
+  temperature 46 (Gage node) / 38 (radish); soil moisture 157 (Gage node) /
+  496 (radish) / 22-197 (ERA5). A repeat count can't tell a stuck soil probe from
+  soil that isn't changing.
+- Until decided, the card says "same value N readings in a row" and that a value
+  that genuinely isn't changing does the same, rather than "sensor broken".
+  Options: per-channel lengths (e.g. humidity 12, temperature ~50, soil moisture
+  by time, not count), or flag soil moisture only if it doesn't move after an
+  event that must move it (irrigation, rain).
 
 ### Set FLYBRAIN_EXCLUDE_BEFORE when the node goes into a field
 - The ESP32 node has never been installed in a real field (confirmed 16 October

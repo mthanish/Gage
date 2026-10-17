@@ -1,0 +1,269 @@
+{
+ "rule": "same value 12 readings in a row",
+ "datasets": {
+  "radish": {
+   "median_interval_seconds": 65.482,
+   "channels": [
+    "temperature",
+    "humidity",
+    "soil_moisture"
+   ],
+   "false_flags_on_normal_data": {
+    "temperature": {
+     "readings": 21359,
+     "flagged_share": 0.11864,
+     "flagged_runs": 321,
+     "longest_run": 84,
+     "distinct_values": 97
+    },
+    "humidity": {
+     "readings": 21359,
+     "flagged_share": 9e-05,
+     "flagged_runs": 1,
+     "longest_run": 13,
+     "distinct_values": 389
+    },
+    "soil_moisture": {
+     "readings": 21359,
+     "flagged_share": 0.65532,
+     "flagged_runs": 284,
+     "longest_run": 585,
+     "distinct_values": 60
+    }
+   },
+   "simulated_stuck_faults": {
+    "faults": 60,
+    "fault_length_readings": 60,
+    "flagged_by_the_end": 60,
+    "detection_rate": 1.0,
+    "readings_until_flagged_median": 10.0,
+    "time_until_flagged_median_hours": 0.18
+   }
+  },
+  "jute": {
+   "median_interval_seconds": 10.0,
+   "channels": [
+    "temperature",
+    "humidity",
+    "soil_moisture"
+   ],
+   "false_flags_on_normal_data": {
+    "temperature": {
+     "readings": 5235,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 2,
+     "distinct_values": 1535
+    },
+    "humidity": {
+     "readings": 5235,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 2,
+     "distinct_values": 2550
+    },
+    "soil_moisture": {
+     "readings": 5235,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 2,
+     "distinct_values": 2874
+    }
+   },
+   "simulated_stuck_faults": {
+    "faults": 60,
+    "fault_length_readings": 360,
+    "flagged_by_the_end": 60,
+    "detection_rate": 1.0,
+    "readings_until_flagged_median": 12.0,
+    "time_until_flagged_median_hours": 0.03
+   }
+  },
+  "grapevine": {
+   "median_interval_seconds": 86400.0,
+   "channels": [
+    "temperature",
+    "humidity"
+   ],
+   "false_flags_on_normal_data": {
+    "temperature": {
+     "readings": 1297,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 1,
+     "distinct_values": 1296
+    },
+    "humidity": {
+     "readings": 1297,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 1,
+     "distinct_values": 1295
+    }
+   },
+   "simulated_stuck_faults": {
+    "faults": 60,
+    "fault_length_readings": 7,
+    "flagged_by_the_end": 0,
+    "detection_rate": 0.0,
+    "readings_until_flagged_median": null,
+    "time_until_flagged_median_hours": null
+   }
+  },
+  "era5_mandya": {
+   "median_interval_seconds": 3600.0,
+   "channels": [
+    "temperature",
+    "humidity",
+    "soil_moisture"
+   ],
+   "false_flags_on_normal_data": {
+    "temperature": {
+     "readings": 96432,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 3,
+     "distinct_values": 2483
+    },
+    "humidity": {
+     "readings": 96432,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 5,
+     "distinct_values": 915
+    },
+    "soil_moisture": {
+     "readings": 96432,
+     "flagged_share": 0.06331,
+     "flagged_runs": 540,
+     "longest_run": 290,
+     "distinct_values": 3110
+    }
+   },
+   "simulated_stuck_faults": {
+    "faults": 60,
+    "fault_length_readings": 24,
+    "flagged_by_the_end": 60,
+    "detection_rate": 1.0,
+    "readings_until_flagged_median": 12.0,
+    "time_until_flagged_median_hours": 12.0
+   }
+  },
+  "era5_belagavi": {
+   "median_interval_seconds": 3600.0,
+   "channels": [
+    "temperature",
+    "humidity",
+    "soil_moisture"
+   ],
+   "false_flags_on_normal_data": {
+    "temperature": {
+     "readings": 96432,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 5,
+     "distinct_values": 2429
+    },
+    "humidity": {
+     "readings": 96432,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 7,
+     "distinct_values": 881
+    },
+    "soil_moisture": {
+     "readings": 96432,
+     "flagged_share": 0.03572,
+     "flagged_runs": 507,
+     "longest_run": 123,
+     "distinct_values": 3024
+    }
+   },
+   "simulated_stuck_faults": {
+    "faults": 60,
+    "fault_length_readings": 24,
+    "flagged_by_the_end": 60,
+    "detection_rate": 1.0,
+    "readings_until_flagged_median": 12.0,
+    "time_until_flagged_median_hours": 12.0
+   }
+  },
+  "era5_mudhol": {
+   "median_interval_seconds": 3600.0,
+   "channels": [
+    "temperature",
+    "humidity",
+    "soil_moisture"
+   ],
+   "false_flags_on_normal_data": {
+    "temperature": {
+     "readings": 96432,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 3,
+     "distinct_values": 2720
+    },
+    "humidity": {
+     "readings": 96432,
+     "flagged_share": 0.0,
+     "flagged_runs": 0,
+     "longest_run": 4,
+     "distinct_values": 925
+    },
+    "soil_moisture": {
+     "readings": 96432,
+     "flagged_share": 0.1283,
+     "flagged_runs": 809,
+     "longest_run": 509,
+     "distinct_values": 2689
+    }
+   },
+   "simulated_stuck_faults": {
+    "faults": 60,
+    "fault_length_readings": 24,
+    "flagged_by_the_end": 60,
+    "detection_rate": 1.0,
+    "readings_until_flagged_median": 12.0,
+    "time_until_flagged_median_hours": 12.0
+   }
+  }
+ },
+ "gage_node_readings": {
+  "note": "bench-test readings before 2026-10-01; never a real field",
+  "nodes": {
+   "demo-node-1": {
+    "readings": 634,
+    "from": "2026-07-26 10:58:32.475384",
+    "to": "2026-10-06 16:01:23.308829",
+    "per_channel": {
+     "temperature": {
+      "readings": 634,
+      "flagged_share": 0.18454,
+      "flagged_runs": 12,
+      "longest_run": 51,
+      "distinct_values": 47
+     },
+     "humidity": {
+      "readings": 634,
+      "flagged_share": 0.00631,
+      "flagged_runs": 2,
+      "longest_run": 13,
+      "distinct_values": 159
+     },
+     "soil_moisture": {
+      "readings": 634,
+      "flagged_share": 0.5142,
+      "flagged_runs": 8,
+      "longest_run": 162,
+      "distinct_values": 53
+     }
+    },
+    "flagged_now": {
+     "temperature": false,
+     "humidity": false,
+     "soil_moisture": true
+    }
+   }
+  }
+ }
+}

@@ -130,15 +130,42 @@ what a threshold fixed on validation data does on the test slice; a value of
 0.000 recall (IsolationForest on radish) means its validation threshold sat
 above every injected anomaly.
 
-## Sugarcane region dataset (ERA5-Land, Karnataka): not run
+## Sugarcane region dataset (ERA5-Land, Karnataka): data in, evaluation not run
 
-ERA5-Land hourly reanalysis for Mandya, Belagavi and Mudhol (2015-2025) was
-requested as a fourth dataset. It was **not downloaded**: no Copernicus CDS key
-exists on this machine, and `scripts/flybrain/era5_download.py` stopped with
-"Missing/incomplete configuration file". The download, the conversions and the
-evaluation hook are ready (FLYBRAIN_DATA.md section d, OPEN_ITEMS.md). Once the
-key is in place, `part5_eval.py` adds the three sites with the Part 4 settings
-and nothing tuned on them. There are no results for it yet.
+ERA5-Land hourly reanalysis for Mandya, Belagavi and Mudhol (2015-2025) could not
+be downloaded on 16 October (no Copernicus CDS key). On 17 October it arrived
+already converted as one file, `data/public/era5_land/era5_land_karnataka.csv`
+(gitignored, with its data card). `scripts/flybrain/fbdata.py` now reads it, and
+`part2_era5.py` cleaned it with the usual rules: 96,432 hourly rows per site,
+nothing dropped by any rule (`test_runs/flybrain/part2_era5.json`).
+
+**There are still no FlyBrain results for these sites:** `part5_eval.py` has not
+been run on them (an estimated ~4 GPU hours for the 16 graph runs; OPEN_ITEMS.md).
+ERA5-Land is model reanalysis on a ~9 km grid, not a field sensor, so it would
+test the methods on smooth regional weather rather than on sensor faults.
+
+## Stuck sensors: a rule, outside FlyBrain
+
+Every method above scores one reading at a time, and none tells a stuck reading
+from a normal one (stuck AUROC 0.49-0.56). A stuck sensor shows only in the
+sequence, so Gage now has a separate rule (`backend/services/stuck_sensor.py`,
+`GET /farm/{id}/stuck-sensors`, its own dashboard card): a channel is flagged when
+its latest **12 readings are exactly equal**. Measured with
+`scripts/flybrain/part8_stuck_rule.py` (`test_runs/flybrain/part8_stuck_rule.json`):
+
+- **Simulated stuck faults** (one channel held for one event window, as in Part
+  5): flagged 60/60 on radish, jute and the three ERA5 sites; 0/60 on grapevine,
+  whose faults last 7 daily readings, shorter than the rule needs.
+- **False flags on normal readings** are the problem. The rule would flag soil
+  moisture at 51.4 % of Gage's own node readings and 65.5 % of the radish ESP32
+  data (whole-percent values that change slowly), and temperature at 18.5 % and
+  11.9 %. Humidity: 0.6 % and 0.0 %. ERA5: soil moisture 3.6-12.8 %, the rest 0 %.
+  Jute (10-second readings): 0 % everywhere.
+- To stay under 1 % false flags a run would have to be 12 for humidity, about
+  40-50 for temperature, and 157 (Gage node) to 496 (radish) for soil moisture
+  (`part8_stuck_run_lengths.json`): a repeat count can't tell a stuck soil probe
+  from soil that isn't changing. The length per channel is an open decision; until
+  then the dashboard says "same value N readings in a row", not "sensor broken".
 
 ## What Gage does live now
 
@@ -149,16 +176,20 @@ and nothing tuned on them. There are no results for it yet.
   most one reading per farm is scored every 5 minutes, on a background thread.
 - Baseline: the farm's own clean normal readings once there are 2000 over 14
   days; until then a reference baseline. The default reference is the Karnataka
-  ERA5-Land one, which **does not exist yet** (see above), so until the CDS key
-  is added, a new farm gets no FlyBrain score and the status says why;
-  `FLYBRAIN_REFERENCE=radish` uses the radish reference meanwhile. Bench-test
-  readings (before 2026-10-01) never enter a farm baseline.
+  ERA5-Land one. Its cleaned data now exists (see above), but the reference has
+  **not been fitted yet**: the first attempt on 17 October stopped with a CUDA
+  out-of-memory error because other FlyBrain workers held the GPU
+  (OPEN_ITEMS.md). Until it is fitted, a new farm's first scoring attempt runs the
+  fit; `FLYBRAIN_REFERENCE=radish` uses the radish reference. Bench-test readings
+  (before 2026-10-01) never enter a farm baseline.
 - Alerts are allowed: mapping B reached AUROC 0.8328 on the radish test set,
   above the 0.7 bar (`FLYBRAIN_RADISH_TEST_AUROC=0.8328`).
 - The API (`GET /farm/{id}/anomaly`) and the dashboard card show the graph, the
   mapping, the baseline source in words, the threshold, the last score and
   whether alerts are on and why (`test_runs/flybrain/part6_api_check.json`).
-- Tested (radish reference, `test_runs/flybrain/part6_tests.json`): a median
+- Tested (radish reference, `test_runs/flybrain/part6_tests_radish.json`; a copy of
+  the Part 6 `part6_tests.json`, which the tests overwrite under the default
+  reference): a median
   normal reading scored 0.1814 vs threshold 0.2335 (not flagged); the same
   reading with a 6-SD temperature spike scored 0.2786 (flagged, alert raised);
   sensor uploads during a full baseline fit and scoring: 336 uploads, all HTTP
@@ -177,10 +208,12 @@ and nothing tuned on them. There are no results for it yet.
   no method detected well. Field data from deployed Gage nodes with logged
   faults would be the right test.
 - **Temporal methods.** Stuck sensors and slow drifts need history; every method
-  here scores single readings. A fair paper would add sequence baselines.
+  here scores single readings. A fair paper would add sequence baselines. (Gage
+  now has a plain repeat-count rule for stuck sensors; see above for its false
+  flags.)
 - **More seeds, more datasets, confidence intervals per dataset.** Five seeds
   per control; three datasets; radish test normals were a 300-reading sample.
-  The ERA5-Land sugarcane sites are still to come.
+  The ERA5-Land sugarcane sites have data but no evaluation yet.
 - **Ablations:** readout, score function and input rate interact; Part 4 chose
   them on one validation slice. A paper should show sensitivity.
 - **The random-graph control is not perfectly matched:** keeping each neuron's

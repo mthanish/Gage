@@ -142,14 +142,46 @@ def era5_raw(site: str) -> pd.DataFrame:
     return merged.sort_values("t").reset_index(drop=True)
 
 
+# The already-converted combined file (all three sites, one row per place and hour;
+# see era5_land_karnataka_DATA_CARD.md). Columns are in C and %, so no unit
+# conversion: temperature_c, humidity_pct (Magnus, capped at 100), soil_moisture_pct.
+ERA5_COMBINED = PUB / "era5_land" / "era5_land_karnataka.csv"
+
+
+def _per_site_file(site: str) -> Path | None:
+    found = sorted((PUB / "era5_land").glob(f"{site}.*")) if (PUB / "era5_land").is_dir() else []
+    return found[0] if found else None
+
+
+def era5_combined(site: str) -> pd.DataFrame:
+    """One site's rows from the combined converted file: t, temperature, humidity,
+    soil_moisture. Times are UTC, as in the file."""
+    raw = pd.read_csv(ERA5_COMBINED, usecols=["timestamp_utc", "place", "temperature_c",
+                                              "humidity_pct", "soil_moisture_pct"])
+    raw = raw[raw.place.str.lower() == site].sort_values("timestamp_utc")
+    return pd.DataFrame({"t": pd.to_datetime(raw.timestamp_utc), "temperature": raw.temperature_c,
+                         "humidity": raw.humidity_pct, "soil_moisture": raw.soil_moisture_pct}
+                        ).reset_index(drop=True)
+
+
 def load_era5(site: str) -> tuple[pd.DataFrame, dict]:
-    """ERA5-Land model reanalysis for one site: temperature K -> C, relative
-    humidity from temperature and dewpoint, soil water m3/m3 -> % (x100)."""
-    raw = era5_raw(site)
-    c = {"rows_raw": len(raw), "missing_values": {k: int(v) for k, v in raw.isna().sum().items() if v}}
-    t_c = raw.t2m - 273.15
-    df = pd.DataFrame({"t": raw.t, "temperature": t_c, "humidity": relative_humidity(t_c, raw.d2m - 273.15),
-                       "soil_moisture": raw.swvl1 * 100.0, "event": 0})
+    """ERA5-Land model reanalysis for one site, cleaned with the same rules as every
+    other dataset (R3-R5). From a per-site download (era5_download.py): temperature
+    K -> C, relative humidity from temperature and dewpoint, soil water m3/m3 -> %.
+    Otherwise from the combined converted file, whose columns are already C and %."""
+    per_site = _per_site_file(site)
+    if per_site is not None:
+        raw = era5_raw(site)
+        c = {"source": per_site.name, "rows_raw": len(raw),
+             "missing_values": {k: int(v) for k, v in raw.isna().sum().items() if v}}
+        t_c = raw.t2m - 273.15
+        df = pd.DataFrame({"t": raw.t, "temperature": t_c, "humidity": relative_humidity(t_c, raw.d2m - 273.15),
+                           "soil_moisture": raw.swvl1 * 100.0, "event": 0})
+        return _clean(df, CHANNELS, c), c
+    df = era5_combined(site)
+    c = {"source": ERA5_COMBINED.name, "rows_raw": len(df),
+         "missing_values": {k: int(v) for k, v in df.isna().sum().items() if v}}
+    df["event"] = 0
     return _clean(df, CHANNELS, c), c
 
 
@@ -157,9 +189,17 @@ for _s in ERA5_SITES:
     EVENT_WINDOW[f"era5_{_s}"] = 24      # drift / stuck length: 1 day of hourly readings
 
 
+def _era5_sites_in_combined() -> set[str]:
+    if not ERA5_COMBINED.is_file():
+        return set()
+    places = pd.read_csv(ERA5_COMBINED, usecols=["place"]).place.str.lower().unique()
+    return {p for p in places if p in ERA5_SITES}
+
+
 def era5_available() -> dict:
+    combined = _era5_sites_in_combined()
     return {f"era5_{s}": (lambda s=s: load_era5(s)) for s in ERA5_SITES
-            if (PUB / "era5_land").is_dir() and any((PUB / "era5_land").glob(f"{s}.*"))}
+            if _per_site_file(s) is not None or s in combined}
 
 
 LOADERS = {"radish": load_radish, "jute": load_jute, "grapevine": load_grapevine}

@@ -1,0 +1,87 @@
+{
+ "radish": {
+  "temperature": {
+   "run_for_under_1pct": 38,
+   "run_for_under_0.1pct": 69,
+   "share_at_12": 11.86
+  },
+  "humidity": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.01
+  },
+  "soil_moisture": {
+   "run_for_under_1pct": 496,
+   "run_for_under_0.1pct": 567,
+   "share_at_12": 65.53
+  }
+ },
+ "era5_mandya": {
+  "temperature": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.0
+  },
+  "humidity": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.0
+  },
+  "soil_moisture": {
+   "run_for_under_1pct": 56,
+   "run_for_under_0.1pct": 195,
+   "share_at_12": 6.33
+  }
+ },
+ "era5_belagavi": {
+  "temperature": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.0
+  },
+  "humidity": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.0
+  },
+  "soil_moisture": {
+   "run_for_under_1pct": 22,
+   "run_for_under_0.1pct": 90,
+   "share_at_12": 3.57
+  }
+ },
+ "era5_mudhol": {
+  "temperature": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.0
+  },
+  "humidity": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 12,
+   "share_at_12": 0.0
+  },
+  "soil_moisture": {
+   "run_for_under_1pct": 197,
+   "run_for_under_0.1pct": 414,
+   "share_at_12": 12.83
+  }
+ },
+ "gage_node": {
+  "temperature": {
+   "run_for_under_1pct": 46,
+   "run_for_under_0.1pct": 52,
+   "share_at_12": 18.45
+  },
+  "humidity": {
+   "run_for_under_1pct": 12,
+   "run_for_under_0.1pct": 14,
+   "share_at_12": 0.63
+  },
+  "soil_moisture": {
+   "run_for_under_1pct": 157,
+   "run_for_under_0.1pct": 163,
+   "share_at_12": 51.42
+  }
+ }
+}

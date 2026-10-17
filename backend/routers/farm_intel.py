@@ -18,7 +18,7 @@ from backend.schemas import (
     SensorSnapshot,
     TrendOut,
 )
-from backend.services import anomaly, farm_context, health_score
+from backend.services import anomaly, farm_context, health_score, stuck_sensor
 
 router = APIRouter(prefix="/farm", tags=["farm-intelligence"])
 
@@ -92,6 +92,18 @@ def farm_anomaly(
     MaleCNS connectome), this farm's calibrated threshold, and the latest score."""
     farm = owned_farm(db, farmer, farm_id)
     return anomaly.status(db, farm.id)
+
+
+@router.get("/{farm_id}/stuck-sensors")
+def farm_stuck_sensors(
+    farm_id: int,
+    farmer: Farmer = Depends(get_current_farmer),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Stuck-sensor rule (separate from FlyBrain): per node and channel, whether the
+    latest readings repeat the exact same value STUCK_RUN times in a row."""
+    farm = owned_farm(db, farmer, farm_id)
+    return stuck_sensor.status(db, farm.id)
 
 
 @router.get("/{farm_id}/health", response_model=HealthOut)

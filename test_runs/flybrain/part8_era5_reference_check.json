@@ -1,0 +1,42 @@
+{
+ "dashboard_page_status": 200,
+ "upload_status": 200,
+ "scores_stored": 0,
+ "flybrain_reference": "karnataka_era5",
+ "anomaly_endpoint": {
+  "enabled": true,
+  "configured_graph": "malecns",
+  "graph": null,
+  "graph_description": "no baseline fitted yet",
+  "mapping": "B",
+  "mapping_description": "temperature -> the fly's thermosensory neurons, humidity -> its hygrosensory neurons, soil moisture -> 20 fixed random neurons (no fly equivalent)",
+  "settings": {
+   "rate_scale": 8.0,
+   "sim_steps": 1500,
+   "readout": "two_step",
+   "score": "zscore"
+  },
+  "baseline_source": null,
+  "baseline_source_description": "FlyBrain could not be fitted: AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+  "reference_baseline_configured": "Karnataka sugarcane-region reference baseline: ERA5-Land model reanalysis for Mandya, Belagavi and Mudhol, 2015-2025 (computed climate data, not field sensors)",
+  "alerts": {
+   "enabled": true,
+   "reason": "alerts on: the real graph reached AUROC 0.833 on the radish test set (at least 0.70)"
+  },
+  "data": {
+   "history": 1,
+   "clean": 1,
+   "excluded": 0,
+   "all_zero": 0,
+   "soil_zero_runs": 0,
+   "bench_test_excluded": 0,
+   "normal": 1,
+   "normal_days": 0.0,
+   "fitted": false,
+   "reason": "FlyBrain could not be fitted: AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+  },
+  "baseline": null,
+  "latest": null,
+  "note": "The sensor-to-neuron encoding is a design choice, not a biologically validated mapping; scores are relative to the baseline in use (this farm's own history, or the configured reference baseline until the farm has enough)."
+ }
+}

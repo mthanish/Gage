@@ -57,9 +57,11 @@ def main():
         srv.wait(timeout=30)
         log.close()
     out = {"dashboard_page_status": page.status_code, "upload_status": up.status_code,
-           "scores_stored": n, "anomaly_endpoint": status}
-    (ROOT / "test_runs/flybrain/part6_api_check.json").write_text(json.dumps(out, indent=1, default=str),
-                                                                  encoding="utf-8")
+           "scores_stored": n, "flybrain_reference": os.environ.get("FLYBRAIN_REFERENCE", "(default)"),
+           "anomaly_endpoint": status}
+    # Optional first argument: output file name (default keeps the Part 6 evidence path).
+    name = sys.argv[1] if len(sys.argv) > 1 else "part6_api_check.json"
+    (ROOT / "test_runs/flybrain" / name).write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(json.dumps(out, indent=1, default=str))
 
 
