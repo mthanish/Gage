@@ -100,3 +100,51 @@ Seeds: baseline sample 0, validation sample 1, validation injection 11, Poisson
   seeds 0, 1, 2, 4; not by A3 (2114.5 vs threshold 3911.3) or B (1.087 vs
   1.239). Reading 299 was itself in the baseline/held-out sample, so its
   "normal" result is not independent.
+
+## Part 5: fair evaluation on the test slices (16-17 October 2026)
+
+Run: `python scripts/flybrain/part5_eval.py` → `test_runs/flybrain/part5_results.json`,
+`scores_<dataset>_{test,validation}.csv` (every raw score), `figures/`; log
+`part5_run.log` (earlier attempts `part5_run_attempt1-3.log`, `part5_stdout.txt`).
+Seeds: baseline sample 0, validation sample 1, test sample 2, test injection 12,
+IsolationForest 0, control graphs 0-4, Poisson 999. Settings: Part 4, unchanged.
+
+- **Sizes:** radish 150 baseline, 150 validation, 300 sampled normal test readings
+  (of 6,408; full slice estimated 8.24 h), 60 injected per type (14 of the 60
+  stuck injections equal the true value). Jute: full test slice, 1,571 normal,
+  60 per type. Grapevine: 379 normal test days, 75 real mildew-event days, 60
+  per type for spike, drift, stuck (no soil channel, so no impossible type).
+- **Controls** use mapping B (the validation winner) at its setting. Random
+  graph: same 166,700 neurons and 25,582,938 connections, random endpoints, each
+  neuron's real sign kept, real synapse counts shuffled. Its total signed weight
+  differs from the real graph (9,296,637 vs 7,645,777 for seed 0) because
+  out-degrees change. Shuffled graph: connection targets permuted; every
+  neuron's in- and out-degree and outgoing weights unchanged (checked).
+- **Engine change during Part 5:** spike deliveries are split into pieces of at
+  most 4,000,000 connections per GPU call. With pieces of 5,000 the batched
+  engine still equals flycns's LIFTorch on all 166,700 neurons (116,164 spikes;
+  `part5_engine_fix_check.json`).
+- **Interruptions (no result lost; every simulation is cached):** (1) restarted
+  as a detached process on request; (2) the laptop slept 15:04-18:03 on 16
+  October and was slow while idle: the same 60 jute stuck readings took
+  11,584 s then and 14.2 s when rerun awake (`part5_engine_fix_check.json`); the
+  script now asks Windows not to idle-sleep; (3) a Modern Standby transition
+  and power-source change at 19:04 sent the console Ctrl+C: restarted with
+  pythonw and no console; (4) the laptop was shut down for heat: a 2-minute
+  pause after each simulated control run and a GPU guard (pause above 87 C until
+  80 C) were added. The guard never triggered; the GPU read 75 C at 14:54 on 17
+  October.
+
+Results, injected anomalies, AUROC (mean, sd over 5 seeds where seeded):
+
+| Dataset | real A | real B | random | shuffled | z-score | IsolationForest |
+|---|---|---|---|---|---|---|
+| radish | 0.8551 (0.0131) | 0.8328 | 0.8538 (0.0015) | 0.8447 (0.0053) | 0.8579 | 0.8347 |
+| jute | 0.7541 (0.0483) | 0.7841 | 0.6800 (0.0057) | 0.6702 (0.011) | 0.8028 | 0.7564 |
+| grapevine | 0.7669 (0.0297) | 0.7828 | 0.7639 (0.0034) | 0.7919 (0.0057) | 0.7996 | 0.7976 |
+
+Wilcoxon signed-rank, two-sided, 60 paired AUROCs (3 datasets x anomaly types or
+real events x 5 seeds): real B vs random p = 0.0026 (median difference +0.0234;
+real higher in 35, control in 20, 5 ties); real B vs shuffled p = 0.1359
+(+0.0078; 33 / 22 / 5); real B vs real A p = 0.6509 (-0.0015; 24 / 31 / 5).
+Full tables: docs/FLYBRAIN_RESULTS.md.

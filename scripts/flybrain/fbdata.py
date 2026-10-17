@@ -103,6 +103,65 @@ def load_grapevine() -> tuple[pd.DataFrame, dict]:
     return out, c
 
 
+ERA5_SITES = ("mandya", "belagavi", "mudhol")
+_ERA5_NAMES = {"t2m": ("t2m", "2m_temperature"), "d2m": ("d2m", "2m_dewpoint_temperature"),
+               "swvl1": ("swvl1", "volumetric_soil_water_layer_1")}
+
+
+def relative_humidity(t_c, td_c):
+    """Relative humidity (%) from temperature and dewpoint (C), Magnus form with
+    Alduchov & Eskridge (1996) constants: 100 exp(a Td/(b+Td)) / exp(a T/(b+T))."""
+    a, b = 17.625, 243.04
+    return 100.0 * np.exp(a * td_c / (b + td_c)) / np.exp(a * t_c / (b + t_c))
+
+
+def _era5_frames(path: Path) -> list[pd.DataFrame]:
+    import io
+    import zipfile
+
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as z:
+            return [pd.read_csv(io.BytesIO(z.read(n))) for n in z.namelist() if n.lower().endswith(".csv")]
+    return [pd.read_csv(path)]
+
+
+def era5_raw(site: str) -> pd.DataFrame:
+    """The downloaded file(s) for one site merged on time: t, t2m, d2m (K), swvl1 (m3/m3)."""
+    path = sorted((PUB / "era5_land").glob(f"{site}.*"))[0]
+    merged = None
+    for f in _era5_frames(path):
+        tcol = next(c for c in f.columns if c.lower() in ("valid_time", "time", "date"))
+        keep = {tcol: "t"}
+        for short, names in _ERA5_NAMES.items():
+            col = next((c for c in f.columns if c.lower() in names), None)
+            if col is not None:
+                keep[col] = short
+        f = f[list(keep)].rename(columns=keep)
+        f["t"] = pd.to_datetime(f.t)
+        merged = f if merged is None else merged.merge(f, on="t", how="outer")
+    return merged.sort_values("t").reset_index(drop=True)
+
+
+def load_era5(site: str) -> tuple[pd.DataFrame, dict]:
+    """ERA5-Land model reanalysis for one site: temperature K -> C, relative
+    humidity from temperature and dewpoint, soil water m3/m3 -> % (x100)."""
+    raw = era5_raw(site)
+    c = {"rows_raw": len(raw), "missing_values": {k: int(v) for k, v in raw.isna().sum().items() if v}}
+    t_c = raw.t2m - 273.15
+    df = pd.DataFrame({"t": raw.t, "temperature": t_c, "humidity": relative_humidity(t_c, raw.d2m - 273.15),
+                       "soil_moisture": raw.swvl1 * 100.0, "event": 0})
+    return _clean(df, CHANNELS, c), c
+
+
+for _s in ERA5_SITES:
+    EVENT_WINDOW[f"era5_{_s}"] = 24      # drift / stuck length: 1 day of hourly readings
+
+
+def era5_available() -> dict:
+    return {f"era5_{s}": (lambda s=s: load_era5(s)) for s in ERA5_SITES
+            if (PUB / "era5_land").is_dir() and any((PUB / "era5_land").glob(f"{s}.*"))}
+
+
 LOADERS = {"radish": load_radish, "jute": load_jute, "grapevine": load_grapevine}
 
 

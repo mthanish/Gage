@@ -114,6 +114,33 @@ def encode(mapping: dict, channels, readings: list[dict], rate_scale: float):
     return act, rates
 
 
+HOT_C, COOL_C = 87, 80
+
+
+def gpu_temperature() -> int | None:
+    import subprocess
+
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=10,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+        return int(out.split()[0])
+    except Exception:
+        return None
+
+
+def cool_down() -> None:
+    """Above HOT_C, wait (60 s at a time) until the GPU is back to COOL_C. Results are unaffected."""
+    t = gpu_temperature()
+    if t is None or t <= HOT_C:
+        return
+    print(f"GPU at {t} C (> {HOT_C} C): pausing until {COOL_C} C", flush=True)
+    while t is not None and t > COOL_C:
+        time.sleep(60)
+        t = gpu_temperature()
+    print(f"GPU at {t} C: resuming", flush=True)
+
+
 def simulate(kind: str, mapping: dict, channels, readings: list[dict], rate_scale: float,
              tag: str, checkpoints=CHECKPOINTS) -> list[sp.csr_matrix]:
     """Spike counts (one sparse readings x neurons matrix per checkpoint)."""
@@ -131,6 +158,7 @@ def simulate(kind: str, mapping: dict, channels, readings: list[dict], rate_scal
     t0 = time.time()
     batch = BATCH if kind == "real" else 2048      # the 2,000-neuron graph is bound by per-step overhead
     for s in range(0, len(readings), batch):
+        cool_down()
         c = eng.run(act, rates[s:s + batch], SIM_SEED, list(checkpoints))
         for i in range(len(checkpoints)):
             parts[i].append(sp.csr_matrix(c[i]))

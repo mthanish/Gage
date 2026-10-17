@@ -1,0 +1,98 @@
+radish real_A0 2s
+radish real_A1 3s
+radish real_A2 3s
+radish real_A3 4s
+radish real_A4 4s
+radish real_B 5s
+radish random0 35s
+radish random1 62s
+radish random2 89s
+radish random3 117s
+radish random4 145s
+radish shuffled0 148s
+radish shuffled1 152s
+radish shuffled2 157s
+radish shuffled3 162s
+radish shuffled4 167s
+jute real_A0 1s
+jute real_A1 2s
+jute real_A2 2s
+jute real_A3 3s
+jute real_A4 4s
+jute real_B 6s
+jute random0 51s
+jute random1 85s
+jute random2 115s
+jute random3 153s
+jute random4 186s
+jute shuffled0 192s
+jute shuffled1 199s
+jute shuffled2 205s
+jute shuffled3 211s
+jute shuffled4 217s
+grapevine real_A0 1s
+grapevine real_A1 2s
+grapevine real_A2 2s
+grapevine real_A3 3s
+grapevine real_A4 4s
+grapevine real_B 255s
+grapevine random0 482s
+grapevine random1 828s
+grapevine random2 1169s
+grapevine random3 1505s
+grapevine random4 1850s
+grapevine shuffled0 2176s
+grapevine shuffled1 2503s
+grapevine shuffled2 2834s
+grapevine shuffled3 3159s
+grapevine shuffled4 3481s
+== radish {'baseline': 150, 'validation_normal': 150, 'test_normal': 300, 'test_normal_is_sample': True, 'test_normal_available': 6408, 'test_real_events': 0, 'test_injected': {'spike': 60, 'drift': 60, 'stuck': 60, 'impossible': 60}, 'injections_value_unchanged': {'spike': 0, 'drift': 0, 'stuck': 14, 'impossible': 0}}
+  real_A             AUROC 0.855 sd 0.0131 AUPRC 0.883 R@1%FA 0.611
+  real_B             AUROC 0.833 sd None AUPRC 0.858 R@1%FA 0.525
+  random             AUROC 0.854 sd 0.0015 AUPRC 0.875 R@1%FA 0.522
+  shuffled           AUROC 0.845 sd 0.0053 AUPRC 0.870 R@1%FA 0.563
+  zscore             AUROC 0.858 sd None AUPRC 0.883 R@1%FA 0.596
+  isolation_forest   AUROC 0.835 sd None AUPRC 0.857 R@1%FA 0.483
+== jute {'baseline': 150, 'validation_normal': 150, 'test_normal': 1571, 'test_normal_is_sample': False, 'test_normal_available': 1571, 'test_real_events': 0, 'test_injected': {'spike': 60, 'drift': 60, 'stuck': 60, 'impossible': 60}, 'injections_value_unchanged': {'spike': 0, 'drift': 0, 'stuck': 0, 'impossible': 0}}
+  real_A             AUROC 0.754 sd 0.0483 AUPRC 0.473 R@1%FA 0.205
+  real_B             AUROC 0.784 sd None AUPRC 0.621 R@1%FA 0.458
+  random             AUROC 0.680 sd 0.0057 AUPRC 0.272 R@1%FA 0.071
+  shuffled           AUROC 0.670 sd 0.011 AUPRC 0.312 R@1%FA 0.117
+  zscore             AUROC 0.803 sd None AUPRC 0.674 R@1%FA 0.521
+  isolation_forest   AUROC 0.756 sd None AUPRC 0.449 R@1%FA 0.192
+== grapevine {'baseline': 150, 'validation_normal': 150, 'test_normal': 379, 'test_normal_is_sample': False, 'test_normal_available': 379, 'test_real_events': 75, 'test_injected': {'spike': 60, 'drift': 60, 'stuck': 60, 'impossible': 0}, 'injections_value_unchanged': {'spike': 0, 'drift': 0, 'stuck': 0, 'impossible': 0}}
+  real_A             AUROC 0.767 sd 0.0297 AUPRC 0.690 R@1%FA 0.236
+  real_B             AUROC 0.783 sd None AUPRC 0.751 R@1%FA 0.406
+  random             AUROC 0.764 sd 0.0034 AUPRC 0.699 R@1%FA 0.329
+  shuffled           AUROC 0.792 sd 0.0057 AUPRC 0.734 R@1%FA 0.303
+  zscore             AUROC 0.800 sd None AUPRC 0.770 R@1%FA 0.378
+  isolation_forest   AUROC 0.798 sd None AUPRC 0.784 R@1%FA 0.478
+{
+ "real_B_vs_random": {
+  "pairs": 60,
+  "statistic": 410.0,
+  "p_value": 0.0025589906819187473,
+  "median_difference_real_minus_control": 0.0234,
+  "real_higher_in": 35,
+  "control_higher_in": 20,
+  "ties": 5
+ },
+ "real_B_vs_shuffled": {
+  "pairs": 60,
+  "statistic": 592.0,
+  "p_value": 0.13585962379320027,
+  "median_difference_real_minus_control": 0.0078,
+  "real_higher_in": 33,
+  "control_higher_in": 22,
+  "ties": 5
+ },
+ "real_B_vs_real_A": {
+  "pairs": 60,
+  "statistic": 716.0,
+  "p_value": 0.6509494514582461,
+  "median_difference_real_minus_control": -0.0015,
+  "real_higher_in": 24,
+  "control_higher_in": 31,
+  "ties": 5
+ }
+}
