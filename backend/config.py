@@ -95,9 +95,37 @@ class Settings(BaseSettings):
     flybrain_graph: str = "synthetic"          # synthetic | malecns (needs a compiled connectome)
     # Simulation engine: auto (GPU for the real graph when CUDA is present) | numpy | torch.
     flybrain_engine: str = "auto"
-    flybrain_raw_dir: str = "./models/malecns/raw"
-    flybrain_compiled_dir: str = "./models/malecns/compiled"
+    flybrain_raw_dir: str = "./data/malecns_raw"
+    flybrain_compiled_dir: str = "./data/malecns_compiled"
     flybrain_sim_steps: int = 1500
+    # Real-graph settings, chosen on radish validation data (docs/FLYBRAIN_RESULTS.md,
+    # test_runs/flybrain/part4_choice.json). Mapping "B" = the fly's thermo/hygrosensory
+    # neurons; "A<seed>" = 20 random neurons per channel.
+    flybrain_mapping: str = "B"
+    flybrain_rate_scale: float = 8.0           # Hz per unit of normalised value, x50
+    flybrain_readout: str = "two_step"         # all | two_step (inputs + 2 synapses downstream)
+    flybrain_score: str = "zscore"             # zscore | distance
+    # Baseline: the farm's own clean normal readings once there are enough of them,
+    # else a reference baseline from public data:
+    #   karnataka_era5  ERA5-Land model reanalysis (not field sensors) at three Karnataka
+    #                   sugarcane areas: Mandya, Belagavi, Mudhol (scripts/flybrain/era5_download.py)
+    #   radish          ESP32 + DHT22 + capacitive probe on radish microgreens (Indonesia)
+    flybrain_farm_min_rows: int = 2000
+    flybrain_farm_min_days: int = 14
+    flybrain_live_baseline_size: int = 150
+    flybrain_live_validation_size: int = 150
+    flybrain_reference: str = "karnataka_era5"
+    flybrain_reference_era5_csvs: str = ("./data/public/clean/era5_mandya.csv,./data/public/clean/era5_belagavi.csv,"
+                                         "./data/public/clean/era5_mudhol.csv")
+    flybrain_reference_csv: str = "./data/public/clean/radish.csv"
+    flybrain_reference_cache_dir: str = "./data/flybrain_reference"
+    # Readings before this time are the old bench test, never a farm baseline.
+    flybrain_exclude_before: str = "2026-10-01"
+    # Alerts only if the real graph reached this AUROC on the radish test set
+    # (flybrain_radish_test_auroc, from test_runs/flybrain/part5_results.json);
+    # otherwise scores are shown as information only.
+    flybrain_alert_min_auroc: float = 0.7
+    flybrain_radish_test_auroc: float | None = None
     flybrain_baseline_size: int = 40           # normal readings that define the baseline
     flybrain_heldout_size: int = 60            # other normal readings, scored to calibrate
     flybrain_threshold_percentile: float = 99.0

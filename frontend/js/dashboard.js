@@ -142,13 +142,23 @@ function flyBrainCard(fb) {
   if (!fb || !fb.enabled) return "";
   const L = fb.latest, d = fb.data;
   let line;
-  if (L) line = `${L.is_anomalous ? "Unusual pattern" : "Normal pattern"} · score ${(+L.score).toFixed(2)} (threshold ${(+L.threshold).toFixed(2)}) · ${ago(L.at)}`;
+  const infoOnly = fb.alerts && !fb.alerts.enabled;
+  if (L) line = `${L.is_anomalous ? (infoOnly ? "Above threshold (information only)" : "Unusual pattern") : "Normal pattern"} · score ${(+L.score).toFixed(2)} (threshold ${(+L.threshold).toFixed(2)}) · ${ago(L.at)}`;
   else if (d && !d.fitted) line = `Not scoring: ${d.reason}`;
   else line = "No reading scored yet";
   const rows = d ? ` · ${d.clean} of ${d.history} readings usable (${d.excluded} left out as sensor faults)` : "";
+  const facts = [
+    ["Graph", fb.graph_description || fb.configured_graph || "—"],
+    ["Mapping", fb.mapping_description ? `${fb.mapping} · ${fb.mapping_description}` : (fb.mapping || "—")],
+    ["Baseline", fb.baseline_source_description || "not fitted yet"],
+    ["Threshold", fb.baseline ? (+fb.baseline.threshold).toFixed(3) : (L ? (+L.threshold).toFixed(3) : "—")],
+    ["Last score", L ? `${(+L.score).toFixed(3)} · ${ago(L.at)}` : "—"],
+    ["Alerts", fb.alerts ? fb.alerts.reason : "—"],
+  ].map(([k, v]) => `<div><span class="muted">${esc(k)}:</span> ${esc(String(v))}</div>`).join("");
   return `<div class="section-title">Sensor pattern check</div>
-    <div class="card flat"><div class="calc-title">FlyBrain · ${esc(fb.graph_description || "")}</div>
+    <div class="card flat"><div class="calc-title">FlyBrain</div>
       <p style="margin:6px 0 0">${esc(line)}</p>
+      <div style="margin:6px 0 0;font-size:13px;display:grid;gap:2px">${facts}</div>
       <p class="muted" style="margin:4px 0 0;font-size:13px">A statistical flag, not a diagnosis${esc(rows)}</p></div>`;
 }
 

@@ -148,3 +148,50 @@ real events x 5 seeds): real B vs random p = 0.0026 (median difference +0.0234;
 real higher in 35, control in 20, 5 ties); real B vs shuffled p = 0.1359
 (+0.0078; 33 / 22 / 5); real B vs real A p = 0.6509 (-0.0015; 24 / 31 / 5).
 Full tables: docs/FLYBRAIN_RESULTS.md.
+
+## Part 6: FlyBrain on the real graph inside Gage (17 October 2026)
+
+Code: `backend/ai/flybrain_live.py` (worker side), `backend/ai/flybrain_batch.py`
+(engine), `backend/services/anomaly.py`, `backend/config.py`,
+`frontend/js/dashboard.js`, `.env.example`. Tests: `tests/test_flybrain_real.py`
+→ `test_runs/flybrain/part6_tests.json`; API check
+`scripts/flybrain/part6_api_check.py` → `part6_api_check.json`; regressions
+`part6_selftest.txt`, `part6_validate_pipeline.txt`, `part6_check_security.txt`.
+
+- **Graph and settings:** FLYBRAIN_GRAPH=malecns uses the real graph with mapping
+  B (the validation winner) at rate 8, 1500 steps, two-step readout, z-score.
+  Loaded once per worker process on the first scored reading, never at startup.
+  The synthetic graph stays available (FLYBRAIN_GRAPH=synthetic). No silent
+  fallback: if the real graph or the reference data is missing, nothing is
+  scored and the status says why.
+- **Baseline:** the farm's own clean normal readings once there are 2000 over
+  14 days (earlier 70 % baseline, later 30 % validation); until then a
+  reference baseline. Readings before FLYBRAIN_EXCLUDE_BEFORE=2026-10-01 (the
+  bench test) never enter a farm baseline. Normalisation uses the baseline's
+  own range; threshold = p99 of that baseline's validation scores.
+- **Reference baseline:** default FLYBRAIN_REFERENCE=karnataka_era5 (ERA5-Land,
+  not downloaded: no CDS key, see OPEN_ITEMS.md); `radish` is the other option
+  and is identical to the Part 5 radish baseline (same rows and seeds). Until
+  the ERA5 data exists, the default gives no score and says the reference data
+  is missing; all tests below ran with FLYBRAIN_REFERENCE=radish.
+- **Alerts:** FLYBRAIN_RADISH_TEST_AUROC=0.8328 (real graph, mapping B, radish
+  test, part5_results.json) is at least 0.7, so FlyBrain may raise alerts. Below
+  0.7 it would store and show scores as information only.
+- **Live score scale:** the live z-score averages over the whole readout; the
+  evaluation averaged over the neurons that fired. A constant factor per
+  baseline: rankings and AUROC are the same, the threshold numbers are not
+  (radish p99: 0.2335 live, 0.6868 in Part 5).
+- **Tests (radish reference, real graph, GPU):**
+  - median radish reading (28.5 C, 76.4 %, 78 %): score 0.1814 vs threshold
+    0.2335, not flagged; same reading with temperature +6 SD (38.21 C): 0.2786,
+    flagged, one anomaly alert opened. PASS.
+  - server with an empty reference cache, uploads every 0.25 s while FlyBrain
+    fitted (150 + 150 simulations) and scored: 336 uploads, all HTTP 200, p50
+    41.4 ms, p95 73.3 ms, max 276.0 ms; first score stored after 99.6 s. PASS.
+  - API (`GET /farm/1/anomaly`): graph, mapping and its description, settings,
+    baseline source and its description, alert mode and reason, threshold and
+    last score all present. The dashboard page loads (HTTP 200); the card was
+    not viewed in a browser (no browser in this session).
+- **Regressions:** `python -m backend.selftest` all passed (its FlyBrain check now
+  pins FLYBRAIN_GRAPH=synthetic, since .env selects the real graph);
+  `validate_pipeline.py` 24 / 24; `check_security.py` no failures.

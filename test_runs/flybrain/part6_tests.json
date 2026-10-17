@@ -1,0 +1,41 @@
+{
+ "normal_and_spike": {
+  "normal_reading": {
+   "temperature": 28.5,
+   "humidity": 76.4,
+   "soil_moisture": 78.0
+  },
+  "spike_reading": {
+   "temperature": 38.21269200451603,
+   "humidity": 76.4,
+   "soil_moisture": 78.0
+  },
+  "normal_score": 0.1814,
+  "spike_score": 0.2786,
+  "threshold": 0.2335,
+  "normal_flagged": false,
+  "spike_flagged": true,
+  "open_anomaly_alerts_after": 1,
+  "graph": "malecns_v1_no_positions",
+  "baseline_source": "reference_radish",
+  "baseline_source_description": "radish reference baseline: an ESP32 + DHT22 + capacitive soil probe on radish microgreens in Indonesia (public dataset)",
+  "mapping": "B",
+  "alerts": {
+   "enabled": true,
+   "reason": "alerts on: the real graph reached AUROC 0.833 on the radish test set (at least 0.70)"
+  },
+  "seconds": 12.0
+ },
+ "upload_latency_while_scoring": {
+  "uploads": 336,
+  "all_200": true,
+  "p50_ms": 41.4,
+  "p95_ms": 73.3,
+  "max_ms": 276.0,
+  "seconds_until_first_score": 99.6,
+  "flybrain_log": [
+   "2026-10-17 15:30:35,151 gage.flybrain INFO farm 1: FlyBrain baseline (malecns_v1_no_positions graph, mapping B, source reference_radish) from 150 readings; validation scores 0.173..0.260, threshold (p99) 0.233; alerts on: the real graph reached AUROC 0.833 on the radish test set (at least 0.70)",
+   "2026-10-17 15:30:38,068 gage.flybrain INFO farm 1 reading 1: FlyBrain score 0.177 vs 0.233 -> normal"
+  ]
+ }
+}

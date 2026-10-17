@@ -40,3 +40,23 @@ def score(graph_spec: tuple, sim_steps: int, engine: str, rates: np.ndarray, std
     det = _detector(graph_spec, sim_steps, engine)
     det._baseline_rates, det._baseline_std = rates, std
     return float(det.score(reading)["anomaly_score"])
+
+
+# Real MaleCNS graph (backend/ai/flybrain_live.py).
+def fit_live(spec: tuple, base: list[dict], val: list[dict]) -> dict:
+    from backend.ai import flybrain_live
+
+    return flybrain_live.fit(spec, base, val)
+
+
+def reference_live(spec: tuple, name: str, csv_paths: list[str], cache_dir: str, n_base: int,
+                   n_val: int) -> dict:
+    from backend.ai import flybrain_live
+
+    return flybrain_live.reference(spec, name, csv_paths, cache_dir, n_base, n_val)
+
+
+def score_live(spec: tuple, mean: np.ndarray, std: np.ndarray, reading: dict) -> float:
+    from backend.ai import flybrain_live
+
+    return flybrain_live.score(spec, mean, std, reading)
