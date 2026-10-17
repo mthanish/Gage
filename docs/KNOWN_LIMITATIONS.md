@@ -37,10 +37,16 @@ What Gage does not do well yet, stated plainly. Evidence files are in
   not a rewired graph with the same links per neuron (p = 0.136).
 - No method catches a stuck sensor from single readings, and none separates
   real grapevine mildew days well.
-- The default reference baseline (Karnataka ERA5-Land) has not been downloaded:
-  no Copernicus CDS key on this machine. Until it is, a farm with fewer than
-  2000 clean readings over 14 days gets no FlyBrain score unless
-  `FLYBRAIN_REFERENCE=radish` is set.
+- Until a farm has 2000 clean readings over 14 days, FlyBrain compares it with
+  the Karnataka ERA5-Land reference baseline: model reanalysis, not field
+  sensors, and its soil water is not on a capacitive probe's scale. Real probe
+  readings from the bench test scored above its threshold 52.02 % of the time
+  (test_runs/flybrain/part8_reference_check.json), so on a reference baseline the
+  score is information only and raises no alert.
+- The stuck-sensor check (status only) flags a value unchanged for 1 hour
+  (temperature), 30 minutes (humidity) or 12 hours (soil moisture). A stuck soil
+  probe therefore takes 12 hours to show, and a disconnected probe reading 0 is
+  left to the soil-low alert (test_runs/flybrain/part9_stuck_durations.json).
 - Each score costs about 0.36 s of GPU time (RTX 3050).
 - The earlier evaluation on farm 1 (AUROC 0.995-0.998, test_runs/part4_eval*)
   used the synthetic graph and bench-test readings; it is superseded.

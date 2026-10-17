@@ -22,7 +22,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fbdata  # noqa: E402
-from backend.services.stuck_sensor import STUCK_RUN, trailing_run  # noqa: E402
+from backend.services.stuck_sensor import trailing_run  # noqa: E402
+
+# The rule this analysis measured (12 readings in a row). Replaced by per-channel
+# time windows after it flagged 51-66 % of soil readings: part9_stuck_durations.py.
+STUCK_RUN = 12
 
 N_FAULTS = 60
 SEED = 8

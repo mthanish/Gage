@@ -113,6 +113,61 @@ def test_normal_not_flagged_and_spike_flagged():
     assert status["baseline_source"] == f"reference_{get_settings().flybrain_reference}"
     assert not s_normal.is_anomalous
     assert s_spike.is_anomalous
+    # On a reference baseline the score is shown but never alerts.
+    assert n_alerts == 0
+    assert not status["alerts"]["enabled"] and "reference baseline" in status["alerts"]["reason"]
+
+
+def test_own_baseline_turns_alerts_on():
+    """A farm with 2000+ clean normal readings over 14+ days gets its own baseline, and then
+    a 6-SD temperature spike raises an anomaly alert. Readings: the first rows of the cleaned
+    radish baseline slice that pass Gage's normal rule, re-timed every 10 minutes from
+    2026-10-01 (after the bench-test cutoff)."""
+    import csv
+
+    from backend.core.security import generate_api_key
+    from backend.database import SessionLocal, init_db
+    from backend.models import Farm, Farmer, Node, SensorReading
+    from backend.services import alerts, anomaly
+
+    init_db()
+    with (ROOT / "data/public/clean/radish.csv").open(encoding="utf-8") as f:
+        rows = sorted(csv.DictReader(f), key=lambda r: r["t"])
+    vals = [{c: float(r[c]) for c in ("temperature", "humidity", "soil_moisture")} for r in rows]
+    vals = [v for v in vals if v["humidity"] <= 85 and v["soil_moisture"] >= 20 and v["temperature"] <= 40][:2100]
+    t0 = datetime(2026, 10, 1, 12, 0)
+    sd = statistics.pstdev(v["temperature"] for v in vals)
+    with SessionLocal() as db:
+        farmer = Farmer(phone="7777777777", password_hash="x", name="Own baseline", language="en")
+        db.add(farmer)
+        db.flush()
+        farm = Farm(farmer_id=farmer.id, name="Own baseline farm", crop_type="sugarcane")
+        db.add(farm)
+        db.flush()
+        db.add(Node(id="own-node", farm_id=farm.id, api_key=generate_api_key()))
+        for i, v in enumerate(vals):
+            db.add(SensorReading(node_id="own-node", farm_id=farm.id, timestamp=t0 + timedelta(minutes=10 * i), **v))
+        last = vals[-1]
+        spike = SensorReading(node_id="own-node", farm_id=farm.id, timestamp=t0 + timedelta(minutes=10 * len(vals)),
+                              **dict(last, temperature=last["temperature"] + 6 * sd))
+        db.add(spike)
+        db.commit()
+        t = time.time()
+        s_spike = anomaly.score_reading(db, spike)
+        db.commit()
+        status = anomaly.status(db, farm.id)
+        n_alerts = len(alerts._open(db, "own-node", "anomaly"))
+        s_spike = SimpleNamespace(**{k: getattr(s_spike, k) for k in ("score", "threshold", "is_anomalous")})
+    anomaly.shutdown()
+    result = {"readings": len(vals), "days": round(10 * len(vals) / 1440, 1), "spike_temperature": last["temperature"] + 6 * sd,
+              "spike_score": s_spike.score, "threshold": s_spike.threshold, "spike_flagged": s_spike.is_anomalous,
+              "open_anomaly_alerts_after": n_alerts, "baseline_source": status["baseline_source"],
+              "alerts": status["alerts"], "seconds": round(time.time() - t, 1)}
+    _record("own_baseline_alerts", result)
+    print(json.dumps(result, indent=1, default=str))
+    assert status["baseline_source"] == "farm"
+    assert status["alerts"]["enabled"]
+    assert s_spike.is_anomalous and n_alerts == 1
 
 
 def _free_port():
@@ -160,7 +215,8 @@ def test_upload_p95_under_150ms_while_flybrain_scores():
                     break
             time.sleep(0.25)
     finally:
-        srv.terminate()
+        # The whole tree: uvicorn and its FlyBrain worker process.
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(srv.pid)], capture_output=True)
         srv.wait(timeout=30)
         log.close()
     srt = sorted(times)

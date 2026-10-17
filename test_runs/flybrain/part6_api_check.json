@@ -2,6 +2,7 @@
  "dashboard_page_status": 200,
  "upload_status": 200,
  "scores_stored": 1,
+ "flybrain_reference": "(default)",
  "anomaly_endpoint": {
   "enabled": true,
   "configured_graph": "malecns",
@@ -15,12 +16,16 @@
    "readout": "two_step",
    "score": "zscore"
   },
-  "baseline_source": "reference_radish",
-  "baseline_source_description": "radish reference baseline: an ESP32 + DHT22 + capacitive soil probe on radish microgreens in Indonesia (public dataset)",
-  "reference_baseline_configured": "radish reference baseline: an ESP32 + DHT22 + capacitive soil probe on radish microgreens in Indonesia (public dataset)",
+  "baseline_source": "reference_karnataka_era5",
+  "baseline_source_description": "Karnataka sugarcane-region reference baseline: ERA5-Land model reanalysis for Mandya, Belagavi and Mudhol, 2015-2025 (computed climate data, not field sensors)",
+  "reference_baseline_configured": "Karnataka sugarcane-region reference baseline: ERA5-Land model reanalysis for Mandya, Belagavi and Mudhol, 2015-2025 (computed climate data, not field sensors)",
   "alerts": {
-   "enabled": true,
-   "reason": "alerts on: the real graph reached AUROC 0.833 on the radish test set (at least 0.70)"
+   "enabled": false,
+   "reason": "information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days)"
+  },
+  "own_baseline_needs": {
+   "clean_readings": 2000,
+   "days": 14
   },
   "data": {
    "history": 1,
@@ -32,36 +37,38 @@
    "normal": 1,
    "normal_days": 0.0,
    "fitted": true,
-   "reason": "farm has 1 clean normal readings over 0.0 days (needs 2000 over 14); using the radish reference baseline: an ESP32 + DHT22 + capacitive soil probe on radish microgreens in Indonesia (public dataset)",
-   "baseline_source": "reference_radish"
+   "reason": "farm has 1 clean normal readings over 0.0 days (needs 2000 over 14); using the Karnataka sugarcane-region reference baseline: ERA5-Land model reanalysis for Mandya, Belagavi and Mudhol, 2015-2025 (computed climate data, not field sensors)",
+   "baseline_source": "reference_karnataka_era5",
+   "alerts_enabled": false,
+   "alerts_reason": "information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days)"
   },
   "baseline": {
-   "fitted_at": "2026-10-17T10:02:47.982525Z",
+   "fitted_at": "2026-10-17T15:09:28.182943Z",
    "history_readings": 1,
    "normal_readings": 1,
    "baseline_readings": 150,
    "heldout_readings": 150,
-   "threshold": 0.2335,
+   "threshold": 0.2432,
    "threshold_percentile": 99.0,
    "channel_min": {
-    "temperature": 23.2,
-    "humidity": 59.7,
-    "soil_moisture": 4.0
+    "temperature": 11.58,
+    "humidity": 5.5,
+    "soil_moisture": 11.95
    },
    "channel_max": {
-    "temperature": 33.0,
-    "humidity": 96.9,
-    "soil_moisture": 100.0
+    "temperature": 41.29,
+    "humidity": 100.0,
+    "soil_moisture": 52.0
    }
   },
   "latest": {
    "reading_id": 1,
-   "score": 0.177,
-   "threshold": 0.2335,
-   "is_anomalous": false,
+   "score": 0.2775,
+   "threshold": 0.2432,
+   "is_anomalous": true,
    "graph": "malecns_v1_no_positions",
-   "at": "2026-10-17T10:02:55.741851",
-   "sentence": "The latest sensor reading scored 0.18 on the FlyBrain pattern check, within the threshold of 0.23 set by the radish reference baseline: an ESP32 + DHT22 + capacitive soil probe on radish microgreens in Indonesia (public dataset). This farm does not yet have enough of its own readings, so the comparison is with that reference, not with this field's own history. A statistical flag from a real MaleCNS v1.0 connections (without synapse positions) simulation, not a diagnosis."
+   "at": "2026-10-17T15:09:37.693517",
+   "sentence": "The latest sensor reading scored 0.28 on the FlyBrain pattern check, above the threshold of 0.24 set by the Karnataka sugarcane-region reference baseline: ERA5-Land model reanalysis for Mandya, Belagavi and Mudhol, 2015-2025 (computed climate data, not field sensors). This farm does not yet have enough of its own readings, so the comparison is with that reference, not with this field's own history; the score is information only and raises no alert. A statistical flag from a real MaleCNS v1.0 connections (without synapse positions) simulation, not a diagnosis."
   },
   "note": "The sensor-to-neuron encoding is a design choice, not a biologically validated mapping; scores are relative to the baseline in use (this farm's own history, or the configured reference baseline until the farm has enough)."
  }

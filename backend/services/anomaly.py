@@ -35,8 +35,11 @@ fit differs:
   FLYBRAIN_EXCLUDE_BEFORE (the old bench test) never enter a farm baseline.
   Readings are normalised against the baseline's own range.
 - Threshold: the 99th percentile of the validation scores of that baseline.
-- Alerts only if the real graph reached FLYBRAIN_ALERT_MIN_AUROC on the radish
-  test set (FLYBRAIN_RADISH_TEST_AUROC); otherwise scores are information only.
+- Alerts only on the farm's own baseline, and only if the real graph reached
+  FLYBRAIN_ALERT_MIN_AUROC on the radish test set (FLYBRAIN_RADISH_TEST_AUROC).
+  On a reference baseline the score is shown as information only: public data
+  is on another scale (52 % of real probe readings scored above the Karnataka
+  threshold, test_runs/flybrain/part8_reference_check.json).
 - No silent fallback to the synthetic graph: if the real graph cannot be used,
   nothing is scored and the status says why.
 """
@@ -314,7 +317,17 @@ def _fit_live(db: Session, farm_id: int, history: list) -> FarmBaseline | None:
         return None
     scores = fitted["val_scores"]
     threshold = float(np.percentile(scores, s.flybrain_threshold_percentile))
-    _fit_info[farm_id] = {**counts, "fitted": True, "reason": reason, "baseline_source": source}
+    if source != "farm":
+        # A reference baseline is public data on another scale (ERA5-Land is smooth model
+        # data on a ~9 km grid): 52 % of real probe readings scored above the Karnataka
+        # threshold (test_runs/flybrain/part8_reference_check.json). Show, never alert.
+        alerts_ok = False
+        alerts_reason = (f"information only: this farm is compared with a reference baseline, not its "
+                         f"own readings; alerts turn on once it has {s.flybrain_farm_min_rows} clean "
+                         f"readings over {s.flybrain_farm_min_days} days (now {len(normal)} over "
+                         f"{days:.1f} days)")
+    _fit_info[farm_id] = {**counts, "fitted": True, "reason": reason, "baseline_source": source,
+                          "alerts_enabled": alerts_ok, "alerts_reason": alerts_reason}
     logger.info("farm %d: FlyBrain baseline (%s graph, mapping %s, source %s) from %d readings; "
                 "validation scores %.3f..%.3f, threshold (p%g) %.3f; %s", farm_id, graph_name,
                 s.flybrain_mapping, source, n_base, min(scores), max(scores),
@@ -472,11 +485,6 @@ def describe(score: AnomalyScore | None) -> str | None:
     if score is None:
         return None
     label = GRAPH_LABELS.get(score.graph, score.graph)
-    if score.graph.startswith("malecns") and not alerts_allowed()[0]:
-        where = "above" if score.is_anomalous else "within"
-        return (f"The latest sensor reading scored {score.score:.2f} on the FlyBrain pattern check "
-                f"({label}), {where} its threshold of {score.threshold:.2f}. This check is shown as "
-                f"information only: it has not met the accuracy bar for raising alerts.")
     bl = _baselines.get(score.farm_id)
     if bl is not None and bl.baseline_source != "farm":
         ref = BASELINE_SOURCES.get(bl.baseline_source, bl.baseline_source)
@@ -484,8 +492,13 @@ def describe(score: AnomalyScore | None) -> str | None:
         return (f"The latest sensor reading scored {score.score:.2f} on the FlyBrain pattern check, "
                 f"{where} the threshold of {score.threshold:.2f} set by the {ref}. This farm does not "
                 f"yet have enough of its own readings, so the comparison is with that reference, not "
-                f"with this field's own history. A statistical flag from a {label} simulation, not a "
-                f"diagnosis.")
+                f"with this field's own history; the score is information only and raises no alert. "
+                f"A statistical flag from a {label} simulation, not a diagnosis.")
+    if score.graph.startswith("malecns") and not (bl.alerts if bl is not None else alerts_allowed()[0]):
+        where = "above" if score.is_anomalous else "within"
+        return (f"The latest sensor reading scored {score.score:.2f} on the FlyBrain pattern check "
+                f"({label}), {where} its threshold of {score.threshold:.2f}. This check is shown as "
+                f"information only: it has not met the accuracy bar for raising alerts.")
     if score.is_anomalous:
         return (f"The latest sensor reading scored {score.score:.2f} on the FlyBrain pattern "
                 f"check, above this farm's own normal threshold of {score.threshold:.2f}: its "
@@ -503,8 +516,16 @@ def status(db: Session, farm_id: int) -> dict:
                         .order_by(AnomalyScore.created_at.desc()).limit(1)).scalar_one_or_none()
     graph = bl.graph if bl else (latest.graph if latest else None)
     real = s.flybrain_graph == "malecns"
-    alerts_ok, alerts_reason = alerts_allowed() if real else (True, "alerts on (synthetic graph)")
     info = _fit_info.get(farm_id) or {}
+    if not real:
+        alerts_ok, alerts_reason = True, "alerts on (synthetic graph)"
+    elif bl is not None:
+        alerts_ok, alerts_reason = bl.alerts, bl.alerts_reason
+    elif "alerts_enabled" in info:
+        alerts_ok, alerts_reason = info["alerts_enabled"], info["alerts_reason"]
+    else:
+        alerts_ok, alerts_reason = False, ("information only until a baseline is fitted; alerts need this "
+                                           "farm's own baseline and " + alerts_allowed()[1])
     return {
         "enabled": s.flybrain_enabled,
         "configured_graph": s.flybrain_graph,
@@ -525,6 +546,7 @@ def status(db: Session, farm_id: int) -> dict:
         "reference_baseline_configured": (BASELINE_SOURCES.get(f"reference_{s.flybrain_reference}")
                                           if real else None),
         "alerts": {"enabled": alerts_ok, "reason": alerts_reason},
+        "own_baseline_needs": {"clean_readings": s.flybrain_farm_min_rows, "days": s.flybrain_farm_min_days},
         # Last fit attempt: rows before/after cleaning, and why nothing is flagged.
         "data": _fit_info.get(farm_id),
         "baseline": None if bl is None else {
@@ -549,5 +571,11 @@ def shutdown() -> None:
     """Stop the FlyBrain worker process (called on server shutdown)."""
     global _pool
     if _pool is not None:
+        # shutdown(wait=False) alone can leave the worker process (and its GPU and
+        # memory) alive after the server exits; end it explicitly.
+        procs = list(getattr(_pool, "_processes", {}).values())
         _pool.shutdown(wait=False, cancel_futures=True)
+        for p in procs:
+            if p.is_alive():
+                p.terminate()
         _pool = None

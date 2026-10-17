@@ -1,0 +1,210 @@
+{
+ "max_gap_minutes": 60,
+ "target_flag_share": 0.02,
+ "radish": {
+  "rows": 21359,
+  "profile": {
+   "temperature": {
+    "readings": 21359,
+    "run_hours_p50_p90_p99_max": [
+     0.02,
+     0.13,
+     0.43,
+     1.68
+    ],
+    "flag_share_by_window_hours": {
+     "0.5": 0.02514,
+     "1": 0.00398,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "18": 0.0,
+     "24": 0.0,
+     "36": 0.0,
+     "48": 0.0,
+     "72": 0.0
+    }
+   },
+   "humidity": {
+    "readings": 21359,
+    "run_hours_p50_p90_p99_max": [
+     0.0,
+     0.02,
+     0.07,
+     0.4
+    ],
+    "flag_share_by_window_hours": {
+     "0.5": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "18": 0.0,
+     "24": 0.0,
+     "36": 0.0,
+     "48": 0.0,
+     "72": 0.0
+    }
+   },
+   "soil_moisture": {
+    "readings": 21359,
+    "run_hours_p50_p90_p99_max": [
+     0.02,
+     0.34,
+     3.52,
+     11.55
+    ],
+    "flag_share_by_window_hours": {
+     "0.5": 0.51004,
+     "1": 0.37928,
+     "2": 0.25118,
+     "3": 0.17487,
+     "4": 0.12744,
+     "6": 0.06194,
+     "8": 0.02308,
+     "12": 0.0,
+     "18": 0.0,
+     "24": 0.0,
+     "36": 0.0,
+     "48": 0.0,
+     "72": 0.0
+    }
+   }
+  }
+ },
+ "gage_node": {
+  "rows": 634,
+  "nodes": 1,
+  "left_out_disconnected": 451,
+  "from": "2026-07-26 10:58:32.475384",
+  "to": "2026-10-06 16:01:23.308829",
+  "median_interval_seconds": 28.29319,
+  "note": "all bench-test readings; the node has never been in a field",
+  "profile": {
+   "temperature": {
+    "readings": 183,
+    "run_hours_p50_p90_p99_max": [
+     0.0,
+     0.03,
+     0.1,
+     0.1
+    ],
+    "flag_share_by_window_hours": {
+     "0.5": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "18": 0.0,
+     "24": 0.0,
+     "36": 0.0,
+     "48": 0.0,
+     "72": 0.0
+    }
+   },
+   "humidity": {
+    "readings": 183,
+    "run_hours_p50_p90_p99_max": [
+     0.0,
+     0.0,
+     0.02,
+     0.1
+    ],
+    "flag_share_by_window_hours": {
+     "0.5": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "18": 0.0,
+     "24": 0.0,
+     "36": 0.0,
+     "48": 0.0,
+     "72": 0.0
+    }
+   },
+   "soil_moisture": {
+    "readings": 183,
+    "run_hours_p50_p90_p99_max": [
+     0.0,
+     0.01,
+     0.04,
+     0.1
+    ],
+    "flag_share_by_window_hours": {
+     "0.5": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "18": 0.0,
+     "24": 0.0,
+     "36": 0.0,
+     "48": 0.0,
+     "72": 0.0
+    }
+   }
+  }
+ },
+ "chosen_window_hours": {
+  "temperature": 1,
+  "humidity": 0.5,
+  "soil_moisture": 12
+ },
+ "flag_share_at_chosen": {
+  "radish": {
+   "temperature": 0.00398,
+   "humidity": 0.0,
+   "soil_moisture": 0.0
+  },
+  "gage_node": {
+   "temperature": 0.0,
+   "humidity": 0.0,
+   "soil_moisture": 0.0
+  },
+  "jute": {
+   "temperature": 0.0,
+   "humidity": 0.0,
+   "soil_moisture": 0.0
+  },
+  "grapevine": {
+   "temperature": 0.0,
+   "humidity": 0.0
+  },
+  "era5_mandya": {
+   "temperature": 0.00538,
+   "humidity": 0.01322,
+   "soil_moisture": 0.05771
+  },
+  "era5_belagavi": {
+   "temperature": 0.00753,
+   "humidity": 0.02238,
+   "soil_moisture": 0.03047
+  },
+  "era5_mudhol": {
+   "temperature": 0.00519,
+   "humidity": 0.01446,
+   "soil_moisture": 0.11991
+  }
+ },
+ "gage_node_disconnected_soil_zero": {
+  "readings": 451,
+  "longest_unchanged_hours": 3.2,
+  "flagged_at_chosen_soil_window": 0.0
+ }
+}

@@ -143,29 +143,37 @@ nothing dropped by any rule (`test_runs/flybrain/part2_era5.json`).
 been run on them (an estimated ~4 GPU hours for the 16 graph runs; OPEN_ITEMS.md).
 ERA5-Land is model reanalysis on a ~9 km grid, not a field sensor, so it would
 test the methods on smooth regional weather rather than on sensor faults.
+The data does build Gage's default reference baseline (below), where it is used for
+information only.
 
 ## Stuck sensors: a rule, outside FlyBrain
 
 Every method above scores one reading at a time, and none tells a stuck reading
-from a normal one (stuck AUROC 0.49-0.56). A stuck sensor shows only in the
-sequence, so Gage now has a separate rule (`backend/services/stuck_sensor.py`,
-`GET /farm/{id}/stuck-sensors`, its own dashboard card): a channel is flagged when
-its latest **12 readings are exactly equal**. Measured with
-`scripts/flybrain/part8_stuck_rule.py` (`test_runs/flybrain/part8_stuck_rule.json`):
+from a normal one (stuck AUROC 0.488-0.560). A stuck sensor shows only in the
+sequence, so Gage has a separate, status-only rule (`backend/services/stuck_sensor.py`,
+`GET /farm/{id}/stuck-sensors`, its own dashboard card; it raises no alert).
 
-- **Simulated stuck faults** (one channel held for one event window, as in Part
-  5): flagged 60/60 on radish, jute and the three ERA5 sites; 0/60 on grapevine,
-  whose faults last 7 daily readings, shorter than the rule needs.
-- **False flags on normal readings** are the problem. The rule would flag soil
-  moisture at 51.4 % of Gage's own node readings and 65.5 % of the radish ESP32
-  data (whole-percent values that change slowly), and temperature at 18.5 % and
-  11.9 %. Humidity: 0.6 % and 0.0 %. ERA5: soil moisture 3.6-12.8 %, the rest 0 %.
-  Jute (10-second readings): 0 % everywhere.
-- To stay under 1 % false flags a run would have to be 12 for humidity, about
-  40-50 for temperature, and 157 (Gage node) to 496 (radish) for soil moisture
-  (`part8_stuck_run_lengths.json`): a repeat count can't tell a stuck soil probe
-  from soil that isn't changing. The length per channel is an open decision; until
-  then the dashboard says "same value N readings in a row", not "sensor broken".
+- **First version: 12 identical readings in a row.** It caught simulated stuck faults
+  of at least 12 readings (60/60 on radish, jute and the ERA5 sites), but flagged
+  normal soil moisture at 51.4 % of Gage's own node readings and 65.5 % of the radish
+  ESP32 data, temperature at 18.5 % and 11.9 % (`test_runs/flybrain/part8_stuck_rule.json`).
+  Flagging most normal readings means the rule was wrong, not that sensors were stuck.
+- **Now: time windows per channel**, measured from how long normal readings stay
+  unchanged (`scripts/flybrain/part9_stuck_durations.py`,
+  `test_runs/flybrain/part9_stuck_durations.json`; a reporting gap over 60 minutes
+  starts a new run). On radish the longest unchanged runs were temperature 1.68 h,
+  humidity 0.4 h, soil moisture 11.55 h (99th percentiles 0.43, 0.07, 3.52 h). The
+  windows are the shortest of a fixed list that flag under 2 % of normal readings on
+  both radish and the node: **temperature 1 hour, humidity 30 minutes, soil moisture
+  12 hours**.
+- **New flag rates on normal data:** radish 0.398 % (temperature), 0 % (humidity),
+  0 % (soil); Gage node 0 % on all three; jute and grapevine 0 %.
+- **Limits:** the node data constrains little: its contiguous sessions are short, and
+  no value stayed unchanged longer than 0.1 h once 451 disconnected-probe readings
+  (soil exactly 0) are left out. Those soil-0 readings never stayed unchanged for 12
+  hours (at most 3.2 h), so the rule does not catch a disconnected probe; the
+  soil-low alert and FlyBrain's cleaning already treat soil 0 as a fault. A
+  genuinely stuck soil probe takes 12 hours to show.
 
 ## What Gage does live now
 
@@ -176,24 +184,34 @@ its latest **12 readings are exactly equal**. Measured with
   most one reading per farm is scored every 5 minutes, on a background thread.
 - Baseline: the farm's own clean normal readings once there are 2000 over 14
   days; until then a reference baseline. The default reference is the Karnataka
-  ERA5-Land one. Its cleaned data now exists (see above), but the reference has
-  **not been fitted yet**: the first attempt on 17 October stopped with a CUDA
-  out-of-memory error because other FlyBrain workers held the GPU
-  (OPEN_ITEMS.md). Until it is fitted, a new farm's first scoring attempt runs the
-  fit; `FLYBRAIN_REFERENCE=radish` uses the radish reference. Bench-test readings
+  ERA5-Land one (pooled baseline slices of Mandya, Belagavi and Mudhol; threshold
+  0.2432); `FLYBRAIN_REFERENCE=radish` is the other option. Bench-test readings
   (before 2026-10-01) never enter a farm baseline.
-- Alerts are allowed: mapping B reached AUROC 0.8328 on the radish test set,
-  above the 0.7 bar (`FLYBRAIN_RADISH_TEST_AUROC=0.8328`).
+- **Alerts only on the farm's own baseline.** ERA5-Land is smooth model data on a
+  ~9 km grid and its soil water is not a capacitive probe's percentage: 173 real
+  probe readings from the bench test scored above the Karnataka threshold 90 times
+  (52.02 %), above the radish threshold 64 times (36.99 %)
+  (`test_runs/flybrain/part8_reference_check.json`). So on a reference baseline the
+  score is shown as information only and never raises an alert. With the farm's own
+  baseline, alerts follow the radish-test bar: mapping B reached AUROC 0.8328, above
+  0.7 (`FLYBRAIN_RADISH_TEST_AUROC=0.8328`).
 - The API (`GET /farm/{id}/anomaly`) and the dashboard card show the graph, the
-  mapping, the baseline source in words, the threshold, the last score and
-  whether alerts are on and why (`test_runs/flybrain/part6_api_check.json`).
-- Tested (radish reference, `test_runs/flybrain/part6_tests_radish.json`; a copy of
-  the Part 6 `part6_tests.json`, which the tests overwrite under the default
-  reference): a median
-  normal reading scored 0.1814 vs threshold 0.2335 (not flagged); the same
-  reading with a 6-SD temperature spike scored 0.2786 (flagged, alert raised);
-  sensor uploads during a full baseline fit and scoring: 336 uploads, all HTTP
-  200, p95 73.3 ms. The dashboard card itself was not viewed in a browser.
+  mapping, the baseline source in words, the threshold, the last score, and whether
+  alerts are on and why. When they are off, the card opens with "Information only -
+  no alerts" and the farm's progress to its own baseline
+  (`test_runs/flybrain/part6_api_check.json`).
+- Tested (`test_runs/flybrain/part6_tests.json`):
+  - Karnataka reference: a median reference reading (24.2 C, 67.9 %, soil 26.07 %)
+    scored 0.1816 vs threshold 0.2432, not flagged; with a 6-SD temperature spike
+    0.2739, flagged, **0 alerts**.
+  - Own baseline: 2100 radish readings re-timed over 14.6 days; a 6-SD temperature
+    spike scored 0.8647 vs the farm's threshold 0.863, flagged, **1 alert**. The
+    margin was small.
+  - Sensor uploads while FlyBrain fitted and scored: 368 uploads, all HTTP 200,
+    p50 51.5 ms, p95 70.3 ms.
+  - The earlier radish-reference run is kept in `part6_tests_radish.json` (0.1814 vs
+    0.2335 not flagged, spike 0.2786 flagged, p95 73.3 ms).
+  - The dashboard cards were not viewed in a browser.
 - Honest framing for users: the score is a statistical flag; on these datasets
   a plain z-score did as well or better, and the fly connectome's specific
   wiring was not shown to matter.
@@ -209,8 +227,10 @@ its latest **12 readings are exactly equal**. Measured with
   faults would be the right test.
 - **Temporal methods.** Stuck sensors and slow drifts need history; every method
   here scores single readings. A fair paper would add sequence baselines. (Gage
-  now has a plain repeat-count rule for stuck sensors; see above for its false
-  flags.)
+  now has a plain time-window rule for stuck sensors; see above.)
+- **A reference baseline on the right scale.** Model soil water and a capacitive
+  probe's reading are different quantities; a reference for real nodes needs
+  sensor data of the same kind or a calibrated conversion.
 - **More seeds, more datasets, confidence intervals per dataset.** Five seeds
   per control; three datasets; radish test normals were a 300-reading sample.
   The ERA5-Land sugarcane sites have data but no evaluation yet.

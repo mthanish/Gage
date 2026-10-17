@@ -203,3 +203,43 @@ Run: `python scripts/flybrain/part7_tables.py` → `test_runs/flybrain/part7_tab
 conclusions into [FLYBRAIN_RESULTS.md](FLYBRAIN_RESULTS.md). KNOWN_LIMITATIONS.md
 and OPEN_ITEMS.md updated to match. The ERA5-Land sugarcane region dataset has
 no results (not downloaded: no CDS key).
+
+## Part 8: ERA5-Land data in, first stuck-sensor rule (17 October 2026, commit 4850de6)
+
+- The prepared ERA5-Land file `data/public/era5_land/era5_land_karnataka.csv`
+  (gitignored) was read and cleaned: 96,432 hourly rows per place, 2015-2025,
+  nothing dropped (`part2_era5.json`).
+- A first stuck-sensor rule (`backend/services/stuck_sensor.py`, status only, its own
+  dashboard card): 12 identical readings in a row. It flagged 51.4 % of the node's
+  soil readings and 65.5 % of radish soil readings (`part8_stuck_rule.json`,
+  `part8_stuck_run_lengths.json`).
+- The Karnataka reference fit failed with CUDA out of memory: the GPU was held by
+  FlyBrain workers left behind by earlier test servers (`part8_era5_reference_check*`).
+
+## Part 9: Karnataka reference fitted, stuck windows in hours, alerts only on own baseline (17 October 2026)
+
+- **Leftover workers:** test servers stopped with `terminate()` left their FlyBrain
+  worker processes running (about 14 GB of committed memory between them; one fit
+  failed with "not enough memory"). Stopped; `anomaly.shutdown()` now ends the
+  worker process, and the tests stop the whole server process tree.
+- **Karnataka reference** fitted and tested as the default (`part6_tests.json`):
+  median reference reading 0.1816 vs threshold 0.2432 not flagged; +6 SD
+  temperature 0.2739 flagged, 0 alerts; uploads during a full fit and scoring 368,
+  all HTTP 200, p95 70.3 ms. Clean ERA5 files regenerated with the committed loader
+  are byte-identical to the ones the fit used.
+- **Reference scale check** (`part8_reference_check.py` → `part8_reference_check.json`;
+  bench readings used only as a scale check, never for settings or a baseline): 173
+  real probe readings above the Karnataka threshold 90 times (52.02 %), above the
+  radish threshold 64 times (36.99 %).
+- **Alerts only on the farm's own baseline:** on a reference baseline the score is
+  information only. Own-baseline test: 2100 readings over 14.6 days, spike 0.8647 vs
+  threshold 0.863, flagged, 1 alert.
+- **Stuck-sensor windows in hours** (`part9_stuck_durations.py` →
+  `part9_stuck_durations.json`; runs broken by gaps over 60 minutes; shortest window
+  under 2 % on radish and the node): temperature 1 h, humidity 30 min, soil moisture
+  12 h. Flag rates: radish 0.398 % / 0 % / 0 %, node 0 % / 0 % / 0 %, jute and
+  grapevine 0 %. 20 unit tests (`tests/test_stuck_sensor.py`).
+- **Regressions:** selftest all passed (`part9_selftest.txt`); `validate_pipeline.py`
+  24 / 24 (`part9_validate_pipeline.txt`); `check_security.py` no failures
+  (`part9_check_security.txt`).
+- The ERA5-Land Part 5 evaluation was not run (deliberately).

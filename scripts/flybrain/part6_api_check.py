@@ -53,7 +53,8 @@ def main():
         status = httpx.get(base + "/farm/1/anomaly",
                            headers={"Authorization": f"Bearer {tok['access_token']}"}).json()
     finally:
-        srv.terminate()
+        # The whole tree: uvicorn and its FlyBrain worker process.
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(srv.pid)], capture_output=True)
         srv.wait(timeout=30)
         log.close()
     out = {"dashboard_page_status": page.status_code, "upload_status": up.status_code,

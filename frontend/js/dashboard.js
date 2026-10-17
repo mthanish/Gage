@@ -155,14 +155,21 @@ function flyBrainCard(fb) {
     ["Last score", L ? `${(+L.score).toFixed(3)} · ${ago(L.at)}` : "—"],
     ["Alerts", fb.alerts ? fb.alerts.reason : "—"],
   ].map(([k, v]) => `<div><span class="muted">${esc(k)}:</span> ${esc(String(v))}</div>`).join("");
+  // Alerts off: say so first, and how far the farm is from its own baseline.
+  const need = fb.own_baseline_needs, onRef = (fb.baseline_source || "").startsWith("reference");
+  const progress = onRef && need && d ? ` Progress to this farm's own baseline: ${d.normal ?? 0} of ${need.clean_readings} clean readings, ${(+(d.normal_days ?? 0)).toFixed(1)} of ${need.days} days.` : "";
+  const banner = infoOnly
+    ? `<div class="alert" style="margin:6px 0 0"><span class="ic">${icon("warning")}</span><div style="flex:1"><div class="sev">Information only — no alerts</div><div class="msg">${esc(fb.alerts.reason)}.${esc(progress)}</div></div></div>`
+    : "";
   return `<div class="section-title">Sensor pattern check</div>
-    <div class="card flat"><div class="calc-title">FlyBrain</div>
+    <div class="card flat"><div class="calc-title">FlyBrain</div>${banner}
       <p style="margin:6px 0 0">${esc(line)}</p>
       <div style="margin:6px 0 0;font-size:13px;display:grid;gap:2px">${facts}</div>
       <p class="muted" style="margin:4px 0 0;font-size:13px">A statistical flag, not a diagnosis${esc(rows)}</p></div>`;
 }
 
 // Stuck-sensor rule: shown on its own, never mixed into the FlyBrain score.
+const fmtHours = (h) => (h < 1 ? `${Math.round(h * 60)} minutes` : `${(+h).toFixed(1)} hours`);
 function stuckSensorCard(st) {
   if (!st || !st.nodes) return "";
   const multi = st.nodes.length > 1;
@@ -170,18 +177,17 @@ function stuckSensorCard(st) {
   if (!st.nodes.length) body = `<p style="margin:6px 0 0">No sensor readings yet.</p>`;
   else if (st.any_stuck) {
     body = st.stuck.map((c) => {
-      const run = `${c.run_is_at_least ? "at least " : ""}${c.run}`;
       const where = multi ? ` (node ${esc(c.node_id)})` : "";
       return `<div class="alert"><span class="ic">${icon("warning")}</span><div style="flex:1">
-        <div class="sev">${esc(c.label)}${where}: same value ${esc(run)} readings in a row</div>
-        <div class="msg">${esc(String(c.value))}${esc(c.unit)} since ${esc(ago(c.since))}. A stuck sensor does this, but so does a value that genuinely isn't changing (soil moisture often holds steady for hours). Check the sensor if it still doesn't move after watering or a change in weather.</div></div></div>`;
+        <div class="sev">${esc(c.label)}${where}: unchanged for ${esc(fmtHours(c.unchanged_hours))}</div>
+        <div class="msg">${esc(String(c.value))}${esc(c.unit)} since ${esc(ago(c.since))} (${esc(String(c.run))} readings). Normal readings on this hardware rarely stay this long without changing; check the sensor if it still doesn't move after watering or a change in weather.</div></div></div>`;
     }).join("");
   } else {
-    body = `<p style="margin:6px 0 0">No stuck sensor: no channel repeated the same value ${esc(String(st.run_length))} readings in a row.</p>`;
+    body = `<p style="margin:6px 0 0">No stuck sensor: every channel's value has changed within its window.</p>`;
   }
   return `<div class="section-title">Stuck sensor check</div>
-    <div class="card flat"><div class="calc-title">Repeated readings</div>${body}
-      <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(st.rule)} A simple rule, separate from FlyBrain.</p></div>`;
+    <div class="card flat"><div class="calc-title">Unchanged readings</div>${body}
+      <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(st.rule)} A simple rule, separate from FlyBrain; information only, no alerts.</p></div>`;
 }
 
 function clientHealth(o, alerts = []) {

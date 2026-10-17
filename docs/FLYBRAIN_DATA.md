@@ -124,10 +124,10 @@ not something a probe in a field measured.
   75.28 E. Period requested 2015-01-01 to 2025-12-31, hourly (UTC).
 - **Variables:** 2 m temperature (K), 2 m dewpoint temperature (K), volumetric
   soil water layer 1 (0-7 cm, m³/m³).
-- **Conversions** (`fbdata.load_era5`): temperature °C = K − 273.15; relative
-  humidity % = 100 · exp(17.625·Td/(243.04+Td)) / exp(17.625·T/(243.04+T)) with
-  T and Td in °C (Magnus form, Alduchov & Eskridge 1996 constants); soil water
-  % = m³/m³ × 100.
+- **Conversions:** done in the supplied file (its data card): temperature
+  °C = K − 273.15; relative humidity from temperature and dewpoint with the
+  Magnus formula, capped at 100; soil water % = m³/m³ × 100. `fbdata.load_era5`
+  reads it as is; it can also convert a raw CDS download the same way.
 - **Not the same quantity as Gage's soil channel:** ERA5 gives volumetric water
   content of the top 7 cm of a model grid cell; a Gage node's capacitive probe
   gives a percentage calibrated by its firmware. Their scales are not
@@ -137,10 +137,24 @@ not something a probe in a field measured.
 - **Cleaning:** the same rules R3 and R5 (R4 cannot apply: model soil water is
   never exactly 0). Each site is its own series with its own time split.
   Drift and stuck-sensor windows W = 24 readings (one day).
-- **Status:** **not downloaded yet.** No Copernicus CDS key was found on this
-  machine (see [OPEN_ITEMS.md](OPEN_ITEMS.md)). Rows, time range, sampling
-  interval, missing values and cleaning counts will come from
-  `test_runs/flybrain/part2_era5.json` (`scripts/flybrain/part2_era5.py`).
+- **File used:** `data/public/era5_land/era5_land_karnataka.csv`, supplied
+  already converted (nothing downloaded here; gitignored), with its own data
+  card `era5_land_karnataka_DATA_CARD.md`. Columns timestamp_utc, place,
+  grid_lat, grid_lon, temperature_c, humidity_pct (Magnus formula, capped at
+  100), soil_moisture_pct, soil_temperature_c, dewpoint_c. No rainfall. Soil
+  temperature and dewpoint are not used.
+- **Grid points actually used** (from the file): Mandya 12.5 N 76.9 E, Belagavi
+  15.8 N 74.5 E, Mudhol 16.3 N 75.3 E.
+- **Per place** (`test_runs/flybrain/part2_era5.json`, `scripts/flybrain/part2_era5.py`):
+  96,432 rows, 2015-01-01 00:00 to 2025-12-31 23:00 UTC, interval 1 hour, no gaps
+  over 1 hour, no missing values. Cleaning R3 0, R4 0, R5 0: **96,432 → 96,432**.
+- **Clean value ranges:** temperature Mandya 11.27-38.87, Belagavi 11.58-38.52,
+  Mudhol 11.71-41.59 °C; humidity 7.4-99.8, 10.8-100.0, 5.5-99.7 %; soil water
+  11.91-43.0, 14.87-45.1, 25.11-52.0 %.
+- **Splits per place:** baseline 48,216 rows (to 2020-07-01 23:00), validation
+  19,286 (to 2022-09-13 13:00), test 28,930 (to 2025-12-31 23:00).
+- **Use in Gage:** the default reference baseline pools the three places'
+  baseline slices (normalisation range) and validation slices (threshold).
 
 ---
 

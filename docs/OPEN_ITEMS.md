@@ -18,75 +18,61 @@ hardware. Each says what was seen and where the evidence is.
 - Reading 534 (farm 1) came from the old bench test, not a real farm. It is
   scored and reported, but never used to choose settings.
 
-### ERA5-Land data: on disk, reference baseline built (resolved); evaluation still to run
-- The download was blocked on 16 October (no Copernicus CDS key). On 17 October
-  the data arrived already converted, as one file:
+### ERA5-Land data and the Karnataka reference baseline (resolved)
+- The data arrived already converted, as one gitignored file:
   data/public/era5_land/era5_land_karnataka.csv (+ _DATA_CARD.md): Mandya,
-  Belagavi, Mudhol, hourly 2015-2025, 96,432 hours each, in C and %. It is
-  gitignored (the `data/` rule) and not committed. No CDS key is needed any more.
-- scripts/flybrain/fbdata.py reads the combined file (per-site downloads still
-  work if they ever appear); `python scripts/flybrain/part2_era5.py` cleaned it
-  with the usual rules: nothing dropped, 96,432 rows per site
-  (test_runs/flybrain/part2_era5.json), written to data/public/clean/era5_<site>.csv.
-- **The reference baseline itself is not fitted yet.** The files the live service
-  reads for FLYBRAIN_REFERENCE=karnataka_era5 now exist, so nothing is "missing"
-  any more; the first farm that needs the reference triggers the fit (150 baseline
-  + 150 validation readings on the real graph, then cached in
-  data/flybrain_reference/). The end-to-end check on 17 October
-  (`FLYBRAIN_REFERENCE=karnataka_era5 python scripts/flybrain/part6_api_check.py
-  part8_era5_reference_check.json`) stopped with **"CUDA error: out of memory"**:
-  the 6 GB RTX 3050 was already held by four other FlyBrain workers that this
-  pass did not start (a Gage server on port 8091 started 15:35, and three
-  orphaned workers started 15:28-15:32, their parent processes gone). Each
-  loads the 25.6 M-connection graph. Evidence: the check's server log
-  (CUDA OOM in the reference fit) and part8_era5_reference_check.json.
-- To finish: stop those processes (or reboot), then rerun the command above and
-  `python -m pytest tests/test_flybrain_real.py -s`. Not done on the CPU instead:
-  the CPU engine has never been checked against the GPU engines (only GPU vs GPU,
-  part4_engine_check.json), and the reference cache key doesn't include the
-  engine, so a CPU-fitted reference would be reused silently by the GPU server.
-- **Still open: the Part 5 evaluation on the three sites has not been run.**
-  `python scripts/flybrain/part5_eval.py` would add them with the Part 4 settings
-  (nothing tuned on them). It runs 16 graph variants (mapping A x 5 seeds,
-  mapping B, random x 5, shuffled x 5), and for long series uses its 300-reading
-  test sample. Estimate, not measured: about 840 simulated readings per site
-  (150 baseline + 150 validation + 300 test + 240 injected) x 16 runs x 0.36 s on
-  the RTX 3050 = about 1.3 GPU hours per site, about 4 for all three. Until it runs
-  there are no ERA5 results in FLYBRAIN_RESULTS.md.
-- Caveat for the reference: ERA5-Land is model reanalysis on a ~9 km grid, not a
-  field sensor. Its soil moisture is volumetric water content, not the ESP32
-  probe's calibrated percentage (data card note 1); each channel is normalised to
-  its own baseline range, so the score is relative, but a farm's first scores are
-  against a smoother, irrigation-blind picture of the region.
+  Belagavi, Mudhol, hourly 2015-2025, 96,432 hours each. No CDS key was used.
+  `python scripts/flybrain/part2_era5.py` cleaned it: nothing dropped
+  (test_runs/flybrain/part2_era5.json).
+- The earlier end-to-end check stopped with "CUDA error: out of memory": the GPU was
+  held by FlyBrain worker processes that earlier test servers had left behind. Those
+  were stopped; `anomaly.shutdown()` now ends its worker process and the tests stop
+  the whole server process tree.
+- The Karnataka reference is now fitted and is the default (threshold 0.2432). Tests
+  with it (test_runs/flybrain/part6_tests.json): a median reference reading scored
+  0.1816 (not flagged), a 6-SD temperature spike 0.2739 (flagged, no alert: see
+  below); uploads during a full fit and scoring 368, all HTTP 200, p95 70.3 ms.
 
-### Stuck-sensor rule: 12 in a row is too short for slow channels (decision needed)
-- Added as asked (backend/services/stuck_sensor.py, GET /farm/{id}/stuck-sensors,
-  its own dashboard card): a channel is flagged when its latest 12 readings are
-  exactly equal. It catches simulated stuck faults that last at least 12 readings
-  (60/60 on radish, jute and the ERA5 sites; 0/60 on daily grapevine, whose
-  7-reading faults are too short). Evidence: test_runs/flybrain/part8_stuck_rule.json.
-- But normal readings repeat far more often than that on this hardware, because
-  values arrive rounded (soil moisture in whole percent) and change slowly. Share
-  of normal readings the rule would flag:
+### FlyBrain alerts only on the farm's own baseline (resolved)
+- 173 real probe readings from the bench test scored above the Karnataka threshold
+  90 times (52.02 %), above the radish threshold 64 times (36.99 %)
+  (test_runs/flybrain/part8_reference_check.json). ERA5-Land is smooth model data on a
+  ~9 km grid and its soil water is not a capacitive probe's percentage.
+- So on any reference baseline the FlyBrain score is shown as information only and
+  raises no alert; alerts turn on when the farm has its own baseline (2000 clean
+  readings over 14 days) and the radish-test AUROC bar is met. The dashboard card
+  says "Information only - no alerts", why, and the progress to the farm's own
+  baseline. Tested: reference baseline, spike flagged, 0 alerts; own baseline of
+  2100 readings over 14.6 days, spike flagged, 1 alert (part6_tests.json).
+- Watch: in that own-baseline test the spike was only just above the threshold
+  (0.8647 vs 0.863). A real farm's own baseline will set its own threshold; check
+  the first weeks of alerts.
 
-  | Data | temperature | humidity | soil moisture |
-  |---|---|---|---|
-  | Gage's own node (demo-node-1, 634 readings) | 18.5 % | 0.6 % | 51.4 % |
-  | radish (same ESP32 + DHT22 + capacitive probe) | 11.9 % | 0.0 % | 65.5 % |
-  | ERA5 Mandya / Belagavi / Mudhol | 0 % | 0 % | 6.3 / 3.6 / 12.8 % |
-  | jute (10-second readings) | 0 % | 0 % | 0 % |
+### Stuck-sensor rule: time windows per channel (resolved)
+- The first rule (12 identical readings in a row) flagged 51.4 % of the node's soil
+  readings and 65.5 % of radish soil readings (test_runs/flybrain/part8_stuck_rule.json):
+  slow, whole-percent soil values legitimately repeat.
+- Measured instead how long normal readings stay unchanged, in hours
+  (scripts/flybrain/part9_stuck_durations.py, test_runs/flybrain/part9_stuck_durations.json;
+  a reporting gap over 60 minutes starts a new run). Radish run lengths, p99 / max:
+  temperature 0.43 / 1.68 h, humidity 0.07 / 0.4 h, soil moisture 3.52 / 11.55 h.
+- Chosen windows (the shortest of 0.5, 1, 2, 3, 4, 6, 8, 12 ... h under 2 % on both radish
+  and the node): **temperature 1 h, humidity 30 min, soil moisture 12 h**. Flag rates:
+  radish 0.398 % / 0 % / 0 %; Gage node 0 % / 0 % / 0 %; jute and grapevine 0 %;
+  ERA5-Land (not a sensor; the rule isn't applied to it) soil 3.0-12.0 %, humidity
+  1.3-2.2 %. Still status only, no alerts (backend/services/stuck_sensor.py).
+- Limits: the node data constrains little: after leaving out 451 disconnected-probe
+  readings (soil exactly 0), its sessions are short and no value stayed unchanged
+  longer than 0.1 h. Those soil-0 readings stayed unchanged for at most 3.2 h, under the
+  12 h window, so the rule does not catch a disconnected probe; the soil-low alert and
+  FlyBrain's cleaning already treat soil 0 as a fault. A stuck soil probe takes 12 hours
+  to show.
 
-  On 17 October the rule flags demo-node-1's soil moisture right now.
-- Run length needed to stay under 1 % false flags
-  (test_runs/flybrain/part8_stuck_run_lengths.json): humidity 12 everywhere;
-  temperature 46 (Gage node) / 38 (radish); soil moisture 157 (Gage node) /
-  496 (radish) / 22-197 (ERA5). A repeat count can't tell a stuck soil probe from
-  soil that isn't changing.
-- Until decided, the card says "same value N readings in a row" and that a value
-  that genuinely isn't changing does the same, rather than "sensor broken".
-  Options: per-channel lengths (e.g. humidity 12, temperature ~50, soil moisture
-  by time, not count), or flag soil moisture only if it doesn't move after an
-  event that must move it (irrigation, rain).
+### Sugarcane region (ERA5-Land) Part 5 evaluation not run
+- Deliberately not run. Estimate, not measured: about 840 simulated readings per site x 16
+  graph runs x 0.36 s on the RTX 3050, about 1.3 GPU hours per site, about 4 for all three. `python scripts/flybrain/part5_eval.py`
+  adds the three places with the Part 4 settings, nothing tuned on them; cached results
+  for the other datasets are reused. No ERA5 anomaly-detection results exist yet.
 
 ### Set FLYBRAIN_EXCLUDE_BEFORE when the node goes into a field
 - The ESP32 node has never been installed in a real field (confirmed 16 October
@@ -94,8 +80,8 @@ hardware. Each says what was seen and where the evidence is.
   FLYBRAIN_EXCLUDE_BEFORE=2026-10-01 keeps it out of any farm baseline.
 - When the node is installed, set FLYBRAIN_EXCLUDE_BEFORE to the installation
   date so the readings from October's tests are left out too. Until the farm
-  has 2000 clean readings over 14 days, FlyBrain uses the radish reference
-  baseline.
+  has 2000 clean readings over 14 days, FlyBrain uses the Karnataka ERA5-Land
+  reference baseline, information only, no alerts.
 
 ### Radish dataset: two of the four described files are not public
 - Mendeley lists only "Raw Dataset of Radish Microgreens.csv" and "Radish
