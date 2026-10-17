@@ -110,6 +110,38 @@ here). Last 30 %: **test** (used once, with the chosen settings).
   fit), validation 302 (to 2023-01-25, 40 event days), test 454 (to 2024-04-28,
   75 event days).
 
+## d. ERA5-Land, three Karnataka sugarcane areas (sugarcane region dataset)
+
+**This is model reanalysis data, not a field sensor.** ERA5-Land is computed by
+the ECMWF land-surface model driven by ERA5 atmospheric reanalysis, on a grid of
+about 9 km. Each series is the model's estimate for the grid cell around a point,
+not something a probe in a field measured.
+
+- **Source:** Copernicus Climate Data Store, dataset
+  `reanalysis-era5-land-timeseries`, doi 10.24381/ee82e357.
+- **Licence:** CC-BY (Copernicus licence; cite the dataset and Copernicus).
+- **Points:** Mandya 12.52 N 76.90 E, Belagavi 15.85 N 74.50 E, Mudhol 16.33 N
+  75.28 E. Period requested 2015-01-01 to 2025-12-31, hourly (UTC).
+- **Variables:** 2 m temperature (K), 2 m dewpoint temperature (K), volumetric
+  soil water layer 1 (0-7 cm, m³/m³).
+- **Conversions** (`fbdata.load_era5`): temperature °C = K − 273.15; relative
+  humidity % = 100 · exp(17.625·Td/(243.04+Td)) / exp(17.625·T/(243.04+T)) with
+  T and Td in °C (Magnus form, Alduchov & Eskridge 1996 constants); soil water
+  % = m³/m³ × 100.
+- **Not the same quantity as Gage's soil channel:** ERA5 gives volumetric water
+  content of the top 7 cm of a model grid cell; a Gage node's capacitive probe
+  gives a percentage calibrated by its firmware. Their scales are not
+  interchangeable, which matters when this data is the reference baseline for a
+  real farm (readings are normalised against the reference's range).
+- **Channels:** temperature, relative humidity, soil moisture: all three.
+- **Cleaning:** the same rules R3 and R5 (R4 cannot apply: model soil water is
+  never exactly 0). Each site is its own series with its own time split.
+  Drift and stuck-sensor windows W = 24 readings (one day).
+- **Status:** **not downloaded yet.** No Copernicus CDS key was found on this
+  machine (see [OPEN_ITEMS.md](OPEN_ITEMS.md)). Rows, time range, sampling
+  interval, missing values and cleaning counts will come from
+  `test_runs/flybrain/part2_era5.json` (`scripts/flybrain/part2_era5.py`).
+
 ---
 
 ## Injected anomalies (validation and test slices)

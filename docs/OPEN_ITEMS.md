@@ -18,6 +18,36 @@ hardware. Each says what was seen and where the evidence is.
 - Reading 534 (farm 1) came from the old bench test, not a real farm. It is
   scored and reported, but never used to choose settings.
 
+### ERA5-Land download needs a Copernicus CDS key (blocked)
+- Requested: ERA5-Land hourly time series (reanalysis-era5-land-timeseries, doi
+  10.24381/ee82e357, CC-BY) for Mandya 12.52 N 76.90 E, Belagavi 15.85 N 74.50 E,
+  Mudhol 16.33 N 75.28 E, 2015-2025: 2 m temperature, 2 m dewpoint, volumetric
+  soil water layer 1.
+- On 16 October 2026 there was no `~/.cdsapirc` on this machine
+  (C:\Users\MOHAMMED ZAID\.cdsapirc), none under D:\Zaids Work, and no CDSAPI_*
+  environment variables. scripts/flybrain/era5_download.py stopped with
+  "Missing/incomplete configuration file".
+- To finish: put the key file at C:\Users\MOHAMMED ZAID\.cdsapirc (two lines,
+  `url: https://cds.climate.copernicus.eu/api` and `key: <your key>`), accept the
+  dataset licence once on the CDS website, then run in order:
+  `python scripts/flybrain/era5_download.py`,
+  `python scripts/flybrain/part2_era5.py`,
+  `python scripts/flybrain/part5_eval.py` (cached results are reused; the ERA5
+  sites are added with the Part 4 settings, nothing tuned on them).
+- Until then the default reference baseline (FLYBRAIN_REFERENCE=karnataka_era5)
+  cannot be built: a farm without 2000 clean readings over 14 days gets no
+  FlyBrain score, and the API and dashboard say the Karnataka reference data is
+  missing. FLYBRAIN_REFERENCE=radish uses the radish reference meanwhile.
+
+### Set FLYBRAIN_EXCLUDE_BEFORE when the node goes into a field
+- The ESP32 node has never been installed in a real field (confirmed 16 October
+  2026): every reading before 2026-10-01 is bench test data, and
+  FLYBRAIN_EXCLUDE_BEFORE=2026-10-01 keeps it out of any farm baseline.
+- When the node is installed, set FLYBRAIN_EXCLUDE_BEFORE to the installation
+  date so the readings from October's tests are left out too. Until the farm
+  has 2000 clean readings over 14 days, FlyBrain uses the radish reference
+  baseline.
+
 ### Radish dataset: two of the four described files are not public
 - Mendeley lists only "Raw Dataset of Radish Microgreens.csv" and "Radish
   Microgreens Training Dataset.csv" for https://data.mendeley.com/datasets/3cppktpvwj
