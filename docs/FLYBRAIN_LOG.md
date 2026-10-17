@@ -195,3 +195,11 @@ Code: `backend/ai/flybrain_live.py` (worker side), `backend/ai/flybrain_batch.py
 - **Regressions:** `python -m backend.selftest` all passed (its FlyBrain check now
   pins FLYBRAIN_GRAPH=synthetic, since .env selects the real graph);
   `validate_pipeline.py` 24 / 24; `check_security.py` no failures.
+
+## Part 7: report (17 October 2026)
+
+Run: `python scripts/flybrain/part7_tables.py` → `test_runs/flybrain/part7_tables.md`
+(every table generated from `part5_results.json`), assembled with the written
+conclusions into [FLYBRAIN_RESULTS.md](FLYBRAIN_RESULTS.md). KNOWN_LIMITATIONS.md
+and OPEN_ITEMS.md updated to match. The ERA5-Land sugarcane region dataset has
+no results (not downloaded: no CDS key).

@@ -27,17 +27,23 @@ What Gage does not do well yet, stated plainly. Evidence files are in
 
 ## FlyBrain
 
-- FlyBrain runs on the graph named by `GET /farm/{id}/anomaly` and on the
-  dashboard. By default that is a **synthetic test graph**, not the real fly
-  connectome.
-- The real MaleCNS v1.0 graph can be built and run (166,700 neurons, 25.6 M
-  connections; 4.3 s per reading on the GPU, 10.4 s on the CPU). On this farm's
-  data it missed the abnormal test reading that the synthetic graph flags, so it
-  is not switched on (test_runs/part5_*).
-- On injected anomalies FlyBrain beat IsolationForest and a z-score baseline
-  (AUROC 0.995-0.998), but the anomalies were synthetic, the data is one farm,
-  and the 1 % false-alarm threshold rests on 125 normal readings
-  (test_runs/part4_eval*).
+- With `FLYBRAIN_GRAPH=malecns` FlyBrain scores readings on the **real MaleCNS
+  v1.0 graph** (mapping B: the fly's thermo- and hygrosensory neurons), as
+  named by `GET /farm/{id}/anomaly` and on the dashboard. Results:
+  [FLYBRAIN_RESULTS.md](FLYBRAIN_RESULTS.md).
+- **It does not beat simple baselines.** On three public datasets a per-channel
+  z-score matched or beat every graph method (AUROC radish 0.858, jute 0.803,
+  grapevine 0.800). The real graph beat a random graph (Wilcoxon p = 0.0026) but
+  not a rewired graph with the same links per neuron (p = 0.136).
+- No method catches a stuck sensor from single readings, and none separates
+  real grapevine mildew days well.
+- The default reference baseline (Karnataka ERA5-Land) has not been downloaded:
+  no Copernicus CDS key on this machine. Until it is, a farm with fewer than
+  2000 clean readings over 14 days gets no FlyBrain score unless
+  `FLYBRAIN_REFERENCE=radish` is set.
+- Each score costs about 0.36 s of GPU time (RTX 3050).
+- The earlier evaluation on farm 1 (AUROC 0.995-0.998, test_runs/part4_eval*)
+  used the synthetic graph and bench-test readings; it is superseded.
 - Mapping soil moisture, temperature and humidity onto fly neurons is a design
   choice, not a biologically validated encoding. A score is a statistical flag
   relative to this farm's own history, not a diagnosis.

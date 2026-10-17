@@ -82,7 +82,11 @@ hardware. Each says what was seen and where the evidence is.
   call took 293 s, consistent with the PC sleeping mid-test. Wall-clock times
   that cross a sleep are not meaningful; server-log timings are.
 
-### Real MaleCNS graph runs, but does not yet separate normal from abnormal
+### Real MaleCNS graph runs, but does not yet separate normal from abnormal (superseded)
+- Superseded by the flybrain-real pass: with settings chosen on public
+  validation data the real graph separates injected anomalies (AUROC 0.754-0.855,
+  docs/FLYBRAIN_RESULTS.md) and is now Gage's live graph; it still does not beat
+  a z-score. The notes below are the earlier state.
 - Built without the 13 GB synapse-point table (flycns only uses that table for
   synapse-centroid positions of neurons without a soma location; the
   neuron-to-neuron graph needs annotations, transmitters and weights):
