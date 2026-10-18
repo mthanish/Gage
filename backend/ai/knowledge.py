@@ -147,6 +147,13 @@ class Retrieval:
     queries: list[str]                       # every text actually searched, for the log
     methods: dict[str, str] = field(default_factory=dict)   # method -> query text
     best_by_method: dict[str, float] = field(default_factory=dict)  # top score each, even below the floor
+    hits_by_method: dict[str, list] = field(default_factory=dict)   # each query's own hits (v10 retry)
+    k: int = 3
+
+    def docs_for(self, method: str) -> list["KnowledgeDoc"]:
+        """The top k chunks found by ONE query (original | sarvam | groq), ranked as retrieve() ranks."""
+        hits = self.hits_by_method.get(method) or []
+        return _merge(hits, k=self.k, queries=[self.methods.get(method, "")]) if hits else []
 
 
 def _has_kannada(text: str) -> bool:
@@ -205,16 +212,18 @@ def _merge(*hit_lists: list[KnowledgeDoc], k: int, queries: list[str] | None = N
 
 def _sarvam_english(question: str) -> str:
     from backend.ai import query_translation as qt
+    from backend.ai.query_units import keep_units_and_numbers
 
     if _has_kannada(question):
-        return qt.kannada_to_english(question)
-    return qt.romanized_kannada_to_english(question)
+        return keep_units_and_numbers(question, qt.kannada_to_english(question))
+    return keep_units_and_numbers(question, qt.romanized_kannada_to_english(question))
 
 
 def _groq_english(question: str) -> str:
     from backend.ai import groq_client
+    from backend.ai.query_units import keep_units_and_numbers
 
-    return groq_client.rewrite_query(question)
+    return keep_units_and_numbers(question, groq_client.rewrite_query(question))
 
 
 def retrieve(question: str, k: int = 3) -> Retrieval:
@@ -239,11 +248,14 @@ def retrieve(question: str, k: int = 3) -> Retrieval:
     queries = {"original": question}
     best: dict[str, float] = {}
     hit_lists = []
+    by_method: dict[str, list] = {}
 
     def _search(method: str, text: str) -> None:
         top = _index.search(text, 1, via=method, min_score=-1.0)
         best[method] = top[0].score if top else 0.0
-        hit_lists.append(_index.search(text, 3 * k, via=method))   # candidates to re-rank
+        hits = _index.search(text, 3 * k, via=method)              # candidates to re-rank
+        hit_lists.append(hits)
+        by_method[method] = hits
 
     _search("original", question)
     if best["original"] < get_settings().retrieval_direct_trigger:
@@ -261,4 +273,4 @@ def retrieve(question: str, k: int = 3) -> Retrieval:
     docs = _merge(*hit_lists, k=k, queries=list(queries.values()))
     logger.info("retrieval: %s -> %s", {m: round(v, 4) for m, v in best.items()},
                 [(d.via, d.score, d.source) for d in docs])
-    return Retrieval(docs, list(queries.values()), queries, best)
+    return Retrieval(docs, list(queries.values()), queries, best, by_method, k)

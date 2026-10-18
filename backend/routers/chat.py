@@ -45,4 +45,5 @@ def chat(
                         provider=result.provider, answer_seconds=result.answer_seconds,
                         fact_check_seconds=result.fact_check_seconds, raw_answer=result.raw_answer,
                         sources=[{"source": d.source, "section": d.title, "score": d.score,
-                                  "via": d.via} for d in result.docs])
+                                  "via": d.via} for d in result.docs],
+                        retry=result.retry)

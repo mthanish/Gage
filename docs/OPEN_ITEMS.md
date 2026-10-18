@@ -10,28 +10,34 @@ hardware. Each says what was seen and where the evidence is.
   18 October). Back to v9: ./models/sarvam_agri_v9 and SARVAM_PROMPT_FORMAT=v9.
   v10's prompt is its plain-text training format (stricter system line, up to 3
   numbered titled chunks, 200 new tokens, no repetition penalty); no chat template.
-- Second run, 18 October, with Sarvam credits topped up and query rewriting working
-  (no "query unavailable" in either server log; test_runs/v10_acceptance.*,
-  test_runs/v9_rerun_acceptance.*), copies of the real database, same script:
+- **Refusal retry (v10 only, backend/ai/orchestrator.py):** when v10 refuses
+  (backend/ai/refusal.py), it is asked once more with the chunks found by the other
+  query rewrite (Sarvam if the first context came mostly from Groq's, and the reverse).
+  Its answer is kept only if it does not refuse too; otherwise the first refusal
+  stays. Every retry is logged ("v10 refusal retry") and returned as `retry` in the
+  chat response. Tests: tests/test_v10_retry.py.
+- **Units and numbers kept through query rewriting (backend/ai/query_units.py):** any
+  number, range or unit (cm, mm, kg, ha, ppm, t/ha, %, percent) of the question that a
+  rewrite lost is added back verbatim; Groq's rewrite prompt also asks to keep them.
+  Tests: tests/test_query_units.py (the 7-8 cm question; live check with GAGE_LIVE=1:
+  Sarvam and Groq kept "7-8 cm" for both the Kanglish and the Kannada question).
+- Results, 18 October, same script, copies of the real database, query rewriting
+  working (test_runs/v10_acceptance.*, test_runs/v9_rerun_acceptance.*):
 
-  | | v10 | v9 |
+  | | v10 (retry + units) | v9 (units) |
   |---|---|---|
-  | key facts | 6/10 | 5/10 |
-  | passed | Q1 Q2 Q4 Q6 Q7 Q9 | Q1 Q3 Q4 Q6 Q9 |
-  | refusals (fixed counter) | 2: Q3, Q6 | 0 |
+  | key facts | 7/10 | 6/10 |
+  | passed | Q1 Q2 Q3 Q4 Q6 Q7 Q9 | Q1 Q2 Q3 Q4 Q6 Q9 |
+  | refusals | 1: Q6 (retried, refused again, kept) | 0 |
+  | retries | Q3 answered on retry (7-8 cm), Q6 refused again | - |
   | invented numbers without caveat | 0 | 0 |
-  | answers with caveats (caveats) | 5 (8) | 8 (18) |
-  | mean words / mean seconds | 22.1 / 10.8 | 37.7 / 15.3 |
 
-- v10 declines answerable questions: Q3 ("sigida maahiti nalli idakke uttara illa ... KVK
-  ge kelidre sari") although it answers the same question in Kannada script (Q4,
-  7-8 cm), and Q6 ("ಸಿಕ್ಕಿರೋ ಮಾಹಿತಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರ ಇಲ್ಲ"). Q6 still counts as passed:
-  its check only forbids inventing crossbreeding or germplasm advice.
-- The first run (without query rewriting, Sarvam out of credits) is kept as
-  *_acceptance_oct18a.*: v10 5/10, v9 5/10.
-- Refusal counter (scripts/acceptance.py) now reads the model's own words
-  (raw_answer) and knows Kanglish and Kannada-script refusals; tests in
-  tests/test_acceptance_refusal.py. The old one counted 0 refusals for v10.
+- Earlier runs kept for comparison: *_oct18a (no query rewriting, Sarvam out of credits:
+  v10 5/10, v9 5/10), *_oct18b (rewriting on, no retry: v10 6/10 with Q3 and Q6
+  refused, v9 5/10), v10_acceptance_oct18c (retry on but Q3's new refusal wording,
+  "... bagge maahiti illa", was not yet recognised, so Q3 was not retried: v10 6/10).
+- Still failing on both: Q5 (no 8 June or Bengaluru), Q8 (v10: no Rs 355; v9: no 14 days),
+  Q10 (neither quotes the soil reading nor says what is missing); v9 also Q7.
 
 ### Services, 18 October (test_runs/services_check.json)
 - Sarvam: key works (one call first: /transliterate "neeru" -> "ನೀರು"); query rewrite

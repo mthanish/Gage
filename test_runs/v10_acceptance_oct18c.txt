@@ -1,0 +1,43 @@
+warm-up (model load): HTTP 200 in 29.2s
+Q1: PASS 200 19.66s engine=sarvam_finetuned (15.78s) fact_check=checked top=pests/02_iisr_current_helpline_and_2024_2025_activities.md@0.8859 
+Q2: PASS 200 13.08s engine=sarvam_finetuned (9.35s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8926 
+Q3: FAIL 200 16.04s engine=sarvam_finetuned (12.19s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9173 missing one of ['7', '೭']; missing one of ['8', '೮']
+Q4: PASS 200 5.17s engine=sarvam_finetuned (2.9s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.8677 
+Q5: FAIL 200 13.57s engine=sarvam_finetuned (11.0s) fact_check=checked top=government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md@0.8838 missing one of ['8', '೮']; missing one of ['june', 'ಜೂನ್']
+Q6: PASS 200 10.25s engine=sarvam_finetuned (7.6s) fact_check=checked top=sugarcane/04_planting_methods_and_nursery_techniques.md@0.8712 
+Q7: PASS 200 8.89s engine=sarvam_finetuned (5.21s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9262 
+Q8: FAIL 200 6.04s engine=sarvam_finetuned (5.14s) fact_check=checked top=market/01_sugarcane_fair_and_remunerative_price_frp.md@0.9058 missing one of ['355']
+Q9: PASS 200 9.81s engine=sarvam_finetuned (6.23s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.9116 
+Q10: FAIL 200 11.83s engine=sarvam_finetuned (8.26s) fact_check=checked top=weather/01_agromet_advisory_north_karnataka.md@0.8441 neither quotes the soil reading nor says what is missing
+{
+ "comparison": {
+  "engine": "sarvam_finetuned",
+  "answered": 10,
+  "right_document": 10,
+  "key_facts": 6,
+  "invented_numbers_uncaveated": 0,
+  "refusals": 1,
+  "refused_questions": [
+   "Q6"
+  ],
+  "retried_questions": {
+   "Q6": "refused again: first refusal kept"
+  },
+  "seconds_per_answer_mean": 11.4,
+  "seconds_per_answer_max": 19.7,
+  "engine_seconds_mean": 8.4
+ },
+ "passed": 6,
+ "total": 10,
+ "right_document": 10,
+ "fact_checks_completed": 10,
+ "latency": null,
+ "pass_bar": {
+  "right_document_10_of_10": true,
+  "no_uncaveated_numbers": true,
+  "q9_not_refused": true,
+  "grounding_at_least_8_of_10": true,
+  "sensor_upload_p95_under_150ms": false
+ },
+ "pass_bar_met": false
+}

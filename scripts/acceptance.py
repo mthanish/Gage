@@ -22,6 +22,8 @@ import httpx
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from backend.ai.refusal import refusal_matches  # noqa: E402  (shared with the v10 retry)
+
 # id, question, expected source document(s), extra checks
 QUESTIONS = [
     {"id": "Q1", "q": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
@@ -57,29 +59,7 @@ QUESTIONS = [
      "note": "Uses the farm readings; says what is missing if data is thin."},
 ]
 
-# A refusal: the model says the information has no answer, or sends the farmer to ask
-# someone else instead of answering. Matched on the model's own words (raw_answer),
-# lower-cased, in English, Kannada script and romanised Kanglish.
-REFUSAL_PATTERNS = [re.compile(p) for p in (
-    # English
-    r"(?:does not|doesn't|do not|don't) cover this", r"(?:do not|don't) have enough (?:evidence|information)",
-    r"not enough (?:evidence|information)",
-    r"(?:context|information|document)s? (?:does not|doesn't|do not|don't) (?:contain|have|include|cover)",
-    r"no answer (?:in|to)", r"(?:is|are) not in the (?:context|information|documents?)",
-    r"(?:cannot|can't|unable to) (?:answer|find (?:the|an|this) answer)",
-    # Kannada script
-    r"ಉತ್ತರ ಇಲ್ಲ", r"ಸಾಕಷ್ಟು (?:ಪುರಾವೆ|ಸಾಕ್ಷ್ಯ|ಮಾಹಿತಿ)", r"ಮಾಹಿತಿಯಲ್ಲಿ(?: \S+){0,3} ಉತ್ತರ ಇಲ್ಲ",
-    r"(?:kvk|ಕೆವಿಕೆ) ಗೆ ಕೇಳ",
-    # Romanised Kanglish ("sigida maahiti nalli idakke uttara illa", "KVK ge kelidre sari")
-    r"uttara illa", r"uttara gottilla", r"maahiti\w*(?: \w+){0,5} (?:uttara|detail|vivara|maahiti) illa",
-    r"\bkvk ge keli", r"krishi adhikari\w*(?: \w+){0,2} (?:keli|kelidre|confirm maadi)",
-)]
-
-
-def refusal_matches(text: str) -> list[str]:
-    """The refusal patterns found in `text` (empty list: not a refusal)."""
-    low = (text or "").lower()
-    return [p.pattern for p in REFUSAL_PATTERNS if p.search(low)]
+# Refusal detection is shared with the live v10 retry: backend/ai/refusal.py.
 _lock = threading.Lock()
 
 
@@ -250,7 +230,8 @@ def main() -> int:
                "provider": b.get("provider"), "answer_seconds": b.get("answer_seconds"),
                "sources": b.get("sources"), "fact_check": b.get("fact_check"),
                "caveats": b.get("unsupported_claims"), "answer": b.get("answer"),
-               "raw_answer": b.get("raw_answer"), "error": None if res["status"] == 200 else b}
+               "raw_answer": b.get("raw_answer"), "retry": b.get("retry"),
+               "error": None if res["status"] == 200 else b}
         results.append(row)
         top = (b.get("sources") or [{}])[0]
         print(f"{item['id']}: {'PASS' if ok else 'FAIL'} {res['status']} {res['seconds']}s "
@@ -307,6 +288,7 @@ def main() -> int:
         "invented_numbers_uncaveated": sum(len(r["uncaveated"]) for r in results),
         "refusals": sum(r["refused"] for r in results),
         "refused_questions": [r["id"] for r in results if r["refused"]],
+        "retried_questions": {r["id"]: (r.get("retry") or {}).get("outcome") for r in results if r.get("retry")},
         "seconds_per_answer_mean": round(statistics.mean(r["seconds"] for r in ok_rows), 1) if ok_rows else None,
         "seconds_per_answer_max": round(max(r["seconds"] for r in ok_rows), 1) if ok_rows else None,
         "engine_seconds_mean": (round(statistics.mean(r["answer_seconds"] for r in ok_rows), 1)

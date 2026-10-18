@@ -1,4 +1,5 @@
-"""Refusal detection in scripts/acceptance.py: English, Kannada script and Kanglish.
+"""Refusal detection (backend/ai/refusal.py, used by the v10 retry and scripts/acceptance.py):
+English, Kannada script and Kanglish.
 
     python -m pytest tests/test_acceptance_refusal.py -q
 The examples are real model answers from test_runs/v10_acceptance.json,
@@ -10,8 +11,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from acceptance import refusal_matches  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from backend.ai.refusal import refusal_matches  # noqa: E402
 
 REFUSALS = [
     "Anna, sigida maahiti nalli idakke uttara illa. Tappu number helbaradu antha naanu guess maadalla, KVK ge kelidre sari.",
@@ -19,6 +20,10 @@ REFUSALS = [
     "Illa. Idu prati irrigation nalli kelidre saaku, adre ee maahiti nalli irrigation frequency bagge detail illa. "
     "Nimma hattira iro KVK athava krishi adhikari hattira confirm maadi.",
     "KVK ge kelidre sari.",
+    # v10, Q3, 18 October third run: missed before "maahiti illa" was a pattern
+    "Illa antha heltini, sir, ee document nalli prati irrigation application ge kodbeku aaplogal bagge maahiti "
+    "illa -- idu total seasonal water requirement (1,500-2,500 mm) bagge matra ide. Nimma question general "
+    "agirodrinda suma full field guide nalli keli.",
     "The context does not contain the answer to this question.",
     "I don't have enough information to answer that.",
     "Gage's sources do not cover this.",

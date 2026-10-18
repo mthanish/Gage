@@ -296,7 +296,9 @@ _REWRITE_SYSTEM = (
     "or Kannada written in Latin letters (Kanglish); words like anna, sir, nodi, heli, "
     "madi, yaake, yavaga, eshtu are conversational Kannada, not crop terms. Keep "
     "domain terms (crop stage, pest, disease, nutrient, organisation names such as "
-    "IISR or ICAR, units). Reply with only the query, at most 15 words, no quotes."
+    "IISR or ICAR). Keep every number and unit exactly as written (for example 7-8 cm, "
+    "mm, kg, ha, ppm, t/ha, percent); never convert units. Reply with only the query, "
+    "at most 15 words, no quotes."
 )
 
 

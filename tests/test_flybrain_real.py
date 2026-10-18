@@ -120,7 +120,7 @@ def test_normal_not_flagged_and_spike_flagged():
 
 def test_own_baseline_turns_alerts_on():
     """A farm with 2000+ clean normal readings over 14+ days gets its own baseline, and then
-    a 6-SD temperature spike raises an anomaly alert. Readings: the first rows of the cleaned
+    a temperature far outside its range (max + 6 SD) raises an anomaly alert. Readings: the first rows of the cleaned
     radish baseline slice that pass Gage's normal rule, re-timed every 10 minutes from
     2026-10-01 (after the bench-test cutoff)."""
     import csv
@@ -148,8 +148,12 @@ def test_own_baseline_turns_alerts_on():
         for i, v in enumerate(vals):
             db.add(SensorReading(node_id="own-node", farm_id=farm.id, timestamp=t0 + timedelta(minutes=10 * i), **v))
         last = vals[-1]
+        # Clearly outside the farm's own range: the baseline's highest temperature + 6 SD. (A
+        # +6 SD spike on the last reading stayed inside the range, scored within 0.0017 of the
+        # threshold and flipped between runs with GPU summation order: 18 October.)
+        hot = max(v["temperature"] for v in vals) + 6 * sd
         spike = SensorReading(node_id="own-node", farm_id=farm.id, timestamp=t0 + timedelta(minutes=10 * len(vals)),
-                              **dict(last, temperature=last["temperature"] + 6 * sd))
+                              **dict(last, temperature=hot))
         db.add(spike)
         db.commit()
         t = time.time()
@@ -159,7 +163,7 @@ def test_own_baseline_turns_alerts_on():
         n_alerts = len(alerts._open(db, "own-node", "anomaly"))
         s_spike = SimpleNamespace(**{k: getattr(s_spike, k) for k in ("score", "threshold", "is_anomalous")})
     anomaly.shutdown()
-    result = {"readings": len(vals), "days": round(10 * len(vals) / 1440, 1), "spike_temperature": last["temperature"] + 6 * sd,
+    result = {"readings": len(vals), "days": round(10 * len(vals) / 1440, 1), "spike_temperature": hot,
               "spike_score": s_spike.score, "threshold": s_spike.threshold, "spike_flagged": s_spike.is_anomalous,
               "open_anomaly_alerts_after": n_alerts, "baseline_source": status["baseline_source"],
               "alerts": status["alerts"], "seconds": round(time.time() - t, 1)}
