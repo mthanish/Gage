@@ -1,0 +1,55 @@
+{
+ "adapter": "./models/sarvam_agri_v10",
+ "load_seconds": 24.0,
+ "prompt_format": "chat_template.jinja",
+ "answers": {
+  "Q2": {
+   "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+   "docs": [
+    "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+    "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md"
+   ],
+   "prompt_tokens": 569,
+   "bos_tokens": 1,
+   "seconds": 11.4,
+   "answer": "Ratoon crops nalli chlorosis ge calcium carbonate athava high pH soils ella barbarahudilla, adre calcareous soils matra specifically common ide. Idu try madi sir."
+  },
+  "Q3": {
+   "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+   "docs": [
+    "government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md",
+    "irrigation/01_irrigation_water_management.md",
+    "sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md"
+   ],
+   "prompt_tokens": 778,
+   "bos_tokens": 1,
+   "seconds": 18.5,
+   "answer": "The document says \"net irrigation water requirement by technique\" -- it lists three techniques, two being furrow irrigation (1,878 mm), skip furrow (1,408 mm), and drip (1,186 mm). This shows how drip kammi suma 37% net water use jasti madabahudu conventional furrow irrigation nalli equal crop water need mattu maadi."
+  },
+  "Q7": {
+   "question": "Sir every time watering how much depth I give, any standard number?",
+   "docs": [
+    "irrigation/01_irrigation_water_management.md",
+    "sugarcane/02_land_preparation.md",
+    "sugarcane/02_land_preparation.md"
+   ],
+   "prompt_tokens": 386,
+   "bos_tokens": 1,
+   "seconds": 6.7,
+   "answer": "The general guideline recommends applying about seven times the amount of water as your top layer -- around seventy percent more than what you would normally use on other crops."
+  },
+  "Q8": {
+   "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
+   "docs": [
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md"
+   ],
+   "prompt_tokens": 573,
+   "bos_tokens": 1,
+   "seconds": 3.7,
+   "answer": "Income source from farm -- please do not quote me directly but I will say this:"
+  }
+ },
+ "example_prompt": "<s>[INST] <<SYS>>\nYou are Gage, an AI assistant that provides accurate, practical agricultural advice in Kannada-English.\n<</SYS>>\n\nContext:\n- Farmers on calcareous or high-pH soils (common in parts of Karnataka's black-soil tracts) should watch for chlorosis symptoms (interveinal yellowing of younger leaves) especially in ratoon crops, and apply combined foliar + soil iron treatment rather than a single application, since the source material documents six distinct combined strategies rather than one standalone fix.\n- Soil testing against the documented critical thresholds (e.g., Fe below 4.2–6.3 ppm depending on soil type) should guide whether a general basal micronutrient mix or a targeted single-nutrient correction is warranted.\n- During drought-related contingency management, proactively apply the FeSO₄+ZnSO₄+urea foliar spray rather than waiting for visible chlorosis symptoms, since iron deficiency is a known secondary effect of extended dry spells.\n\n- Iron chlorosis has been observed in nearly all sugarcane-growing states of India, particularly Madhya Pradesh, Maharashtra, Tamil Nadu, and Bihar; it is most severe on calcareous soils and tends to intensify with successive ratoons.\n- **Six documented treatments for lime-induced iron chlorosis:**\n  1. Foliar spray of 2% FeSO₄ solution combined with 0.5% MnSO₄ and 2% urea, applied two to three times.\n  2. Soil application of FeSO₄ at 25 kg/ha.\n  3. Soil application of press mud (5 t/ha) combined with iron pyrite (2 t/ha).\n  4. Soil application of farm yard manure (25 t/ha) plus foliar application of 1.5% FeSO₄ with 1% urea at weekly intervals, and 1% ZnSO₄ at monthly intervals.\n  5. Soil application of elemental sulphur at 30–40 kg/ha, applied 3 weeks before planting.\n  6. Foliar spray of Fe-EDTA (50 ppm solution).\n\nFarmer's question:\nRatoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli. [/INST]\n"
+}

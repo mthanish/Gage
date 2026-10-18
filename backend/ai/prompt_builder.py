@@ -258,17 +258,30 @@ def _conversation_block(ctx: FarmContext) -> str:
     return f"\n\n# CONVERSATION MEMORY (recent turns, for context)\n{turns}"
 
 
-def build_compact(docs: list[KnowledgeDoc], question: str) -> tuple[str, str]:
+V10_MAX_CHUNKS = 3
+V10_MAX_CHUNK_CHARS = 900
+
+
+def build_compact(docs: list[KnowledgeDoc], question: str, fmt: str = "plain") -> tuple[str, str]:
     """(context, farmer turn) for the fine-tuned Sarvam-1 adapter: retrieved
     knowledge and the farmer's own question, nothing else.
+
+    fmt "plain" (v9 and older): every retrieved chunk's text, blank line between.
+    fmt "numbered" (v10, as trained): at most V10_MAX_CHUNKS chunks, each
+    "[n] <title>" on its own line then its text (at most V10_MAX_CHUNK_CHARS
+    characters), blank line between.
 
     No farm sensor data is sent to this model. Readings in the context and
     readings appended to the question both tested worse than none (2026-10-04
     verification runs: the model answered the readings instead of the question).
     Sensor data still drives alerts and the health score, outside the model.
     """
-    context = "\n\n".join(d.text for d in docs) if docs else "No knowledge-base entry matched."
-    return context, question
+    if not docs:
+        return "No knowledge-base entry matched.", question
+    if fmt == "numbered":
+        return "\n\n".join(f"[{i}] {d.title}\n{d.text[:V10_MAX_CHUNK_CHARS]}"
+                           for i, d in enumerate(docs[:V10_MAX_CHUNKS], 1)), question
+    return "\n\n".join(d.text for d in docs), question
 
 
 _NUM = re.compile(r"\d+(?:\.\d+)?")

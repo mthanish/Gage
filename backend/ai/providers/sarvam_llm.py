@@ -6,12 +6,20 @@ over the base model — never as a standalone model. Loading happens once, when
 the provider is constructed by the first chat request that asks for this engine
 (ai/service.get_llm; never at server startup); later requests only run generation.
 
-The prompt reproduces the training format from Gage_Sarvam_Finetune_Colab.ipynb
-exactly (### System / ### Context / ### Farmer / ### Assistant); measured on the
-real adapter, it scores lower loss than the tokenizer's [INST] chat template. The
-model was trained with max_length=1024 on (knowledge, question, answer) rows, so
-it receives the compact prompt: retrieved knowledge in ### Context and the
-farmer's own question in ### Farmer. No farm sensor readings are sent to it.
+The prompt reproduces the plain-text training format of the adapter in use
+(SARVAM_PROMPT_FORMAT), tokenized normally with the BOS token added; no chat
+template (every adapter folder carries the tokenizer's chat_template.jinja because
+TRL saves it, but none was trained with it):
+- v9 (sarvam_agri_final, v9; Gage_Sarvam_Finetune_Colab.ipynb): ### System /
+  ### Context (every retrieved chunk's text) / ### Farmer / ### Assistant; measured
+  on the adapter, lower loss than the tokenizer's [INST] chat template. Generation:
+  greedy, SARVAM_MAX_NEW_TOKENS, repetition penalty 1.1.
+- v10 (sarvam_agri_v10): the same four sections, a stricter system line
+  (SYSTEM_PROMPT_V10), and the context as up to 3 chunks, each "[n] <title>" then
+  its text (prompt_builder.build_compact fmt="numbered"). Generation as in the v10
+  eval: greedy, 200 new tokens, no repetition penalty.
+Either way the model receives the compact prompt: retrieved knowledge and the
+farmer's own question. No farm sensor readings are sent to it.
 
 Generation is CPU/GPU-bound and blocking; callers must run it off the event
 loop (the routers do, via a threadpool). A lock serialises generations so
@@ -39,9 +47,22 @@ SYSTEM_PROMPT = ("You are Gage, an AI assistant that provides accurate, "
                  "practical agricultural advice in Kannada-English.")
 
 
-def build_prompt(question: str, context: str) -> str:
-    """The exact training template, ending where the model must continue."""
-    return (f"### System\n{SYSTEM_PROMPT}\n\n"
+# v10's training system line, character for character.
+SYSTEM_PROMPT_V10 = (SYSTEM_PROMPT + " Answer only from the context. Use only numbers that appear in "
+                     "the context. If the context does not contain the answer, say so.")
+
+# Per format: system line, how build_compact lays out the context, generation settings.
+FORMATS = {
+    "v9": {"system": SYSTEM_PROMPT, "context": "plain", "max_new_tokens": None, "repetition_penalty": 1.1},
+    "v10": {"system": SYSTEM_PROMPT_V10, "context": "numbered", "max_new_tokens": 200,
+            "repetition_penalty": None},
+}
+
+
+def build_prompt(question: str, context: str, fmt: str = "v9") -> str:
+    """The exact training prompt, ending with "### Assistant" and one newline, where the
+    model must continue. One blank line between sections."""
+    return (f"### System\n{FORMATS[fmt]['system']}\n\n"
             f"### Context\n{context}\n\n"
             f"### Farmer\n{question}\n\n"
             f"### Assistant\n")
@@ -64,6 +85,10 @@ class SarvamFinetunedLLMProvider(LLMProvider):
 
     def __init__(self) -> None:
         s = get_settings()
+        if s.sarvam_prompt_format not in FORMATS:
+            raise ValueError(f"SARVAM_PROMPT_FORMAT={s.sarvam_prompt_format!r}: use one of {sorted(FORMATS)}")
+        self._format = s.sarvam_prompt_format
+        self.context_format = FORMATS[self._format]["context"]   # read by the orchestrator
         adapter = Path(s.sarvam_adapter_path)
         if not (adapter / "adapter_config.json").is_file():
             raise FileNotFoundError(
@@ -173,20 +198,20 @@ class SarvamFinetunedLLMProvider(LLMProvider):
         self._model = PeftModel.from_pretrained(base, str(adapter)).eval()
         self._device = "cuda:0" if device == "cuda" else "cpu"
         self._torch = torch
-        self._max_new_tokens = s.sarvam_max_new_tokens
+        self._max_new_tokens = FORMATS[self._format]["max_new_tokens"] or s.sarvam_max_new_tokens
         self._lock = threading.Lock()
         gpu = (f"{torch.cuda.get_device_name(0)}, {torch.cuda.memory_allocated(0) / 2**30:.2f} GiB "
                f"allocated of {torch.cuda.get_device_properties(0).total_memory / 2**30:.2f} GiB"
                if device == "cuda" else "none")
-        logger.info("fine-tuned Sarvam-1 loaded: base=%s adapter=%s device=%s quantization=%s "
-                    "torch=%s cuda_available=%s gpu=[%s] in %.1fs",
-                    s.sarvam_base_model, adapter, self._device, quant, torch.__version__, cuda,
-                    gpu, time.perf_counter() - t0)
+        logger.info("fine-tuned Sarvam-1 loaded: base=%s adapter=%s prompt_format=%s device=%s "
+                    "quantization=%s torch=%s cuda_available=%s gpu=[%s] in %.1fs",
+                    s.sarvam_base_model, adapter, self._format, self._device, quant, torch.__version__,
+                    cuda, gpu, time.perf_counter() - t0)
 
     def answer(self, question: str, context: str, language: str) -> str:
         # `language` is not passed to the model: it was trained to answer in the
         # farmer's own register, and the prompt carries the farmer's words.
-        prompt = build_prompt(question, context)
+        prompt = build_prompt(question, context, self._format)
         try:
             inputs = self._tokenizer(prompt, return_tensors="pt").to(self._device)
             t0 = time.perf_counter()
@@ -195,7 +220,8 @@ class SarvamFinetunedLLMProvider(LLMProvider):
                     **inputs,
                     max_new_tokens=self._max_new_tokens,
                     do_sample=False,                 # deterministic advice
-                    repetition_penalty=1.1,
+                    **({"repetition_penalty": FORMATS[self._format]["repetition_penalty"]}
+                       if FORMATS[self._format]["repetition_penalty"] else {}),
                     pad_token_id=self._tokenizer.pad_token_id,
                     eos_token_id=self._tokenizer.eos_token_id,
                 )

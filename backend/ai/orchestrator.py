@@ -64,7 +64,8 @@ class AIOrchestrator:
         # is knowledge + the farmer's question only; no sensor readings.
         model_question = question
         if llm.prompt_style == "compact":
-            context, model_question = prompt_builder.build_compact(retrieval.docs, question)
+            context, model_question = prompt_builder.build_compact(
+                retrieval.docs, question, getattr(llm, "context_format", "plain"))
         else:
             context = prompt_builder.build(ctx, retrieval.docs, question)
 

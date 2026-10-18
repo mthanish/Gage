@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     # Matches training (QLoRA, 4-bit NF4). 4bit | 8bit | none. Quantization needs CUDA.
     sarvam_quantization: str = "4bit"
     sarvam_max_new_tokens: int = 256
+    # Prompt format the adapter was trained with: v9 (sarvam_agri_final, v9) or v10
+    # (sarvam_agri_v10: stricter system line, numbered titled chunks, 200 new tokens).
+    sarvam_prompt_format: str = "v9"
 
     # Retrieval (RAG) over the curated knowledge base documents.
     knowledge_base_dir: str = "./knowledge_base"

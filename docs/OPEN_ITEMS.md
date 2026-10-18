@@ -3,6 +3,33 @@
 Things that are not finished, or that need someone with access, a decision or
 hardware. Each says what was seen and where the evidence is.
 
+## Fine-tuned model v10 (branch v10-model, 18 October 2026)
+
+### v10 vs v9 on the 10-question acceptance test: same score, different answers
+- SARVAM_PROMPT_FORMAT=v10 sends v10 its plain-text training prompt (stricter system
+  line, up to 3 numbered titled chunks, 200 new tokens, no repetition penalty); v9
+  keeps its own (SARVAM_PROMPT_FORMAT=v9, the default). No chat template is used.
+- Same day, same conditions, copies of the real database
+  (test_runs/v10_acceptance.*, test_runs/v9_rerun_acceptance.*): key facts v10 5/10,
+  v9 5/10 (v9's rerun passed and failed exactly the same questions as its 14 October
+  run). v10 passed Q7 (7-8 cm) where v9 failed; v9 passed Q3 where v10 failed. Both
+  0 uncaveated invented numbers, 10/10 right document, 10/10 fact checks completed.
+- v10's answers are shorter (21.5 vs 36.2 words) and needed fewer caveats (5 answers,
+  8 caveats vs 8 answers, 16 caveats). But v10 said the information had no answer on
+  Q3 (Kanglish; it answered the same question in Kannada script, Q4) and Q6, where the
+  retrieved context did have one; the acceptance "refusals" count misses these
+  Kanglish refusals.
+- .env still runs v9. Switching is a decision: v10 is not better on key facts.
+
+### Environment problems seen during the v10 runs
+- The Sarvam account is out of credits: query translation/transliteration returned
+  HTTP 402 "No credits available" on 18 October, so Kannada questions were retrieved
+  without the rewrite (both engines alike). Speech (STT/TTS) uses the same account.
+- Avast's HTTPS scanning ("Avast Web/Mail Shield Root") makes Python clients that use
+  the certifi bundle fail TLS outside the server process (CERTIFICATE_VERIFY_FAILED in
+  scripts run from this shell); urllib and curl, which trust the Windows store, work.
+  Not changed here.
+
 ## From the real-connectome FlyBrain pass (branch flybrain-real, October 2026)
 
 ### The task instructions arrived in two pieces (resolved)
