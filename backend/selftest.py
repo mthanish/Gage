@@ -574,8 +574,9 @@ def test_flybrain_anomaly() -> None:
         db.add(SensorReading(node_id=node.id, farm_id=farm.id, temperature=26.0, humidity=65.0,
                              soil_moisture=0.0, timestamp=datetime(2026, 9, 3) + timedelta(minutes=i)))
     db.commit()
-    env = {"FLYBRAIN_BASELINE_SIZE": "10", "FLYBRAIN_HELDOUT_SIZE": "10", "FLYBRAIN_SIM_STEPS": "400",
-           "FLYBRAIN_MIN_CLEAN_ROWS": "25"}
+    # The synthetic graph, whatever .env sets (the real graph is tested in tests/test_flybrain_real.py).
+    env = {"FLYBRAIN_GRAPH": "synthetic", "FLYBRAIN_BASELINE_SIZE": "10", "FLYBRAIN_HELDOUT_SIZE": "10",
+           "FLYBRAIN_SIM_STEPS": "400", "FLYBRAIN_MIN_CLEAN_ROWS": "25"}
     os.environ.update(env)
     get_settings.cache_clear()
     try:

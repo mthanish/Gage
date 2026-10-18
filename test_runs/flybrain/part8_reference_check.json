@@ -1,0 +1,78 @@
+{
+ "readings": 173,
+ "farm_values": {
+  "temperature": [
+   23.0,
+   26.9,
+   30.5
+  ],
+  "humidity": [
+   55.0,
+   68.0,
+   88.0
+  ],
+  "soil_moisture": [
+   11.0,
+   60.0,
+   100.0
+  ]
+ },
+ "references": {
+  "karnataka_era5": {
+   "reference_range": {
+    "temperature": [
+     11.58,
+     41.29
+    ],
+    "humidity": [
+     5.5,
+     100.0
+    ],
+    "soil_moisture": [
+     11.95,
+     52.0
+    ]
+   },
+   "threshold_p99": 0.2432,
+   "flagged": 90,
+   "share_flagged": 0.5202,
+   "score_min_median_max": [
+    0.1797,
+    0.2464,
+    0.4245
+   ],
+   "normalised_soil_min_max": [
+    -0.024,
+    2.199
+   ]
+  },
+  "radish": {
+   "reference_range": {
+    "temperature": [
+     23.2,
+     33.0
+    ],
+    "humidity": [
+     59.7,
+     96.9
+    ],
+    "soil_moisture": [
+     4.0,
+     100.0
+    ]
+   },
+   "threshold_p99": 0.2335,
+   "flagged": 64,
+   "share_flagged": 0.3699,
+   "score_min_median_max": [
+    0.1982,
+    0.2201,
+    0.8084
+   ],
+   "normalised_soil_min_max": [
+    0.073,
+    1.0
+   ]
+  }
+ }
+}

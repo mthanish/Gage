@@ -169,6 +169,8 @@ class ChatResponse(BaseModel):
     raw_answer: str | None = None
     # Retrieved knowledge chunks: source document, section and score.
     sources: list[dict] = []
+    # v10 only: it refused and was asked once more with the other query rewrite's chunks.
+    retry: dict | None = None
 
 
 # --- voice ---

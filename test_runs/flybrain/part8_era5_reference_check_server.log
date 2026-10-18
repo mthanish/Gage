@@ -1,0 +1,75 @@
+INFO:     Started server process [4212]
+INFO:     Waiting for application startup.
+W1017 15:45:19.831000 4212 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+2026-10-17 15:45:22,050 sentence_transformers.SentenceTransformer INFO Load pretrained SentenceTransformer: ./models/embeddings/multilingual-e5-small
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|#6        | 1/6 [00:05<00:26,  5.38s/it]Batches:  33%|###3      | 2/6 [00:09<00:18,  4.67s/it]Batches:  50%|#####     | 3/6 [00:12<00:11,  3.99s/it]Batches:  67%|######6   | 4/6 [00:15<00:06,  3.44s/it]Batches:  83%|########3 | 5/6 [00:17<00:02,  2.88s/it]Batches: 100%|##########| 6/6 [00:17<00:00,  1.99s/it]Batches: 100%|##########| 6/6 [00:17<00:00,  2.91s/it]
+2026-10-17 15:45:41,307 gage.knowledge INFO knowledge index built: 167 chunks from 25 documents (./models/embeddings/multilingual-e5-small)
+2026-10-17 15:45:41,553 gage.seed INFO seeded demo farmer/farm/node (phone=9999999999, node_key=demo-node-key-123)
+2026-10-17 15:45:41,556 gage.offline INFO offline watcher started: every 60s, offline after 180s silence
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63492 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58566 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58567 - "GET / HTTP/1.1" 200 OK
+2026-10-17 15:45:42,852 gage.dataset INFO dataset entry for obs caf18ef0212a499a80ba7423bf63d0da (q=40, NEW, labels=['normal_growth'])
+2026-10-17 15:45:42,853 gage.observation_service INFO sensors merged into observation caf18ef0212a499a80ba7423bf63d0da (node=demo-node-1, 0 alert(s))
+2026-10-17 15:45:42,872 gage.realtime INFO dashboard updated: broadcast 'observation' -> 0 client(s)
+INFO:     127.0.0.1:58568 - "POST /node/sensors HTTP/1.1" 200 OK
+2026-10-17 15:45:47,008 httpx INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-17 15:45:47,016 gage.ai.groq_client INFO groq fact_check on openai/gpt-oss-20b: 434 prompt + 183 completion tokens in 2.55s (7285 left)
+2026-10-17 15:45:47,016 gage.claim_check INFO grounding checked in 4.13s: 1 claims, 1 flagged
+2026-10-17 15:45:47,030 gage.dataset INFO dataset entry for obs caf18ef0212a499a80ba7423bf63d0da (q=40, NEW, labels=['normal_growth'])
+2026-10-17 15:45:47,030 gage.observation_service INFO AI summary generated for observation caf18ef0212a499a80ba7423bf63d0da
+2026-10-17 15:45:49,981 gage.flybrain ERROR farm 1: FlyBrain real graph could not be fitted
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\Zaids Work\Gage\backend\ai\flybrain_worker.py", line 56, in reference_live
+    return flybrain_live.reference(spec, name, csv_paths, cache_dir, n_base, n_val)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Zaids Work\Gage\backend\ai\flybrain_live.py", line 155, in reference
+    fitted = fit(spec, base, val)
+  File "D:\Zaids Work\Gage\backend\ai\flybrain_live.py", line 98, in fit
+    Xb = _rates(spec, base)
+  File "D:\Zaids Work\Gage\backend\ai\flybrain_live.py", line 84, in _rates
+    out = [st["engine"].run(act, rates[i:i + BATCH], SIM_SEED, [steps], readout=st["readout"])[0]
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Zaids Work\Gage\backend\ai\flybrain_batch.py", line 77, in run
+    last.masked_fill_(spike, k)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Zaids Work\Gage\backend\services\anomaly.py", line 305, in _fit_live
+    fitted = _in_worker("reference_live", spec, ref, [p.strip() for p in paths],
+                        s.flybrain_reference_cache_dir, s.flybrain_live_baseline_size,
+                        s.flybrain_live_validation_size)
+  File "D:\Zaids Work\Gage\backend\services\anomaly.py", line 138, in _in_worker
+    return _worker().submit(getattr(flybrain_worker, fn), *args).result()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+2026-10-17 15:49:41,628 gage.alerts INFO node demo-node-1 offline: no contact for 239s
+2026-10-17 15:49:41,629 gage.alerts INFO alert raised: node_offline node=demo-node-1 value=None
+2026-10-17 15:49:41,642 gage.realtime INFO dashboard updated: broadcast 'node_health' -> 0 client(s)
+2026-10-17 15:49:41,642 gage.realtime INFO dashboard updated: broadcast 'alert' -> 0 client(s)
+INFO:     127.0.0.1:63912 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63913 - "GET /farm/1/anomaly HTTP/1.1" 200 OK

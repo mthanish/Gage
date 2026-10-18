@@ -1,0 +1,6 @@
+radish real_A0 86s
+radish real_A1 168s
+radish real_A2 250s
+radish real_A3 342s
+radish real_A4 420s
+EXIT:127

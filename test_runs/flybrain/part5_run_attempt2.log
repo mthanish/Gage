@@ -1,0 +1,26 @@
+radish real_A0 1s
+radish real_A1 2s
+radish real_A2 2s
+radish real_A3 3s
+radish real_A4 3s
+radish real_B 4s
+radish random0 23s
+radish random1 41s
+radish random2 60s
+radish random3 78s
+radish random4 97s
+radish shuffled0 100s
+radish shuffled1 102s
+radish shuffled2 105s
+radish shuffled3 108s
+radish shuffled4 111s
+jute real_A0 1s
+jute real_A1 1s
+jute real_A2 2s
+jute real_A3 3s
+jute real_A4 3s
+jute real_B 4s
+jute random0 1021s
+jute random1 2122s
+jute random2 3225s
+^C

@@ -1,0 +1,59 @@
+Question: Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.
+Retrieved chunks: 2 (nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md, nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md)
+Tokens: v9 570, v10 664
+
+v10 rule checks:
+  PASS  ends with '### Assistant' + one newline
+  PASS  sections separated by one blank line
+  PASS  chunks numbered from 1
+  PASS  at most 3 chunks
+  PASS  chunk text at most 900 chars
+  PASS  one BOS token, first
+
+============================== v9 prompt ==============================
+### System
+You are Gage, an AI assistant that provides accurate, practical agricultural advice in Kannada-English.
+
+### Context
+- Farmers on calcareous or high-pH soils (common in parts of Karnataka's black-soil tracts) should watch for chlorosis symptoms (interveinal yellowing of younger leaves) especially in ratoon crops, and apply combined foliar + soil iron treatment rather than a single application, since the source material documents six distinct combined strategies rather than one standalone fix.
+- Soil testing against the documented critical thresholds (e.g., Fe below 4.2–6.3 ppm depending on soil type) should guide whether a general basal micronutrient mix or a targeted single-nutrient correction is warranted.
+- During drought-related contingency management, proactively apply the FeSO₄+ZnSO₄+urea foliar spray rather than waiting for visible chlorosis symptoms, since iron deficiency is a known secondary effect of extended dry spells.
+
+- Iron chlorosis has been observed in nearly all sugarcane-growing states of India, particularly Madhya Pradesh, Maharashtra, Tamil Nadu, and Bihar; it is most severe on calcareous soils and tends to intensify with successive ratoons.
+- **Six documented treatments for lime-induced iron chlorosis:**
+  1. Foliar spray of 2% FeSO₄ solution combined with 0.5% MnSO₄ and 2% urea, applied two to three times.
+  2. Soil application of FeSO₄ at 25 kg/ha.
+  3. Soil application of press mud (5 t/ha) combined with iron pyrite (2 t/ha).
+  4. Soil application of farm yard manure (25 t/ha) plus foliar application of 1.5% FeSO₄ with 1% urea at weekly intervals, and 1% ZnSO₄ at monthly intervals.
+  5. Soil application of elemental sulphur at 30–40 kg/ha, applied 3 weeks before planting.
+  6. Foliar spray of Fe-EDTA (50 ppm solution).
+
+### Farmer
+Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.
+
+### Assistant
+
+============================== v10 prompt ==============================
+### System
+You are Gage, an AI assistant that provides accurate, practical agricultural advice in Kannada-English. Answer only from the context. Use only numbers that appear in the context. If the context does not contain the answer, say so.
+
+### Context
+[1] Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations
+- Farmers on calcareous or high-pH soils (common in parts of Karnataka's black-soil tracts) should watch for chlorosis symptoms (interveinal yellowing of younger leaves) especially in ratoon crops, and apply combined foliar + soil iron treatment rather than a single application, since the source material documents six distinct combined strategies rather than one standalone fix.
+- Soil testing against the documented critical thresholds (e.g., Fe below 4.2–6.3 ppm depending on soil type) should guide whether a general basal micronutrient mix or a targeted single-nutrient correction is warranted.
+- During drought-related contingency management, proactively apply the FeSO₄+ZnSO₄+urea foliar spray rather than waiting for visible chlorosis symptoms, since iron deficiency is a known secondary effect of extended dry spells.
+
+[2] Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information
+- Iron chlorosis has been observed in nearly all sugarcane-growing states of India, particularly Madhya Pradesh, Maharashtra, Tamil Nadu, and Bihar; it is most severe on calcareous soils and tends to intensify with successive ratoons.
+- **Six documented treatments for lime-induced iron chlorosis:**
+  1. Foliar spray of 2% FeSO₄ solution combined with 0.5% MnSO₄ and 2% urea, applied two to three times.
+  2. Soil application of FeSO₄ at 25 kg/ha.
+  3. Soil application of press mud (5 t/ha) combined with iron pyrite (2 t/ha).
+  4. Soil application of farm yard manure (25 t/ha) plus foliar application of 1.5% FeSO₄ with 1% urea at weekly intervals, and 1% ZnSO₄ at monthly intervals.
+  5. Soil application of elemental sulphur at 30–40 kg/ha, applied 3 weeks before planting.
+  6. Foliar spray of Fe-EDTA (50 ppm solution).
+
+### Farmer
+Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.
+
+### Assistant

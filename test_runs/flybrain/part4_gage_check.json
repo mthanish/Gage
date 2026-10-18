@@ -1,0 +1,444 @@
+{
+ "rows": 634,
+ "clean": 183,
+ "normal": 165,
+ "reading_299_in_baseline_or_heldout": true,
+ "targets": {
+  "299": {
+   "temperature": 26.9,
+   "humidity": 67.9,
+   "soil_moisture": 61.0
+  },
+  "534": {
+   "temperature": 30.5,
+   "humidity": 88.0,
+   "soil_moisture": 16.0
+  }
+ },
+ "results": {
+  "A0/chosen": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 500,
+    "readout": "two_step",
+    "score": "distance",
+    "validation_auroc_mean": 0.8146,
+    "validation_auroc_per_mapping": [
+     0.7936,
+     0.824,
+     0.8205,
+     0.809,
+     0.8258
+    ],
+    "runner_up": [
+     {
+      "setting": [
+       8.0,
+       500,
+       "all",
+       "distance"
+      ],
+      "auroc_mean": 0.8145
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     }
+    ]
+   },
+   "threshold_p99_heldout": 1777.1776597713533,
+   "score_299": 437.29137883109473,
+   "flag_299": false,
+   "score_534": 2087.7077740910004,
+   "flag_534": true,
+   "rank_534_among_heldout_plus_534": 61
+  },
+  "A1/chosen": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 500,
+    "readout": "two_step",
+    "score": "distance",
+    "validation_auroc_mean": 0.8146,
+    "validation_auroc_per_mapping": [
+     0.7936,
+     0.824,
+     0.8205,
+     0.809,
+     0.8258
+    ],
+    "runner_up": [
+     {
+      "setting": [
+       8.0,
+       500,
+       "all",
+       "distance"
+      ],
+      "auroc_mean": 0.8145
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     }
+    ]
+   },
+   "threshold_p99_heldout": 1266.7045331092631,
+   "score_299": 336.5612871380189,
+   "flag_299": false,
+   "score_534": 1800.6425242118437,
+   "flag_534": true,
+   "rank_534_among_heldout_plus_534": 61
+  },
+  "A2/chosen": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 500,
+    "readout": "two_step",
+    "score": "distance",
+    "validation_auroc_mean": 0.8146,
+    "validation_auroc_per_mapping": [
+     0.7936,
+     0.824,
+     0.8205,
+     0.809,
+     0.8258
+    ],
+    "runner_up": [
+     {
+      "setting": [
+       8.0,
+       500,
+       "all",
+       "distance"
+      ],
+      "auroc_mean": 0.8145
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     }
+    ]
+   },
+   "threshold_p99_heldout": 1136.1514104936766,
+   "score_299": 218.74928571311952,
+   "flag_299": false,
+   "score_534": 1934.1176929028904,
+   "flag_534": true,
+   "rank_534_among_heldout_plus_534": 61
+  },
+  "A3/chosen": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 500,
+    "readout": "two_step",
+    "score": "distance",
+    "validation_auroc_mean": 0.8146,
+    "validation_auroc_per_mapping": [
+     0.7936,
+     0.824,
+     0.8205,
+     0.809,
+     0.8258
+    ],
+    "runner_up": [
+     {
+      "setting": [
+       8.0,
+       500,
+       "all",
+       "distance"
+      ],
+      "auroc_mean": 0.8145
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     }
+    ]
+   },
+   "threshold_p99_heldout": 3911.3361763293387,
+   "score_299": 647.0301384016049,
+   "flag_299": false,
+   "score_534": 2114.5325724613467,
+   "flag_534": false,
+   "rank_534_among_heldout_plus_534": 59
+  },
+  "A4/chosen": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 500,
+    "readout": "two_step",
+    "score": "distance",
+    "validation_auroc_mean": 0.8146,
+    "validation_auroc_per_mapping": [
+     0.7936,
+     0.824,
+     0.8205,
+     0.809,
+     0.8258
+    ],
+    "runner_up": [
+     {
+      "setting": [
+       8.0,
+       500,
+       "all",
+       "distance"
+      ],
+      "auroc_mean": 0.8145
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8125
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "two_step",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     },
+     {
+      "setting": [
+       2.0,
+       500,
+       "all",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8104
+     }
+    ]
+   },
+   "threshold_p99_heldout": 1044.383503887028,
+   "score_299": 178.7917783344637,
+   "flag_299": false,
+   "score_534": 1864.6464812398087,
+   "flag_534": true,
+   "rank_534_among_heldout_plus_534": 61
+  },
+  "B/chosen": {
+   "setting": {
+    "rate_scale": 8.0,
+    "steps": 1500,
+    "readout": "two_step",
+    "score": "zscore",
+    "validation_auroc_mean": 0.8393,
+    "validation_auroc_per_mapping": [
+     0.8393
+    ],
+    "runner_up": [
+     {
+      "setting": [
+       8.0,
+       1500,
+       "all",
+       "zscore"
+      ],
+      "auroc_mean": 0.8387
+     },
+     {
+      "setting": [
+       4.0,
+       1500,
+       "two_step",
+       "mahalanobis_0.9"
+      ],
+      "auroc_mean": 0.8298
+     },
+     {
+      "setting": [
+       4.0,
+       1500,
+       "all",
+       "mahalanobis_0.9"
+      ],
+      "auroc_mean": 0.8291
+     },
+     {
+      "setting": [
+       4.0,
+       1500,
+       "two_step",
+       "mahalanobis_0.5"
+      ],
+      "auroc_mean": 0.8281
+     },
+     {
+      "setting": [
+       4.0,
+       1500,
+       "two_step",
+       "mahalanobis_0.1"
+      ],
+      "auroc_mean": 0.8277
+     }
+    ]
+   },
+   "threshold_p99_heldout": 1.2387659677709493,
+   "score_299": 0.6221064611600652,
+   "flag_299": false,
+   "score_534": 1.0873877074576095,
+   "flag_534": false,
+   "rank_534_among_heldout_plus_534": 59
+  },
+  "live7/live": {
+   "setting": {
+    "rate_scale": 4.0,
+    "steps": 1500,
+    "readout": "all",
+    "score": "gage_live"
+   },
+   "threshold_p99_heldout": 463210.23425815953,
+   "score_299": 0.15386152307961978,
+   "flag_299": false,
+   "score_534": 539328.4326844959,
+   "flag_534": true,
+   "rank_534_among_heldout_plus_534": 60
+  }
+ }
+}

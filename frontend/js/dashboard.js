@@ -142,14 +142,52 @@ function flyBrainCard(fb) {
   if (!fb || !fb.enabled) return "";
   const L = fb.latest, d = fb.data;
   let line;
-  if (L) line = `${L.is_anomalous ? "Unusual pattern" : "Normal pattern"} · score ${(+L.score).toFixed(2)} (threshold ${(+L.threshold).toFixed(2)}) · ${ago(L.at)}`;
+  const infoOnly = fb.alerts && !fb.alerts.enabled;
+  if (L) line = `${L.is_anomalous ? (infoOnly ? "Above threshold (information only)" : "Unusual pattern") : "Normal pattern"} · score ${(+L.score).toFixed(2)} (threshold ${(+L.threshold).toFixed(2)}) · ${ago(L.at)}`;
   else if (d && !d.fitted) line = `Not scoring: ${d.reason}`;
   else line = "No reading scored yet";
   const rows = d ? ` · ${d.clean} of ${d.history} readings usable (${d.excluded} left out as sensor faults)` : "";
+  const facts = [
+    ["Graph", fb.graph_description || fb.configured_graph || "—"],
+    ["Mapping", fb.mapping_description ? `${fb.mapping} · ${fb.mapping_description}` : (fb.mapping || "—")],
+    ["Baseline", fb.baseline_source_description || "not fitted yet"],
+    ["Threshold", fb.baseline ? (+fb.baseline.threshold).toFixed(3) : (L ? (+L.threshold).toFixed(3) : "—")],
+    ["Last score", L ? `${(+L.score).toFixed(3)} · ${ago(L.at)}` : "—"],
+    ["Alerts", fb.alerts ? fb.alerts.reason : "—"],
+  ].map(([k, v]) => `<div><span class="muted">${esc(k)}:</span> ${esc(String(v))}</div>`).join("");
+  // Alerts off: say so first, and how far the farm is from its own baseline.
+  const need = fb.own_baseline_needs, onRef = (fb.baseline_source || "").startsWith("reference");
+  const progress = onRef && need && d ? ` Progress to this farm's own baseline: ${d.normal ?? 0} of ${need.clean_readings} clean readings, ${(+(d.normal_days ?? 0)).toFixed(1)} of ${need.days} days.` : "";
+  const banner = infoOnly
+    ? `<div class="alert" style="margin:6px 0 0"><span class="ic">${icon("warning")}</span><div style="flex:1"><div class="sev">Information only — no alerts</div><div class="msg">${esc(fb.alerts.reason)}.${esc(progress)}</div></div></div>`
+    : "";
   return `<div class="section-title">Sensor pattern check</div>
-    <div class="card flat"><div class="calc-title">FlyBrain · ${esc(fb.graph_description || "")}</div>
+    <div class="card flat"><div class="calc-title">FlyBrain</div>${banner}
       <p style="margin:6px 0 0">${esc(line)}</p>
+      <div style="margin:6px 0 0;font-size:13px;display:grid;gap:2px">${facts}</div>
       <p class="muted" style="margin:4px 0 0;font-size:13px">A statistical flag, not a diagnosis${esc(rows)}</p></div>`;
+}
+
+// Stuck-sensor rule: shown on its own, never mixed into the FlyBrain score.
+const fmtHours = (h) => (h < 1 ? `${Math.round(h * 60)} minutes` : `${(+h).toFixed(1)} hours`);
+function stuckSensorCard(st) {
+  if (!st || !st.nodes) return "";
+  const multi = st.nodes.length > 1;
+  let body;
+  if (!st.nodes.length) body = `<p style="margin:6px 0 0">No sensor readings yet.</p>`;
+  else if (st.any_stuck) {
+    body = st.stuck.map((c) => {
+      const where = multi ? ` (node ${esc(c.node_id)})` : "";
+      return `<div class="alert"><span class="ic">${icon("warning")}</span><div style="flex:1">
+        <div class="sev">${esc(c.label)}${where}: unchanged for ${esc(fmtHours(c.unchanged_hours))}</div>
+        <div class="msg">${esc(String(c.value))}${esc(c.unit)} since ${esc(ago(c.since))} (${esc(String(c.run))} readings). Normal readings on this hardware rarely stay this long without changing; check the sensor if it still doesn't move after watering or a change in weather.</div></div></div>`;
+    }).join("");
+  } else {
+    body = `<p style="margin:6px 0 0">No stuck sensor: every channel's value has changed within its window.</p>`;
+  }
+  return `<div class="section-title">Stuck sensor check</div>
+    <div class="card flat"><div class="calc-title">Unchanged readings</div>${body}
+      <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(st.rule)} A simple rule, separate from FlyBrain; information only, no alerts.</p></div>`;
 }
 
 function clientHealth(o, alerts = []) {
@@ -271,6 +309,7 @@ VIEWS.home = async () => {
   const resolved = recentAlerts.filter((a) => a.resolved).slice(0, 3);
   const nodes = await cachedGet(`/farms/${state.farmId}/nodes`).catch(() => state.nodes);
   const fb = await cachedGet(`/farm/${state.farmId}/anomaly`).catch(() => null);
+  const stuck = await cachedGet(`/farm/${state.farmId}/stuck-sensors`).catch(() => null);
   state.lastSummary = s; state.node = nodes[0] || state.node;
   const nh = state.node?.health || {};
   const snap = s.sensor_snapshot || {}, o = s.latest_observation || {};
@@ -319,6 +358,8 @@ VIEWS.home = async () => {
       <div class="sensor m-batt"><div class="top"><span class="ic">${icon("battery")}</span></div><span class="v">${nh.battery != null ? fmt(nh.battery) + "<small>%</small>" : "—"}</span><span class="l">Node battery</span></div>
       ${o.gps_lat != null ? `<div class="sensor wide"><div class="top"><span class="ic">${icon("pin")}</span></div><span class="v word">${(+o.gps_lat).toFixed(4)}, ${(+o.gps_long).toFixed(4)}</span><span class="l">Last capture location</span></div>` : ""}
     </div>
+
+    ${stuckSensorCard(stuck)}
 
     ${flyBrainCard(fb)}
 
@@ -435,7 +476,9 @@ VIEWS.detail = async (id) => {
 const ENGINES = [["", "Default (server setting)"], ["groq", "Groq · gpt-oss-120b"],
                  ["sarvam_finetuned", "Fine-tuned Sarvam-1 (local GPU)"]];
 const engineName = (p) => ({ groq: "Groq · gpt-oss-120b", sarvam_finetuned: "Fine-tuned Sarvam-1", mock: "Offline test engine" }[p] || p || "unknown");
-const SUGGESTIONS = ["Should I irrigate?", "How is my crop?", "Any disease?", "Is soil moisture okay?", "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?"];
+// Kanglish prompts: the fine-tuned engine answers in Kanglish, and Groq matches
+// the question's language, so these keep the demo in Kannada-English.
+const SUGGESTIONS = ["Naanu irrigation madbeka?", "Nanna crop hegide?", "Yavudadru disease ide na?", "Soil moisture sari ideya?", "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?"];
 VIEWS.ask = async () => `
   <div class="card">
     <div class="mic-wrap"><button class="mic" id="mic" aria-label="Record a question">${icon("mic")}</button>

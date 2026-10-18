@@ -1,0 +1,44 @@
+tables verified
+retained neurons: 166700
+positions assigned
+weights: batch 0
+weights: batch 500
+weights: batch 1000
+weights: batch 1500
+weights: batch 2000
+edges: 25582938
+writing the compiled directory (55 s so far)
+{
+ "neurons": 166700,
+ "connections": 25582938,
+ "synapses_in_connections": 124177617,
+ "neuron_sign": {
+  "excitatory": 104951,
+  "inhibitory": 59649,
+  "none": 2100
+ },
+ "connections_excitatory": 15418584,
+ "connections_inhibitory": 9862789,
+ "connections_no_sign": 301565,
+ "share_connections_excitatory": 0.6027,
+ "share_connections_inhibitory": 0.3855,
+ "share_connections_no_sign": 0.0118,
+ "share_synapses_excitatory": 0.6077,
+ "share_synapses_inhibitory": 0.3838,
+ "transmitter_neurons": {
+  "unclear": 2100,
+  "acetylcholine": 104049,
+  "gaba": 22122,
+  "glutamate": 29622,
+  "histamine": 7905,
+  "dopamine": 395,
+  "octopamine": 132,
+  "serotonin": 375
+ },
+ "sources_in_manifest": [
+  "annotations",
+  "transmitters",
+  "weights"
+ ]
+}
+EXIT:0

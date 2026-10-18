@@ -1,0 +1,55 @@
+{
+ "adapter": "./models/sarvam_agri_v10",
+ "prompt_format": "v10",
+ "max_new_tokens": 200,
+ "load_seconds": 23.6,
+ "answers": {
+  "Q2": {
+   "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+   "chunks_in_prompt": [
+    "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+    "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md"
+   ],
+   "prompt_tokens": 664,
+   "bos_tokens": 1,
+   "seconds": 14.4,
+   "answer": "Anna, Ratoon crop nalli iron chlorosis ella sugarcane belt states mele kanisidhe -- adre calcareous soils ge idu sabse severe, 90% tanaka reports aagide. Innondu doubt idre keli sir."
+  },
+  "Q3": {
+   "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+   "chunks_in_prompt": [
+    "government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md",
+    "irrigation/01_irrigation_water_management.md",
+    "sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md"
+   ],
+   "prompt_tokens": 885,
+   "bos_tokens": 1,
+   "seconds": 12.9,
+   "answer": "Illa. Idu prati irrigation nalli kelidre saaku, adre ee maahiti nalli irrigation frequency bagge detail illa. Nimma hattira iro KVK athava krishi adhikari hattira confirm maadi."
+  },
+  "Q7": {
+   "question": "Sir every time watering how much depth I give, any standard number?",
+   "chunks_in_prompt": [
+    "irrigation/01_irrigation_water_management.md",
+    "sugarcane/02_land_preparation.md",
+    "sugarcane/02_land_preparation.md"
+   ],
+   "prompt_tokens": 469,
+   "bos_tokens": 1,
+   "seconds": 7.0,
+   "answer": "Yes sir, generally you give about 7-8 cm depth of water every time you water -- this is called 'water depth' or 'irrigation depth'."
+  },
+  "Q8": {
+   "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
+   "chunks_in_prompt": [
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md"
+   ],
+   "prompt_tokens": 683,
+   "bos_tokens": 1,
+   "seconds": 6.1,
+   "answer": "The mill pays the FRP as early as possible after harvesting, ideally within 14 days of delivery. This helps ensure timely payment to farmers."
+  }
+ }
+}

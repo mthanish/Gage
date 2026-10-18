@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 from sqlalchemy.orm import Session
 
-from backend.ai import claim_check, knowledge, prompt_builder, service
+from backend.ai import claim_check, knowledge, prompt_builder, refusal, service
 from backend.config import get_settings
 from backend.models import Conversation, Farm
 from backend.services import farm_context
@@ -41,6 +41,7 @@ class AnswerResult:
     groq_calls: list[dict] = field(default_factory=list)
     provider: str = ""              # the answer engine that produced raw_answer
     answer_seconds: float = 0.0     # time spent in the answer engine
+    retry: dict | None = None       # v10 refusal retry with the other rewrite's context, if any
 
 
 class AIOrchestrator:
@@ -64,19 +65,25 @@ class AIOrchestrator:
         # is knowledge + the farmer's question only; no sensor readings.
         model_question = question
         if llm.prompt_style == "compact":
-            context, model_question = prompt_builder.build_compact(retrieval.docs, question)
+            context, model_question = prompt_builder.build_compact(
+                retrieval.docs, question, getattr(llm, "context_format", "plain"))
         else:
             context = prompt_builder.build(ctx, retrieval.docs, question)
 
         # LLMError propagates: nothing is saved, the router reports the failure.
         t_answer = time.perf_counter()
         raw = service.complete(model_question, context, language, engine)
+        docs_used = retrieval.docs
+        retry = None
+        if getattr(llm, "context_format", "plain") == "numbered" and refusal.is_refusal(raw):
+            raw, context, docs_used, retry = _retry_with_other_rewrite(
+                retrieval, raw, context, model_question, question, language, engine)
         answer_seconds = round(time.perf_counter() - t_answer, 2)
         # Checked against two chunks (those the answer uses most) + farm data.
         # Local checks see every retrieved chunk, the question and the readings.
-        sources, readings, knowledge_text = prompt_builder.check_sources(ctx, retrieval.docs, question)
+        sources, readings, knowledge_text = prompt_builder.check_sources(ctx, docs_used, question)
         checked = claim_check.check(
-            raw, prompt_builder.build_check_context(ctx, retrieval.docs, question, raw), language,
+            raw, prompt_builder.build_check_context(ctx, docs_used, question, raw), language,
             sources=sources, readings=readings, knowledge=knowledge_text)
 
         db.add(Conversation(
@@ -87,11 +94,11 @@ class AIOrchestrator:
 
         result = AnswerResult(
             question=question, language=language, retrieval_queries=retrieval.queries,
-            docs=retrieval.docs, context=context, raw_answer=raw,
+            docs=docs_used, context=context, raw_answer=raw,
             unsupported=checked.unsupported, answer=checked.answer, claims=checked.checked,
             fact_check=checked.status, fact_check_seconds=checked.seconds,
             groq_calls=groq_client.calls_since(calls_before),
-            provider=engine, answer_seconds=answer_seconds,
+            provider=engine, answer_seconds=answer_seconds, retry=retry,
         )
         logger.info("answer trace %s", json.dumps({
             "farm": farm.id, "provider": engine, "answer_seconds": answer_seconds,
@@ -105,6 +112,43 @@ class AIOrchestrator:
             "raw_answer": raw, "claims": checked.checked,
             "unsupported": checked.unsupported, "final_answer": checked.answer,
             "fact_check": checked.status, "fact_check_seconds": checked.seconds,
-            "groq_calls": result.groq_calls,
+            "groq_calls": result.groq_calls, "refusal_retry": retry,
         }, ensure_ascii=False))
         return result
+
+
+def _retry_with_other_rewrite(retrieval, raw: str, context: str, model_question: str, question: str,
+                              language: str, engine: str):
+    """v10 refused: answer once more from the chunks found by the OTHER query rewrite
+    (Sarvam if the first context came mostly from Groq's rewrite, and the reverse; if it
+    came from the question as written, the rewrite that scored higher). Keep the retry's
+    answer only if it does not refuse too. Returns (raw, context, docs, retry info)."""
+    import time
+
+    used = retrieval.docs[:prompt_builder.V10_MAX_CHUNKS]
+    vias = [d.via for d in used]
+    first = max(set(vias), key=vias.count) if vias else "original"
+    if first in ("groq", "sarvam"):
+        other = "sarvam" if first == "groq" else "groq"
+    else:
+        other = max(("sarvam", "groq"), key=lambda m: retrieval.best_by_method.get(m, -1.0))
+    info = {"first_rewrite": first, "retry_rewrite": other, "first_answer": raw}
+    alt = retrieval.docs_for(other)
+    if not alt:
+        info["outcome"] = "not retried: the other rewrite found no chunks"
+    elif [(d.source, d.title) for d in alt] == [(d.source, d.title) for d in used]:
+        info["outcome"] = "not retried: the other rewrite found the same chunks"
+    else:
+        alt_context, _ = prompt_builder.build_compact(alt, question, "numbered")
+        t = time.perf_counter()
+        raw2 = service.complete(model_question, alt_context, language, engine)
+        info.update(retry_answer=raw2, retry_seconds=round(time.perf_counter() - t, 2),
+                    retry_sources=[d.source for d in alt[:prompt_builder.V10_MAX_CHUNKS]])
+        if refusal.is_refusal(raw2):
+            info["outcome"] = "refused again: first refusal kept"
+        else:
+            info["outcome"] = "answered on retry"
+            logger.info("v10 refusal retry (%s -> %s): answered", first, other)
+            return raw2, alt_context, alt, info
+    logger.info("v10 refusal retry (%s -> %s): %s", first, other, info["outcome"])
+    return raw, context, retrieval.docs, info

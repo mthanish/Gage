@@ -22,6 +22,8 @@ import httpx
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from backend.ai.refusal import refusal_matches  # noqa: E402  (shared with the v10 retry)
+
 # id, question, expected source document(s), extra checks
 QUESTIONS = [
     {"id": "Q1", "q": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
@@ -57,8 +59,7 @@ QUESTIONS = [
      "note": "Uses the farm readings; says what is missing if data is thin."},
 ]
 
-REFUSAL = ("does not cover this", "don't have enough evidence", "do not have enough evidence", "not enough evidence",
-           "ಸಾಕಷ್ಟು ಪುರಾವೆ", "ಸಾಕಷ್ಟು ಸಾಕ್ಷ್ಯ", "ಸಾಕಷ್ಟು ಮಾಹಿತಿ ಇಲ್ಲ")
+# Refusal detection is shared with the live v10 retry: backend/ai/refusal.py.
 _lock = threading.Lock()
 
 
@@ -132,7 +133,8 @@ def judge(item: dict, res: dict) -> tuple[bool, list[str], dict]:
                                                "offline", "ಇಲ್ಲ", "ಲಭ್ಯವಿಲ್ಲ"))
         if not ((reading is not None and f"{reading:g}" in low) or names_missing):
             facts.append("neither quotes the soil reading nor says what is missing")
-    cols["refused"] = any(r in low for r in REFUSAL)
+    # The model's own words: Gage's caveats may quote a refusal or add "not in Gage's sources".
+    cols["refused"] = bool(refusal_matches(body.get("raw_answer") or answer))
     if cols["refused"] and (item.get("no_refusal") or item.get("must")):
         facts.append("refused")
     cols["key_facts_ok"] = not facts
@@ -228,7 +230,8 @@ def main() -> int:
                "provider": b.get("provider"), "answer_seconds": b.get("answer_seconds"),
                "sources": b.get("sources"), "fact_check": b.get("fact_check"),
                "caveats": b.get("unsupported_claims"), "answer": b.get("answer"),
-               "raw_answer": b.get("raw_answer"), "error": None if res["status"] == 200 else b}
+               "raw_answer": b.get("raw_answer"), "retry": b.get("retry"),
+               "error": None if res["status"] == 200 else b}
         results.append(row)
         top = (b.get("sources") or [{}])[0]
         print(f"{item['id']}: {'PASS' if ok else 'FAIL'} {res['status']} {res['seconds']}s "
@@ -284,6 +287,8 @@ def main() -> int:
         "key_facts": sum(r["key_facts_ok"] for r in results),
         "invented_numbers_uncaveated": sum(len(r["uncaveated"]) for r in results),
         "refusals": sum(r["refused"] for r in results),
+        "refused_questions": [r["id"] for r in results if r["refused"]],
+        "retried_questions": {r["id"]: (r.get("retry") or {}).get("outcome") for r in results if r.get("retry")},
         "seconds_per_answer_mean": round(statistics.mean(r["seconds"] for r in ok_rows), 1) if ok_rows else None,
         "seconds_per_answer_max": round(max(r["seconds"] for r in ok_rows), 1) if ok_rows else None,
         "engine_seconds_mean": (round(statistics.mean(r["answer_seconds"] for r in ok_rows), 1)

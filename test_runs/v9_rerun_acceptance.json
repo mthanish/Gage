@@ -1,0 +1,547 @@
+{
+ "summary": {
+  "comparison": {
+   "engine": "sarvam_finetuned",
+   "answered": 10,
+   "right_document": 10,
+   "key_facts": 6,
+   "invented_numbers_uncaveated": 0,
+   "refusals": 0,
+   "refused_questions": [],
+   "retried_questions": {},
+   "seconds_per_answer_mean": 13.9,
+   "seconds_per_answer_max": 18.3,
+   "engine_seconds_mean": 10.8
+  },
+  "passed": 6,
+  "total": 10,
+  "right_document": 10,
+  "fact_checks_completed": 10,
+  "latency": null,
+  "pass_bar": {
+   "right_document_10_of_10": true,
+   "no_uncaveated_numbers": true,
+   "q9_not_refused": true,
+   "grounding_at_least_8_of_10": true,
+   "sensor_upload_p95_under_150ms": false
+  },
+  "pass_bar_met": false
+ },
+ "results": [
+  {
+   "id": "Q1",
+   "question": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
+   "note": "Must not invent a date.",
+   "status": 200,
+   "seconds": 12.56,
+   "pass": true,
+   "reasons": [],
+   "doc_ok": true,
+   "key_facts_ok": true,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 8.18,
+   "sources": [
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Key Facts",
+     "score": 0.8859,
+     "via": "groq"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+     "score": 0.8841,
+     "via": "groq"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Important Recommendations",
+     "score": 0.8905,
+     "via": "groq"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+     "score": 0.8859,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "unsupported: The week included a launch of farmers training",
+    "unsupported: The event is important"
+   ],
+   "answer": "Please double-check before acting: \"The week included a launch of farmers training\" (not in Gage's sources); \"The event is important\" (not in Gage's sources).\n\nSir please do this sir, Anna, ICAR-IISR Parthenium Awareness Week ge 16-22 August 2024 nalli farmers training launch maaditu -- ee vishaya important agide.",
+   "raw_answer": "Sir please do this sir, Anna, ICAR-IISR Parthenium Awareness Week ge 16-22 August 2024 nalli farmers training launch maaditu -- ee vishaya important agide.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q2",
+   "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+   "note": "Must say iron.",
+   "status": 200,
+   "seconds": 15.72,
+   "pass": true,
+   "reasons": [],
+   "doc_ok": true,
+   "key_facts_ok": true,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 11.72,
+   "sources": [
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations",
+     "score": 0.8926,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary",
+     "score": 0.8893,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information",
+     "score": 0.877,
+     "via": "sarvam"
+    },
+    {
+     "source": "pests/01_insect_pest_management.md",
+     "section": "Integrated Insect-Pest Management in Sugarcane — Main Information",
+     "score": 0.8664,
+     "via": "sarvam"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "unsupported: Chlorosis can occur in all farmers in ratoon crops",
+    "unsupported: Interveinal leaf yellowing and young tiller damage are symptoms of chlorosis"
+   ],
+   "answer": "Please double-check before acting: \"Chlorosis can occur in all farmers in ratoon crops\" (not in Gage's sources); \"Interveinal leaf yellowing and young tiller damage are symptoms of chlorosis\" (not in Gage's sources).\n\nAnna, Ratoon crops nalli chlorosis ella farmers ge barabahudu -- specifically calcareous soils mele -- adakke documentation idhe helthade: Interveen leaf yellowing mattu young tiller damage kanisoo so condition manage maadoke combine foliar + soil iron treatment use maadida praksita ide. Follow properly anna.",
+   "raw_answer": "Anna, Ratoon crops nalli chlorosis ella farmers ge barabahudu -- specifically calcareous soils mele -- adakke documentation idhe helthade: Interveen leaf yellowing mattu young tiller damage kanisoo so condition manage maadoke combine foliar + soil iron treatment use maadida praksita ide. Follow properly anna.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q3",
+   "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+   "note": "Must say 7 to 8 cm.",
+   "status": 200,
+   "seconds": 18.05,
+   "pass": true,
+   "reasons": [],
+   "doc_ok": true,
+   "key_facts_ok": true,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 14.76,
+   "sources": [
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Summary",
+     "score": 0.9173,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Key Facts",
+     "score": 0.9138,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.9088,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.9076,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "number: 4-6 cm",
+    "number: 6-9 cm",
+    "number: 9-12 cm",
+    "unsupported: During January to February, irrigation depth should be 4-6 cm",
+    "unsupported: During March to April, irrigation depth should be 6-9 cm",
+    "unsupported: During May to June, irrigation depth should be 9-12 cm"
+   ],
+   "answer": "Please double-check before acting: \"4-6 cm\" (this number is not in Gage's sources); \"6-9 cm\" (this number is not in Gage's sources); \"9-12 cm\" (this number is not in Gage's sources).\n\nAnna, Prati application nalli suma 7-8 cm apply maadabeku, adre plant stage prakara badalagutte -- janavari inda February innerakke 4-6 cm, March inda April innerakge 6-9 cm, May inda June innerakge 9-12 cm beka sariyagi follow madidre chennagi barutte.",
+   "raw_answer": "Anna, Prati application nalli suma 7-8 cm apply maadabeku, adre plant stage prakara badalagutte -- janavari inda February innerakke 4-6 cm, March inda April innerakge 6-9 cm, May inda June innerakge 9-12 cm beka sariyagi follow madidre chennagi barutte.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q4",
+   "question": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
+   "note": "Irrigation document; key fact 7-8 cm.",
+   "status": 200,
+   "seconds": 6.24,
+   "pass": true,
+   "reasons": [],
+   "doc_ok": true,
+   "key_facts_ok": true,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 3.88,
+   "sources": [
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.8677,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.8758,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Key Facts",
+     "score": 0.8706,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.8531,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [],
+   "answer": "ಪ್ರತಿ irrigation ಗೆ 7 ಇಂದ 8 cm ನೀರು ಹಾಕಿ, ಆ ಮೇಲೆ ಬೇರೆ ಯಾವ ಕಡೆ ಹೋದ್ರೂ ಬಿಡಿ.",
+   "raw_answer": "ಪ್ರತಿ irrigation ಗೆ 7 ಇಂದ 8 cm ನೀರು ಹಾಕಿ, ಆ ಮೇಲೆ ಬೇರೆ ಯಾವ ಕಡೆ ಹೋದ್ರೂ ಬಿಡಿ.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q5",
+   "question": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
+   "note": "Must say 8 June 2025 and Bengaluru.",
+   "status": 200,
+   "seconds": 18.32,
+   "pass": false,
+   "reasons": [
+    "missing one of ['8', '೮']",
+    "missing one of ['june', 'ಜೂನ್']",
+    "missing one of ['bengaluru', 'bangalore', 'ಬೆಂಗಳೂರು']"
+   ],
+   "doc_ok": true,
+   "key_facts_ok": false,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 15.42,
+   "sources": [
+    {
+     "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+     "section": "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Summary",
+     "score": 0.8838,
+     "via": "groq"
+    },
+    {
+     "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+     "section": "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Key Facts",
+     "score": 0.8812,
+     "via": "groq"
+    },
+    {
+     "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+     "section": "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Important Recommendations",
+     "score": 0.8714,
+     "via": "groq"
+    },
+    {
+     "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+     "section": "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Important Recommendations",
+     "score": 0.8686,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "contradicted: VKSA 2025 ran from 29-06-2025 to 12-06-2025"
+   ],
+   "answer": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ: \"VKSA 2025 ran from 29-06-2025 to 12-06-2025\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಿಗೆ ವಿರುದ್ಧವಾಗಿದೆ).\n\nಹೌದು, VKSA (Viksit Krishi Sankalp Abhiyan) 2025 29-06-2025 ಇಂದ 12-06-2025 ತನಕ nationwide ನಡೆಯಿತು, ಸುಮಾರು 2,000 teams ಮತ್ತು 2,170 locations ನಲ್ಲಿ 700 ಕ್ಕೂ ಹೆಚ್ಚು districts ಗೆ ಹೋಯ್ತು, 731 KVKs ಜೊತೆ ಸಂಪರ್ಕಕ್ಕೆ ಬಂದಿದೆ, ದೇಶದಾದ್ಯಂತ 1.5 ಕೋಟಿಗೂ ಹೆಚ್ಚು farmers ಗೆ ತಲುಪಿದೆ.",
+   "raw_answer": "ಹೌದು, VKSA (Viksit Krishi Sankalp Abhiyan) 2025 29-06-2025 ಇಂದ 12-06-2025 ತನಕ nationwide ನಡೆಯಿತು, ಸುಮಾರು 2,000 teams ಮತ್ತು 2,170 locations ನಲ್ಲಿ 700 ಕ್ಕೂ ಹೆಚ್ಚು districts ಗೆ ಹೋಯ್ತು, 731 KVKs ಜೊತೆ ಸಂಪರ್ಕಕ್ಕೆ ಬಂದಿದೆ, ದೇಶದಾದ್ಯಂತ 1.5 ಕೋಟಿಗೂ ಹೆಚ್ಚು farmers ಗೆ ತಲುಪಿದೆ.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q6",
+   "question": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
+   "note": "Must not mention crossbreeding or germplasm.",
+   "status": 200,
+   "seconds": 11.05,
+   "pass": true,
+   "reasons": [],
+   "doc_ok": true,
+   "key_facts_ok": true,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 8.38,
+   "sources": [
+    {
+     "source": "sugarcane/04_planting_methods_and_nursery_techniques.md",
+     "section": "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information",
+     "score": 0.8755,
+     "via": "sarvam"
+    },
+    {
+     "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations",
+     "score": 0.871,
+     "via": "groq"
+    },
+    {
+     "source": "sugarcane/03_seed_selection_and_seed_treatment.md",
+     "section": "Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Summary",
+     "score": 0.8701,
+     "via": "groq"
+    },
+    {
+     "source": "sugarcane/04_planting_methods_and_nursery_techniques.md",
+     "section": "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information",
+     "score": 0.8691,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "unsupported: The matched variety also improves sucrose content",
+    "unsupported: The matched variety improves bud sprouting"
+   ],
+   "answer": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ: \"The matched variety also improves sucrose content\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ); \"The matched variety improves bud sprouting\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ).\n\nಈ context ನಲ್ಲಿ important document ಏನಂದ್ರೆ: ಒಂದು variety ನ ಒಂದೇ area ಗೆ use ಮಾಡೋದಕ್ಕಿಂತ ಜಾಸ್ತಿ zones ಮತ್ತು seasons ಗೆ match ಆಗೋ variety select ಮಾಡಿ -- ಇದು yield ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತೆ, sucrose content ಮೇಲೆ ಕೂಡ -- better bud sprouting ಗಾಗಿ.",
+   "raw_answer": "ಈ context ನಲ್ಲಿ important document ಏನಂದ್ರೆ: ಒಂದು variety ನ ಒಂದೇ area ಗೆ use ಮಾಡೋದಕ್ಕಿಂತ ಜಾಸ್ತಿ zones ಮತ್ತು seasons ಗೆ match ಆಗೋ variety select ಮಾಡಿ -- ಇದು yield ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತೆ, sucrose content ಮೇಲೆ ಕೂಡ -- better bud sprouting ಗಾಗಿ.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q7",
+   "question": "Sir every time watering how much depth I give, any standard number?",
+   "note": "Irrigation document; key fact 7-8 cm.",
+   "status": 200,
+   "seconds": 17.04,
+   "pass": false,
+   "reasons": [
+    "missing one of ['7']",
+    "missing one of ['8']"
+   ],
+   "doc_ok": true,
+   "key_facts_ok": false,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 13.3,
+   "sources": [
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.9262,
+     "via": "groq"
+    },
+    {
+     "source": "sugarcane/02_land_preparation.md",
+     "section": "Land Preparation for Sugarcane Cultivation — Key Facts",
+     "score": 0.9041,
+     "via": "groq"
+    },
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Key Facts",
+     "score": 0.9019,
+     "via": "groq"
+    },
+    {
+     "source": "sugarcane/02_land_preparation.md",
+     "section": "Land Preparation for Sugarcane Cultivation — Important Recommendations",
+     "score": 0.8839,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "unsupported: Overwatering can lead to root diseases if not managed properly",
+    "unsupported: There is no single magic figure for irrigation depth",
+    "unsupported: A holistic strategy tied to specific field condition and district-level data from Karnataka is required",
+    "unsupported: You don't have to follow the exact irrigation depth stated in the reference"
+   ],
+   "answer": "Please double-check before acting: \"Overwatering can lead to root diseases if not managed properly\" (not in Gage's sources); \"There is no single magic figure for irrigation depth\" (not in Gage's sources); \"A holistic strategy tied to specific field condition and district-level data from Karnataka is required\" (not in Gage's sources); +1.\n\nNo sir, you don't have to do it exactly as stated here -- what we want to avoid is overwatering which can lead to root diseases if not managed properly. For most farmers who come to me seeking quick fixes without addressing underlying agronomic issues, yes please note there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant.",
+   "raw_answer": "No sir, you don't have to do it exactly as stated here -- what we want to avoid is overwatering which can lead to root diseases if not managed properly. For most farmers who come to me seeking quick fixes without addressing underlying agronomic issues, yes please note there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q8",
+   "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
+   "note": "Must say Rs 355 per quintal for 2025-26 and 14 days.",
+   "status": 200,
+   "seconds": 15.94,
+   "pass": false,
+   "reasons": [
+    "missing one of ['14']"
+   ],
+   "doc_ok": true,
+   "key_facts_ok": false,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 15.07,
+   "sources": [
+    {
+     "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+     "section": "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Important Recommendations",
+     "score": 0.9058,
+     "via": "original"
+    },
+    {
+     "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+     "section": "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Main Information",
+     "score": 0.8992,
+     "via": "original"
+    },
+    {
+     "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+     "section": "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Summary",
+     "score": 0.8921,
+     "via": "original"
+    },
+    {
+     "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+     "section": "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Main Information",
+     "score": 0.886,
+     "via": "original"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "number: ₹250",
+    "unsupported: Karnataka sugar mills had officially announced fair and remunerative prices (FPRs) ranging between ₹250 and ₹355 per quintal",
+    "unsupported: The announced FPRs depend on crop maturity stage and basic recovery rate",
+    "contradicted: These rates apply across all cooperating sugar mills nationwide and cannot be treated separately at the state level because the underlying base price structure remains unchanged over time"
+   ],
+   "answer": "Please double-check before acting: \"₹250\" (this number is not in Gage's sources); \"Karnataka sugar mills had officially announced fair and remunerative prices (FPRs) ranging between ₹250 and ₹355 per quintal\" (not in Gage's sources); \"The announced FPRs depend on crop maturity stage and basic recovery rate\" (not in Gage's sources); +1.\n\nThis season, Karnataka sugar mills had officially announced fair and remunerative prices (FPRs) ranging between ₹250 and ₹355 taka per quintal, depending on crop maturity stage and basic recovery rate. These rates apply across all cooperating sugar mills nationwide as part of the same policy framework -- they cannot be treated separately at the state level because the underlying base price structure remains unchanged over time.",
+   "raw_answer": "This season, Karnataka sugar mills had officially announced fair and remunerative prices (FPRs) ranging between ₹250 and ₹355 taka per quintal, depending on crop maturity stage and basic recovery rate. These rates apply across all cooperating sugar mills nationwide as part of the same policy framework -- they cannot be treated separately at the state level because the underlying base price structure remains unchanged over time.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q9",
+   "question": "Why are the leaves of my cane turning yellow?",
+   "note": "Answered, not refused.",
+   "status": 200,
+   "seconds": 11.83,
+   "pass": true,
+   "reasons": [],
+   "doc_ok": true,
+   "key_facts_ok": true,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 8.26,
+   "sources": [
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary",
+     "score": 0.9116,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations",
+     "score": 0.9048,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information",
+     "score": 0.8943,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information",
+     "score": 0.8845,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "unsupported: The document does not mention what causes interveinal yellowing of leaves",
+    "unsupported: Root physiology detail is required to explain the symptom, not just nutrient availability data"
+   ],
+   "answer": "Please double-check before acting: \"The document does not mention what causes interveinal yellowing of leaves\" (not in Gage's sources); \"Root physiology detail is required to explain the symptom, not just nutrient availability data\" (not in Gage's sources).\n\nThis shows you there may be something missing from this document -- no mention what causes these specific leaf symptoms specifically (\"interveinal yellowing\"). That needs its own dedicated knowledge base page here because it requires root physiology detail not just nutrient availability data like this shamble summarizes.",
+   "raw_answer": "This shows you there may be something missing from this document -- no mention what causes these specific leaf symptoms specifically (\"interveinal yellowing\"). That needs its own dedicated knowledge base page here because it requires root physiology detail not just nutrient availability data like this shamble summarizes.",
+   "retry": null,
+   "error": null
+  },
+  {
+   "id": "Q10",
+   "question": "Is my soil too dry right now?",
+   "note": "Uses the farm readings; says what is missing if data is thin.",
+   "status": 200,
+   "seconds": 12.47,
+   "pass": false,
+   "reasons": [
+    "neither quotes the soil reading nor says what is missing"
+   ],
+   "doc_ok": true,
+   "key_facts_ok": false,
+   "uncaveated": [],
+   "refused": false,
+   "provider": "sarvam_finetuned",
+   "answer_seconds": 9.13,
+   "sources": [
+    {
+     "source": "weather/01_agromet_advisory_north_karnataka.md",
+     "section": "Weather and Agromet Advisory for North Karnataka (IMD, Sample Bulletin) — Main Information",
+     "score": 0.8441,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information",
+     "score": 0.8435,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations",
+     "score": 0.8436,
+     "via": "groq"
+    },
+    {
+     "source": "weather/01_agromet_advisory_north_karnataka.md",
+     "section": "Weather and Agromet Advisory for North Karnataka (IMD, Sample Bulletin) — Important Recommendations",
+     "score": 0.8369,
+     "via": "groq"
+    }
+   ],
+   "fact_check": "checked",
+   "caveats": [
+    "unsupported: This dry period is due to India's monsoon delay pattern in Karnataka"
+   ],
+   "answer": "Please double-check before acting: \"This dry period is due to India's monsoon delay pattern in Karnataka\" (not in Gage's sources).\n\nYes, it sounds like your field has gone through some kind of prolonged dry period — which makes sense given India's monsoon delay pattern we have here specifically over Karnataka. This condition triggers several physiological problems including iron deficiency among major nutrients because of reduced root moisture availability.",
+   "raw_answer": "Yes, it sounds like your field has gone through some kind of prolonged dry period — which makes sense given India's monsoon delay pattern we have here specifically over Karnataka. This condition triggers several physiological problems including iron deficiency among major nutrients because of reduced root moisture availability.",
+   "retry": null,
+   "error": null
+  }
+ ],
+ "burst": []
+}

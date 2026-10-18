@@ -1,0 +1,326 @@
+{
+ "radish": {
+  "files_sha256": {
+   "radish/Raw Dataset of Radish Microgreens.csv": "c22304708bace8dcf4395a1fc2123b1d533f6f0c6394194a7804c9b632b2ac85",
+   "radish/Radish Microgreens Training Dataset.csv": "eb2f9194aabd6939d5e5cbea4c5652410fd6340f98ba58b933133dcc079cb832"
+  },
+  "raw": {
+   "rows": 33852,
+   "columns": [
+    "id",
+    "device_id",
+    "device_timestamp",
+    "soil_moisture",
+    "temperature",
+    "humidity",
+    "battery_level",
+    "received_at",
+    "is_valid",
+    "row_num",
+    "total_rows"
+   ],
+   "time_min": "2026-04-21 14:07:16.182000",
+   "time_max": "2026-05-29 13:06:02.183000",
+   "median_interval_seconds": 65.2,
+   "gaps_over_1h": 36,
+   "missing_values": {}
+  },
+  "cleaning": {
+   "rows_raw_all_devices": 33852,
+   "devices": {
+    "DVC-E08CFE365C50": 21367,
+    "DVC-F42DC96D7544": 12470,
+    "sensor-test": 15
+   },
+   "R1_test_device_dropped": 15,
+   "R2_marked_invalid_dropped": 28,
+   "rows_per_device_after_R1_R2": {
+    "DVC-E08CFE365C50": 21365,
+    "DVC-F42DC96D7544": 12444
+   },
+   "device_used": "DVC-E08CFE365C50",
+   "rows_before_R3": 21365,
+   "R3_impossible_temperature": 0,
+   "R3_impossible_humidity": 0,
+   "R3_impossible_soil_moisture": 0,
+   "R3_dropped": 0,
+   "R4_soil_zero_dropped": 6,
+   "R4_soil_zero_runs": {
+    "count": 4,
+    "longest": 3
+   },
+   "R5_duplicate_time_dropped": 0,
+   "rows_after": 21359
+  },
+  "channels_used": [
+   "temperature",
+   "humidity",
+   "soil_moisture"
+  ],
+  "clean": {
+   "rows": 21359,
+   "time_min": "2026-04-21 14:08:25.844000",
+   "time_max": "2026-05-21 04:56:11.041000",
+   "median_interval_seconds": 65.482,
+   "describe": {
+    "temperature": {
+     "count": 21359.0,
+     "mean": 28.471,
+     "std": 1.369,
+     "min": 23.2,
+     "25%": 28.0,
+     "50%": 28.7,
+     "75%": 29.3,
+     "max": 33.0
+    },
+    "humidity": {
+     "count": 21359.0,
+     "mean": 76.554,
+     "std": 5.713,
+     "min": 59.2,
+     "25%": 74.2,
+     "50%": 76.1,
+     "75%": 77.6,
+     "max": 99.9
+    },
+    "soil_moisture": {
+     "count": 21359.0,
+     "mean": 71.86,
+     "std": 13.094,
+     "min": 4.0,
+     "25%": 66.0,
+     "50%": 71.0,
+     "75%": 78.0,
+     "max": 100.0
+    }
+   }
+  },
+  "splits": {
+   "baseline": {
+    "rows": 10679,
+    "from": "2026-04-21 14:08:25.844000",
+    "to": "2026-05-12 00:14:29.140000",
+    "event_rows": 0
+   },
+   "validation": {
+    "rows": 4272,
+    "from": "2026-05-12 00:15:33.572000",
+    "to": "2026-05-15 15:56:22.365000",
+    "event_rows": 0
+   },
+   "test": {
+    "rows": 6408,
+    "from": "2026-05-15 15:57:27.828000",
+    "to": "2026-05-21 04:56:11.041000",
+    "event_rows": 0
+   }
+  }
+ },
+ "jute": {
+  "files_sha256": {
+   "jute/Summer Jute Environmental Sensor Dataset from Bangladesh.csv": "1d185c41ae09f03055c6db9bd7be220996a4fe44f5e719c49b0e6d3e1cfbe13b"
+  },
+  "raw": {
+   "rows": 5235,
+   "columns": [
+    "DateTime",
+    "Location",
+    "Season",
+    "Temperature",
+    "Humidity",
+    "Rainfall",
+    "Soil_moisture",
+    "Type",
+    "Sowing ",
+    "Growth",
+    "Harvest"
+   ],
+   "time_min": "2026-03-15 12:00:00",
+   "time_max": "2026-04-12 14:54:20",
+   "median_interval_seconds": 10.0,
+   "gaps_over_1h": 4,
+   "missing_values": {}
+  },
+  "cleaning": {
+   "rows_raw": 5235,
+   "rows_before_R3": 5235,
+   "R3_impossible_temperature": 0,
+   "R3_impossible_humidity": 0,
+   "R3_impossible_soil_moisture": 0,
+   "R3_dropped": 0,
+   "R4_soil_zero_dropped": 0,
+   "R4_soil_zero_runs": {
+    "count": 0,
+    "longest": 0
+   },
+   "R5_duplicate_time_dropped": 0,
+   "rows_after": 5235
+  },
+  "channels_used": [
+   "temperature",
+   "humidity",
+   "soil_moisture"
+  ],
+  "clean": {
+   "rows": 5235,
+   "time_min": "2026-03-15 12:00:00",
+   "time_max": "2026-04-12 14:54:20",
+   "median_interval_seconds": 10.0,
+   "describe": {
+    "temperature": {
+     "count": 5235.0,
+     "mean": 35.704,
+     "std": 3.991,
+     "min": 15.48,
+     "25%": 33.36,
+     "50%": 36.0,
+     "75%": 38.19,
+     "max": 47.5
+    },
+    "humidity": {
+     "count": 5235.0,
+     "mean": 62.504,
+     "std": 8.684,
+     "min": 40.0,
+     "25%": 56.705,
+     "50%": 62.42,
+     "75%": 68.3,
+     "max": 92.32
+    },
+    "soil_moisture": {
+     "count": 5235.0,
+     "mean": 47.856,
+     "std": 10.476,
+     "min": 4.0,
+     "25%": 41.075,
+     "50%": 47.57,
+     "75%": 54.94,
+     "max": 86.09
+    }
+   }
+  },
+  "splits": {
+   "baseline": {
+    "rows": 2617,
+    "from": "2026-03-15 12:00:00",
+    "to": "2026-03-29 13:27:00",
+    "event_rows": 0
+   },
+   "validation": {
+    "rows": 1047,
+    "from": "2026-03-29 13:27:10",
+    "to": "2026-04-05 13:27:00",
+    "event_rows": 0
+   },
+   "test": {
+    "rows": 1571,
+    "from": "2026-04-05 13:27:10",
+    "to": "2026-04-12 14:54:20",
+    "event_rows": 0
+   }
+  }
+ },
+ "grapevine": {
+  "files_sha256": {
+   "grapevine/environmental_data.zip": "1755741c353dad03591d3a9b8b433ab1107fe6649f2d7dc7684a6326fddeecfc"
+  },
+  "raw": {
+   "rows": 1511,
+   "columns": [
+    "Unnamed: 0",
+    "date",
+    "air_hum",
+    "air_hum_min",
+    "air_hum_max",
+    "air_temp",
+    "air_temp_min",
+    "air_temp_max",
+    "pluvm",
+    "down_mildew",
+    "powdery_mildew",
+    "botrytis",
+    "erysiphe"
+   ],
+   "time_min": "2020-02-26 00:00:00",
+   "time_max": "2024-04-28 00:00:00",
+   "median_interval_seconds": 86400.0,
+   "gaps_over_1h": 1510,
+   "missing_values": {}
+  },
+  "cleaning": {
+   "files": [
+    "Temporal enviromental factors_Vine_original_2020_form.csv",
+    "Temporal enviromental factors_Vine_original_2021_form.csv",
+    "Temporal enviromental factors_Vine_original_2022_form.csv",
+    "Temporal enviromental factors_Vine_original_2023_form.csv",
+    "Temporal enviromental factors_Vine_original_2024_1_form.csv"
+   ],
+   "rows_raw": 1511,
+   "labels": {
+    "down_mildew": 204,
+    "powdery_mildew": 209,
+    "botrytis": 20,
+    "erysiphe": 5
+   },
+   "rows_before_R3": 1511,
+   "R3_impossible_temperature": 0,
+   "R3_impossible_humidity": 0,
+   "R3_dropped": 0,
+   "R5_duplicate_time_dropped": 0,
+   "rows_after": 1511,
+   "event_rows_after_cleaning": 214
+  },
+  "channels_used": [
+   "temperature",
+   "humidity"
+  ],
+  "clean": {
+   "rows": 1511,
+   "time_min": "2020-02-26 00:00:00",
+   "time_max": "2024-04-28 00:00:00",
+   "median_interval_seconds": 86400.0,
+   "describe": {
+    "temperature": {
+     "count": 1511.0,
+     "mean": 15.14,
+     "std": 7.989,
+     "min": -0.971,
+     "25%": 8.451,
+     "50%": 14.401,
+     "75%": 22.128,
+     "max": 31.857
+    },
+    "humidity": {
+     "count": 1511.0,
+     "mean": 70.516,
+     "std": 14.167,
+     "min": 31.256,
+     "25%": 59.803,
+     "50%": 70.374,
+     "75%": 81.817,
+     "max": 98.209
+    }
+   }
+  },
+  "splits": {
+   "baseline": {
+    "rows": 755,
+    "from": "2020-02-26 00:00:00",
+    "to": "2022-03-28 00:00:00",
+    "event_rows": 99
+   },
+   "validation": {
+    "rows": 302,
+    "from": "2022-03-29 00:00:00",
+    "to": "2023-01-25 00:00:00",
+    "event_rows": 40
+   },
+   "test": {
+    "rows": 454,
+    "from": "2023-01-26 00:00:00",
+    "to": "2024-04-28 00:00:00",
+    "event_rows": 75
+   }
+  }
+ }
+}

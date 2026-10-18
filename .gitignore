@@ -12,3 +12,6 @@ models/
 test_runs/*.db
 test_runs/__pycache__/
 test_runs/*.wav
+test_runs/kanglish_server.log
+temp_model_offload/
+data/

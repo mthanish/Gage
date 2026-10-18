@@ -1,0 +1,68 @@
+{
+ "tls_certifi_only": {
+  "https://api.groq.com/openai/v1/models": {
+   "ok": false,
+   "seconds": 0.54,
+   "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+  },
+  "https://api.sarvam.ai/": {
+   "ok": false,
+   "seconds": 0.34,
+   "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+  }
+ },
+ "tls_windows_store": {
+  "https://api.groq.com/openai/v1/models": {
+   "ok": true,
+   "seconds": 0.62,
+   "result": 401
+  },
+  "https://api.sarvam.ai/": {
+   "ok": true,
+   "seconds": 0.41,
+   "result": 404
+  }
+ },
+ "rewrite": {
+  "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?": {
+   "sarvam": {
+    "ok": true,
+    "seconds": 1.53,
+    "result": "How many cubic decimeters of water are required for each irrigation?"
+   },
+   "groq": {
+    "ok": true,
+    "seconds": 2.3,
+    "result": "How many cm of water per irrigation for sugarcane?"
+   }
+  },
+  "Prathi irrigation ge eshtu cm neeru hakbeku.": {
+   "sarvam": {
+    "ok": true,
+    "seconds": 2.62,
+    "result": "For each irrigation, the amount of water supplied is measured in centimeters.Me, water should be added."
+   },
+   "groq": {
+    "ok": true,
+    "seconds": 0.52,
+    "result": "sugarcane irrigation depth per cycle cm required per irrigation"
+   }
+  }
+ },
+ "speech": {
+  "text": "ಪ್ರತಿ ನೀರಾವರಿಗೆ ಸುಮಾರು ಏಳರಿಂದ ಎಂಟು ಸೆಂಟಿಮೀಟರ್ ನೀರು ಹಾಕಿ.",
+  "tts": {
+   "ok": true,
+   "seconds": 1.92,
+   "result": 222072
+  },
+  "stt": {
+   "ok": true,
+   "seconds": 0.92,
+   "result": [
+    "ಪ್ರತಿ ನೀರಾವರಿಗೆ ಸುಮಾರು ಏಳರಿಂದ ಎಂಟು ಸೆಂಟಿಮೀಟರ್ ನೀರು ಹಾಕಿ.",
+    "kn"
+   ]
+  }
+ }
+}

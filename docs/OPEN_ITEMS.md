@@ -3,6 +3,142 @@
 Things that are not finished, or that need someone with access, a decision or
 hardware. Each says what was seen and where the evidence is.
 
+## Fine-tuned model v10 (branch v10-model, 18 October 2026)
+
+### Gage now runs v10; v10 vs v9 on the 10-question acceptance test
+- .env: SARVAM_ADAPTER_PATH=./models/sarvam_agri_v10, SARVAM_PROMPT_FORMAT=v10 (since
+  18 October). Back to v9: ./models/sarvam_agri_v9 and SARVAM_PROMPT_FORMAT=v9.
+  v10's prompt is its plain-text training format (stricter system line, up to 3
+  numbered titled chunks, 200 new tokens, no repetition penalty); no chat template.
+- **Refusal retry (v10 only, backend/ai/orchestrator.py):** when v10 refuses
+  (backend/ai/refusal.py), it is asked once more with the chunks found by the other
+  query rewrite (Sarvam if the first context came mostly from Groq's, and the reverse).
+  Its answer is kept only if it does not refuse too; otherwise the first refusal
+  stays. Every retry is logged ("v10 refusal retry") and returned as `retry` in the
+  chat response. Tests: tests/test_v10_retry.py.
+- **Units and numbers kept through query rewriting (backend/ai/query_units.py):** any
+  number, range or unit (cm, mm, kg, ha, ppm, t/ha, %, percent) of the question that a
+  rewrite lost is added back verbatim; Groq's rewrite prompt also asks to keep them.
+  Tests: tests/test_query_units.py (the 7-8 cm question; live check with GAGE_LIVE=1:
+  Sarvam and Groq kept "7-8 cm" for both the Kanglish and the Kannada question).
+- Results, 18 October, same script, copies of the real database, query rewriting
+  working (test_runs/v10_acceptance.*, test_runs/v9_rerun_acceptance.*):
+
+  | | v10 (retry + units) | v9 (units) |
+  |---|---|---|
+  | key facts | 7/10 | 6/10 |
+  | passed | Q1 Q2 Q3 Q4 Q6 Q7 Q9 | Q1 Q2 Q3 Q4 Q6 Q9 |
+  | refusals | 1: Q6 (retried, refused again, kept) | 0 |
+  | retries | Q3 answered on retry (7-8 cm), Q6 refused again | - |
+  | invented numbers without caveat | 0 | 0 |
+
+- Earlier runs kept for comparison: *_oct18a (no query rewriting, Sarvam out of credits:
+  v10 5/10, v9 5/10), *_oct18b (rewriting on, no retry: v10 6/10 with Q3 and Q6
+  refused, v9 5/10), v10_acceptance_oct18c (retry on but Q3's new refusal wording,
+  "... bagge maahiti illa", was not yet recognised, so Q3 was not retried: v10 6/10).
+- Still failing on both: Q5 (no 8 June or Bengaluru), Q8 (v10: no Rs 355; v9: no 14 days),
+  Q10 (neither quotes the soil reading nor says what is missing); v9 also Q7.
+
+### Services, 18 October (test_runs/services_check.json)
+- Sarvam: key works (one call first: /transliterate "neeru" -> "ನೀರು"); query rewrite
+  for Kannada and Kanglish and speech (text-to-speech, then speech-to-text recovered
+  the sentence exactly) all work. Groq rewrite works.
+- Avast still re-signs HTTPS (both APIs present "Avast Web/Mail Shield Root"). Gage's
+  server is not affected: backend/main.py makes Python trust the Windows certificate
+  store (truststore). Standalone scripts that use certifi alone still fail TLS.
+- Sarvam calls per voice question (POST /voice/ask): 1 speech-to-text; 0-2 for the
+  query rewrite (0 when the question already matches the knowledge base at
+  RETRIEVAL_DIRECT_TRIGGER 0.87, 1 for Kannada script via /translate, 2 for Kanglish
+  via /transliterate then /translate); 1 text-to-speech per piece of the spoken
+  answer (pieces of at most 480 characters, split on sentences; caveats are spoken
+  too). A Kanglish question with a short v10 answer: 4 calls.
+
+## From the real-connectome FlyBrain pass (branch flybrain-real, October 2026)
+
+### The task instructions arrived in two pieces (resolved)
+- The first message stopped in the middle of Part 5; the rest (Parts 5-7) came
+  later and replaces the stop-gap comparison set noted here earlier. Part 5 now
+  compares, on the same readings: the real graph with mappings A and B; a random
+  graph with the same neuron and connection counts (5 seeds); the real graph
+  with links shuffled so every neuron keeps its number of links (5 seeds); a
+  z-score baseline and IsolationForest. Metrics: AUROC, AUPRC, recall at 1 %
+  false alarms, overall and per anomaly type, mean and spread over seeds, and
+  a Wilcoxon signed-rank test of the real graph against each control.
+  Results: docs/FLYBRAIN_RESULTS.md.
+- Reading 534 (farm 1) came from the old bench test, not a real farm. It is
+  scored and reported, but never used to choose settings.
+
+### ERA5-Land data and the Karnataka reference baseline (resolved)
+- The data arrived already converted, as one gitignored file:
+  data/public/era5_land/era5_land_karnataka.csv (+ _DATA_CARD.md): Mandya,
+  Belagavi, Mudhol, hourly 2015-2025, 96,432 hours each. No CDS key was used.
+  `python scripts/flybrain/part2_era5.py` cleaned it: nothing dropped
+  (test_runs/flybrain/part2_era5.json).
+- The earlier end-to-end check stopped with "CUDA error: out of memory": the GPU was
+  held by FlyBrain worker processes that earlier test servers had left behind. Those
+  were stopped; `anomaly.shutdown()` now ends its worker process and the tests stop
+  the whole server process tree.
+- The Karnataka reference is now fitted and is the default (threshold 0.2432). Tests
+  with it (test_runs/flybrain/part6_tests.json): a median reference reading scored
+  0.1816 (not flagged), a 6-SD temperature spike 0.2739 (flagged, no alert: see
+  below); uploads during a full fit and scoring 368, all HTTP 200, p95 70.3 ms.
+
+### FlyBrain alerts only on the farm's own baseline (resolved)
+- 173 real probe readings from the bench test scored above the Karnataka threshold
+  90 times (52.02 %), above the radish threshold 64 times (36.99 %)
+  (test_runs/flybrain/part8_reference_check.json). ERA5-Land is smooth model data on a
+  ~9 km grid and its soil water is not a capacitive probe's percentage.
+- So on any reference baseline the FlyBrain score is shown as information only and
+  raises no alert; alerts turn on when the farm has its own baseline (2000 clean
+  readings over 14 days) and the radish-test AUROC bar is met. The dashboard card
+  says "Information only - no alerts", why, and the progress to the farm's own
+  baseline. Tested: reference baseline, spike flagged, 0 alerts; own baseline of
+  2100 readings over 14.6 days, spike flagged, 1 alert (part6_tests.json).
+- Watch: in that own-baseline test the spike was only just above the threshold
+  (0.8647 vs 0.863). A real farm's own baseline will set its own threshold; check
+  the first weeks of alerts.
+
+### Stuck-sensor rule: time windows per channel (resolved)
+- The first rule (12 identical readings in a row) flagged 51.4 % of the node's soil
+  readings and 65.5 % of radish soil readings (test_runs/flybrain/part8_stuck_rule.json):
+  slow, whole-percent soil values legitimately repeat.
+- Measured instead how long normal readings stay unchanged, in hours
+  (scripts/flybrain/part9_stuck_durations.py, test_runs/flybrain/part9_stuck_durations.json;
+  a reporting gap over 60 minutes starts a new run). Radish run lengths, p99 / max:
+  temperature 0.43 / 1.68 h, humidity 0.07 / 0.4 h, soil moisture 3.52 / 11.55 h.
+- Chosen windows (the shortest of 0.5, 1, 2, 3, 4, 6, 8, 12 ... h under 2 % on both radish
+  and the node): **temperature 1 h, humidity 30 min, soil moisture 12 h**. Flag rates:
+  radish 0.398 % / 0 % / 0 %; Gage node 0 % / 0 % / 0 %; jute and grapevine 0 %;
+  ERA5-Land (not a sensor; the rule isn't applied to it) soil 3.0-12.0 %, humidity
+  1.3-2.2 %. Still status only, no alerts (backend/services/stuck_sensor.py).
+- Limits: the node data constrains little: after leaving out 451 disconnected-probe
+  readings (soil exactly 0), its sessions are short and no value stayed unchanged
+  longer than 0.1 h. Those soil-0 readings stayed unchanged for at most 3.2 h, under the
+  12 h window, so the rule does not catch a disconnected probe; the soil-low alert and
+  FlyBrain's cleaning already treat soil 0 as a fault. A stuck soil probe takes 12 hours
+  to show.
+
+### Sugarcane region (ERA5-Land) Part 5 evaluation not run
+- Deliberately not run. Estimate, not measured: about 840 simulated readings per site x 16
+  graph runs x 0.36 s on the RTX 3050, about 1.3 GPU hours per site, about 4 for all three. `python scripts/flybrain/part5_eval.py`
+  adds the three places with the Part 4 settings, nothing tuned on them; cached results
+  for the other datasets are reused. No ERA5 anomaly-detection results exist yet.
+
+### Set FLYBRAIN_EXCLUDE_BEFORE when the node goes into a field
+- The ESP32 node has never been installed in a real field (confirmed 16 October
+  2026): every reading before 2026-10-01 is bench test data, and
+  FLYBRAIN_EXCLUDE_BEFORE=2026-10-01 keeps it out of any farm baseline.
+- When the node is installed, set FLYBRAIN_EXCLUDE_BEFORE to the installation
+  date so the readings from October's tests are left out too. Until the farm
+  has 2000 clean readings over 14 days, FlyBrain uses the Karnataka ERA5-Land
+  reference baseline, information only, no alerts.
+
+### Radish dataset: two of the four described files are not public
+- Mendeley lists only "Raw Dataset of Radish Microgreens.csv" and "Radish
+  Microgreens Training Dataset.csv" for https://data.mendeley.com/datasets/3cppktpvwj
+  (version 1); the evaluation and labelled files the description mentions are
+  not in the file list. Not needed here (own split, own injected anomalies).
+
 ## From the finishing pass (October 2026)
 
 ### Q8 acceptance note conflicts with today's date
@@ -31,7 +167,11 @@ hardware. Each says what was seen and where the evidence is.
   call took 293 s, consistent with the PC sleeping mid-test. Wall-clock times
   that cross a sleep are not meaningful; server-log timings are.
 
-### Real MaleCNS graph runs, but does not yet separate normal from abnormal
+### Real MaleCNS graph runs, but does not yet separate normal from abnormal (superseded)
+- Superseded by the flybrain-real pass: with settings chosen on public
+  validation data the real graph separates injected anomalies (AUROC 0.754-0.855,
+  docs/FLYBRAIN_RESULTS.md) and is now Gage's live graph; it still does not beat
+  a z-score. The notes below are the earlier state.
 - Built without the 13 GB synapse-point table (flycns only uses that table for
   synapse-centroid positions of neurons without a soma location; the
   neuron-to-neuron graph needs annotations, transmitters and weights):

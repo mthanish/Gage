@@ -1,0 +1,48 @@
+{
+ "parity_tiny_chunks": {
+  "max_deliver": 5000,
+  "total_spikes_liftorch": 116164,
+  "total_spikes_batch": 116164,
+  "neurons_identical": 166700,
+  "neurons": 166700
+ },
+ "jute_random0_first_128_test": {
+  "seconds": 35.3,
+  "gpu_peak_GiB": 0.84,
+  "mean_spikes_per_reading": 8201.9,
+  "max_normalised_input": 1.131
+ },
+ "jute_random0_injected_spike": {
+  "readings": 60,
+  "seconds": 18.2,
+  "gpu_peak_GiB": 0.54,
+  "mean_spikes_per_reading": 9537.4,
+  "max_normalised_input": 1.599
+ },
+ "jute_random0_injected_drift": {
+  "readings": 60,
+  "seconds": 17.8,
+  "gpu_peak_GiB": 0.54,
+  "mean_spikes_per_reading": 9616.0,
+  "max_normalised_input": 1.411
+ },
+ "jute_random0_injected_stuck": {
+  "readings": 60,
+  "seconds": 11584.4,
+  "gpu_peak_GiB": 0.54,
+  "mean_spikes_per_reading": 8414.0,
+  "max_normalised_input": 1.154
+ },
+ "jute_random0_injected_impossible": {
+  "readings": 60,
+  "seconds": 10778.7,
+  "gpu_peak_GiB": 0.54,
+  "mean_spikes_per_reading": 4586.6,
+  "max_normalised_input": 1.15
+ },
+ "jute_random0_injected_stuck_rerun_awake": {
+  "readings": 60,
+  "seconds": 14.2,
+  "mean_spikes_per_reading": 8414.0
+ }
+}
