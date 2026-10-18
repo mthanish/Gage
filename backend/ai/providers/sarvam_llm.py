@@ -111,9 +111,60 @@ class SarvamFinetunedLLMProvider(LLMProvider):
                 from transformers import BitsAndBytesConfig
 
                 qconfig = BitsAndBytesConfig(load_in_8bit=True)
-            base = AutoModelForCausalLM.from_pretrained(
-                base_path, dtype=dtype, quantization_config=qconfig, device_map={"": 0},
-            )
+            # Safetensors 0.7.x + CUDA 13.0 + Windows 11: safe_open creates a
+            # memory mapping that fails with SIGSEGV or Win32 error 1455 when the
+            # OS cannot back it.  Patch transformers to use a plain file-IO reader
+            # that avoids mmap entirely; applied only for this load, then restored.
+            import json as _json, struct as _struct, numpy as _np
+            import transformers.modeling_utils as _tmu
+
+            class _Slice:
+                def __init__(self, dtype_str, shape, path, ds, begin, end, device="cpu"):
+                    self._d, self._sh, self._p = dtype_str, shape, path
+                    self._ds, self._b, self._e, self._dev = ds, begin, end, device
+                def get_dtype(self): return self._d
+                def get_shape(self): return self._sh
+                def _load(self):
+                    _NP = {"F16": _np.float16, "BF16": _np.uint16, "F32": _np.float32,
+                           "I32": _np.int32, "I64": _np.int64, "U8": _np.uint8, "BOOL": _np.bool_}
+                    with open(self._p, "rb") as f:
+                        f.seek(self._ds + self._b); buf = f.read(self._e - self._b)
+                    arr = _np.frombuffer(buf, dtype=_NP[self._d]).copy()
+                    t = torch.from_numpy(arr)
+                    if self._d == "BF16": t = t.view(torch.bfloat16)
+                    t = t.reshape(self._sh)
+                    if self._dev and self._dev != "meta": t = t.to(self._dev)
+                    return t
+                def __getitem__(self, _): return self._load()
+
+            class _NomapReader:
+                def __init__(self, path, framework="pt", device="cpu"):
+                    with open(path, "rb") as f:
+                        hlen = _struct.unpack("<Q", f.read(8))[0]
+                        raw = _json.loads(f.read(hlen))
+                        self._ds = 8 + hlen
+                    self._path, self._device = path, device
+                    self._meta = {k: v for k, v in raw.items() if k != "__metadata__"}
+                    self._fmeta = raw.get("__metadata__", {})
+                def __enter__(self): return self
+                def __exit__(self, *a): pass
+                def keys(self): return list(self._meta.keys())
+                def metadata(self): return self._fmeta
+                def get_slice(self, name):
+                    m = self._meta[name]; b, e = m["data_offsets"]
+                    return _Slice(m["dtype"], m["shape"], self._path, self._ds, b, e, self._device)
+                def get_tensor(self, name): return self.get_slice(name)._load()
+
+            _orig_safe_open = getattr(_tmu, "safe_open", None)
+            _tmu.safe_open = _NomapReader
+            try:
+                base = AutoModelForCausalLM.from_pretrained(
+                    base_path, dtype=dtype, quantization_config=qconfig,
+                    device_map={"": 0}, low_cpu_mem_usage=True,
+                )
+            finally:
+                if _orig_safe_open is not None:
+                    _tmu.safe_open = _orig_safe_open
         else:
             if quant != "none":
                 logger.warning("SARVAM_QUANTIZATION=%s needs CUDA (bitsandbytes); loading bf16", quant)
