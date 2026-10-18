@@ -18,8 +18,8 @@ $srv = Start-Process -FilePath $py -ArgumentList "-m","uvicorn","backend.main:ap
 try {
     for ($i = 0; $i -lt 180; $i++) { try { Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$Port/" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 } }
     Set-Location $root
-    & $py scripts/acceptance.py --base "http://127.0.0.1:$Port" --provider sarvam_finetuned `
-        --out "test_runs/$($Name)_acceptance.json" *> "test_runs\$($Name)_acceptance.txt"
+    # cmd does the redirect so the file keeps Python's UTF-8 (PowerShell's *> writes UTF-16).
+    cmd /c "`"$py`" scripts/acceptance.py --base http://127.0.0.1:$Port --provider sarvam_finetuned --out test_runs/$($Name)_acceptance.json > test_runs\$($Name)_acceptance.txt 2>&1"
     "acceptance exit $LASTEXITCODE"
 } finally {
     taskkill /T /F /PID $srv.Id | Out-Null

@@ -1,14 +1,14 @@
-warm-up (model load): HTTP 200 in 44.3s
-Q1: PASS 200 7.62s engine=sarvam_finetuned (5.25s) fact_check=checked top=pests/02_iisr_current_helpline_and_2024_2025_activities.md@0.8565 
-Q2: FAIL 200 13.23s engine=sarvam_finetuned (11.37s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8984 missing one of ['iron', 'α▓òα▓¼α│ìα▓¼α▓┐α▓ú', 'fe']
-Q3: PASS 200 10.78s engine=sarvam_finetuned (9.09s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9339 
-Q4: PASS 200 9.57s engine=sarvam_finetuned (6.43s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9162 
-Q5: FAIL 200 22.25s engine=sarvam_finetuned (20.11s) fact_check=checked top=government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md@0.8838 missing one of ['8', 'α│«']; missing one of ['june', 'α▓£α│éα▓¿α│ì']; missing one of ['bengaluru', 'bangalore', 'α▓¼α│åα▓éα▓ùα▓│α│éα▓░α│ü']
-Q6: PASS 200 10.12s engine=sarvam_finetuned (7.59s) fact_check=checked top=sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md@0.8619 
-Q7: FAIL 200 18.46s engine=sarvam_finetuned (16.33s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9128 missing one of ['7']; missing one of ['8']
-Q8: FAIL 200 19.66s engine=sarvam_finetuned (18.35s) fact_check=checked top=market/01_sugarcane_fair_and_remunerative_price_frp.md@0.9058 missing one of ['14']
-Q9: PASS 200 13.52s engine=sarvam_finetuned (11.61s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8933 
-Q10: FAIL 200 16.47s engine=sarvam_finetuned (14.62s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8765 neither quotes the soil reading nor says what is missing
+warm-up (model load): HTTP 200 in 35.3s
+Q1: PASS 200 17.56s engine=sarvam_finetuned (13.19s) fact_check=checked top=pests/02_iisr_current_helpline_and_2024_2025_activities.md@0.8619 
+Q2: FAIL 200 12.83s engine=sarvam_finetuned (8.73s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8957 missing one of ['iron', 'α▓òα▓¼α│ìα▓¼α▓┐α▓ú', 'fe']
+Q3: PASS 200 13.97s engine=sarvam_finetuned (10.29s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9339 
+Q4: PASS 200 8.09s engine=sarvam_finetuned (5.22s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9062 
+Q5: FAIL 200 25.03s engine=sarvam_finetuned (22.11s) fact_check=checked top=government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md@0.8838 missing one of ['8', 'α│«']; missing one of ['june', 'α▓£α│éα▓¿α│ì']; missing one of ['bengaluru', 'bangalore', 'α▓¼α│åα▓éα▓ùα▓│α│éα▓░α│ü']
+Q6: PASS 200 14.5s engine=sarvam_finetuned (11.59s) fact_check=checked top=sugarcane/04_planting_methods_and_nursery_techniques.md@0.8683 
+Q7: FAIL 200 16.82s engine=sarvam_finetuned (13.13s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9128 missing one of ['7']; missing one of ['8']
+Q8: FAIL 200 16.22s engine=sarvam_finetuned (15.16s) fact_check=checked top=market/01_sugarcane_fair_and_remunerative_price_frp.md@0.9058 missing one of ['14']
+Q9: PASS 200 12.42s engine=sarvam_finetuned (9.16s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8933 
+Q10: FAIL 200 15.24s engine=sarvam_finetuned (11.83s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8765 neither quotes the soil reading nor says what is missing
 {
  "comparison": {
   "engine": "sarvam_finetuned",
@@ -17,9 +17,10 @@ Q10: FAIL 200 16.47s engine=sarvam_finetuned (14.62s) fact_check=checked top=nut
   "key_facts": 5,
   "invented_numbers_uncaveated": 0,
   "refusals": 0,
-  "seconds_per_answer_mean": 14.2,
-  "seconds_per_answer_max": 22.2,
-  "engine_seconds_mean": 12.1
+  "refused_questions": [],
+  "seconds_per_answer_mean": 15.3,
+  "seconds_per_answer_max": 25.0,
+  "engine_seconds_mean": 12.0
  },
  "passed": 5,
  "total": 10,

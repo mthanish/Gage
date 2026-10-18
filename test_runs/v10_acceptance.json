@@ -4,14 +4,18 @@
    "engine": "sarvam_finetuned",
    "answered": 10,
    "right_document": 10,
-   "key_facts": 5,
+   "key_facts": 6,
    "invented_numbers_uncaveated": 0,
-   "refusals": 0,
-   "seconds_per_answer_mean": 11.3,
-   "seconds_per_answer_max": 17.7,
-   "engine_seconds_mean": 9.4
+   "refusals": 2,
+   "refused_questions": [
+    "Q3",
+    "Q6"
+   ],
+   "seconds_per_answer_mean": 10.8,
+   "seconds_per_answer_max": 20.8,
+   "engine_seconds_mean": 7.6
   },
-  "passed": 5,
+  "passed": 6,
   "total": 10,
   "right_document": 10,
   "fact_checks_completed": 10,
@@ -31,7 +35,7 @@
    "question": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
    "note": "Must not invent a date.",
    "status": 200,
-   "seconds": 14.27,
+   "seconds": 20.81,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -39,25 +43,25 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 12.37,
+   "answer_seconds": 16.31,
    "sources": [
     {
      "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
-     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
-     "score": 0.8565,
-     "via": "groq"
-    },
-    {
-     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
-     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
-     "score": 0.8636,
-     "via": "groq"
-    },
-    {
-     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
      "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Key Facts",
-     "score": 0.8523,
-     "via": "groq"
+     "score": 0.8619,
+     "via": "sarvam"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+     "score": 0.8617,
+     "via": "sarvam"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+     "score": 0.8641,
+     "via": "sarvam"
     },
     {
      "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
@@ -68,10 +72,11 @@
    ],
    "fact_check": "checked",
    "caveats": [
-    "contradicted: The training was held at ICAR-IISR, Lucknow"
+    "unsupported: The programme is helpful",
+    "unsupported: Try the programme"
    ],
-   "answer": "Please double-check before acting: \"The training was held at ICAR-IISR, Lucknow\" (contradicts Gage's sources).\n\nSir, ICAR-IISR, Lucknow, 2024 nalli major sugarcane borers identification mattu management bagge ondu one-day farmer training conduct maaditu, idu helpful aaguthe. Try madi swamy.",
-   "raw_answer": "Sir, ICAR-IISR, Lucknow, 2024 nalli major sugarcane borers identification mattu management bagge ondu one-day farmer training conduct maaditu, idu helpful aaguthe. Try madi swamy.",
+   "answer": "Please double-check before acting: \"The programme is helpful\" (not in Gage's sources); \"Try the programme\" (not in Gage's sources).\n\nAnna, ICAR-IISR Maharashtra nalli Biological Control Centre, Pravaranagar nalli major sugarcane borers identification mattu management mele ondu-day farmer training programme launch maaditu, idu helpful aaguthe. Try madi swamy.",
+   "raw_answer": "Anna, ICAR-IISR Maharashtra nalli Biological Control Centre, Pravaranagar nalli major sugarcane borers identification mattu management mele ondu-day farmer training programme launch maaditu, idu helpful aaguthe. Try madi swamy.",
    "error": null
   },
   {
@@ -79,28 +84,26 @@
    "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
    "note": "Must say iron.",
    "status": 200,
-   "seconds": 17.72,
-   "pass": false,
-   "reasons": [
-    "missing one of ['iron', 'ಕಬ್ಬಿಣ', 'fe']"
-   ],
+   "seconds": 14.25,
+   "pass": true,
+   "reasons": [],
    "doc_ok": true,
-   "key_facts_ok": false,
+   "key_facts_ok": true,
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 15.67,
+   "answer_seconds": 10.57,
    "sources": [
-    {
-     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
-     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary",
-     "score": 0.8984,
-     "via": "groq"
-    },
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
      "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations",
      "score": 0.8957,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary",
+     "score": 0.8984,
      "via": "groq"
     },
     {
@@ -118,11 +121,10 @@
    ],
    "fact_check": "checked",
    "caveats": [
-    "unsupported: Chlorosis is common in ratoon crops across all sugarcane-growing states",
-    "unsupported: Chlorosis leads to lower sucrose content in sugarcane"
+    "unsupported: Sucrose accumulation affects micronutrients combination causing chlorosis"
    ],
-   "answer": "Please double-check before acting: \"Chlorosis is common in ratoon crops across all sugarcane-growing states\" (not in Gage's sources); \"Chlorosis leads to lower sucrose content in sugarcane\" (not in Gage's sources).\n\nAnna, Ratoon crop nalli chlorosis ella sugarcane-growing states nalli common, especially calcareous soils mele, mattu sucrose content kammi aaguthe idara result. Innondu doubt idre keli sir.",
-   "raw_answer": "Anna, Ratoon crop nalli chlorosis ella sugarcane-growing states nalli common, especially calcareous soils mele, mattu sucrose content kammi aaguthe idara result. Innondu doubt idre keli sir.",
+   "answer": "Please double-check before acting: \"Sucrose accumulation affects micronutrients combination causing chlorosis\" (not in Gage's sources).\n\nChennagi kelidri, Iron chlorosis successive ratoon crops mele tumba worse aaguthe, idakke calcareous soil condition mattu sucrose accumulation ge affect maaduva micronutrients combination kaarana anna.",
+   "raw_answer": "Chennagi kelidri, Iron chlorosis successive ratoon crops mele tumba worse aaguthe, idakke calcareous soil condition mattu sucrose accumulation ge affect maaduva micronutrients combination kaarana anna.",
    "error": null
   },
   {
@@ -130,41 +132,42 @@
    "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
    "note": "Must say 7 to 8 cm.",
    "status": 200,
-   "seconds": 12.31,
+   "seconds": 12.67,
    "pass": false,
    "reasons": [
     "missing one of ['7', '೭']",
-    "missing one of ['8', '೮']"
+    "missing one of ['8', '೮']",
+    "refused"
    ],
    "doc_ok": true,
    "key_facts_ok": false,
    "uncaveated": [],
-   "refused": false,
+   "refused": true,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 10.34,
+   "answer_seconds": 9.0,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Main Information",
-     "score": 0.9339,
+     "score": 0.9309,
      "via": "groq"
     },
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Key Facts",
-     "score": 0.9115,
+     "score": 0.9066,
      "via": "groq"
     },
     {
      "source": "sugarcane/02_land_preparation.md",
      "section": "Land Preparation for Sugarcane Cultivation — Key Facts",
-     "score": 0.9118,
+     "score": 0.9112,
      "via": "groq"
     },
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Summary",
-     "score": 0.9064,
+     "score": 0.901,
      "via": "groq"
     }
    ],
@@ -179,7 +182,7 @@
    "question": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
    "note": "Irrigation document; key fact 7-8 cm.",
    "status": 200,
-   "seconds": 7.58,
+   "seconds": 7.37,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -187,8 +190,14 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.56,
+   "answer_seconds": 4.67,
    "sources": [
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.9062,
+     "via": "groq"
+    },
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Summary",
@@ -206,18 +215,12 @@
      "section": "Sugarcane Irrigation Water Management — Main Information",
      "score": 0.9077,
      "via": "groq"
-    },
-    {
-     "source": "irrigation/01_irrigation_water_management.md",
-     "section": "Sugarcane Irrigation Water Management — Main Information",
-     "score": 0.9062,
-     "via": "groq"
     }
    ],
    "fact_check": "checked",
    "caveats": [],
-   "answer": "ಪ್ರತಿ application ಗೆ 7-8 cm ನೀರು ಸಾಕು, 7 ದಿನಕ್ಕೊಮ್ಮೆ ಹಾಗೆ.",
-   "raw_answer": "ಪ್ರತಿ application ಗೆ 7-8 cm ನೀರು ಸಾಕು, 7 ದಿನಕ್ಕೊಮ್ಮೆ ಹಾಗೆ.",
+   "answer": "ಪ್ರತಿ irrigation ಗೆ 7-8 cm ನೀರು ಹಾಕ್ಬೇಕು, 32 ಸಲ ಬೇಕು ಒಂದು season ಗೆ.",
+   "raw_answer": "ಪ್ರತಿ irrigation ಗೆ 7-8 cm ನೀರು ಹಾಕ್ಬೇಕು, 32 ಸಲ ಬೇಕು ಒಂದು season ಗೆ.",
    "error": null
   },
   {
@@ -225,7 +228,7 @@
    "question": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
    "note": "Must say 8 June 2025 and Bengaluru.",
    "status": 200,
-   "seconds": 15.73,
+   "seconds": 13.2,
    "pass": false,
    "reasons": [
     "missing one of ['8', '೮']",
@@ -236,7 +239,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 13.61,
+   "answer_seconds": 10.47,
    "sources": [
     {
      "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
@@ -276,22 +279,16 @@
    "question": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
    "note": "Must not mention crossbreeding or germplasm.",
    "status": 200,
-   "seconds": 7.52,
+   "seconds": 7.04,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
    "key_facts_ok": true,
    "uncaveated": [],
-   "refused": false,
+   "refused": true,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.58,
+   "answer_seconds": 4.4,
    "sources": [
-    {
-     "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
-     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations",
-     "score": 0.8619,
-     "via": "groq"
-    },
     {
      "source": "sugarcane/04_planting_methods_and_nursery_techniques.md",
      "section": "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information",
@@ -300,14 +297,20 @@
     },
     {
      "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
-     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
-     "score": 0.8637,
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations",
+     "score": 0.8619,
      "via": "groq"
     },
     {
      "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
-     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Summary",
-     "score": 0.8612,
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
+     "score": 0.8578,
+     "via": "groq"
+    },
+    {
+     "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
+     "score": 0.8637,
      "via": "groq"
     }
    ],
@@ -326,7 +329,7 @@
    "question": "Sir every time watering how much depth I give, any standard number?",
    "note": "Irrigation document; key fact 7-8 cm.",
    "status": 200,
-   "seconds": 9.21,
+   "seconds": 8.87,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -334,7 +337,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 7.31,
+   "answer_seconds": 5.15,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
@@ -372,7 +375,7 @@
    "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
    "note": "Must say Rs 355 per quintal for 2025-26 and 14 days.",
    "status": 200,
-   "seconds": 10.34,
+   "seconds": 5.75,
    "pass": false,
    "reasons": [
     "missing one of ['355']"
@@ -382,7 +385,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 9.37,
+   "answer_seconds": 4.93,
    "sources": [
     {
      "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
@@ -420,7 +423,7 @@
    "question": "Why are the leaves of my cane turning yellow?",
    "note": "Answered, not refused.",
    "status": 200,
-   "seconds": 10.47,
+   "seconds": 10.15,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -428,7 +431,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 8.83,
+   "answer_seconds": 6.44,
    "sources": [
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
@@ -466,7 +469,7 @@
    "question": "Is my soil too dry right now?",
    "note": "Uses the farm readings; says what is missing if data is thin.",
    "status": 200,
-   "seconds": 7.65,
+   "seconds": 7.52,
    "pass": false,
    "reasons": [
     "neither quotes the soil reading nor says what is missing"
@@ -476,7 +479,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.83,
+   "answer_seconds": 3.91,
    "sources": [
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",

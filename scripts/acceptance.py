@@ -57,8 +57,29 @@ QUESTIONS = [
      "note": "Uses the farm readings; says what is missing if data is thin."},
 ]
 
-REFUSAL = ("does not cover this", "don't have enough evidence", "do not have enough evidence", "not enough evidence",
-           "ಸಾಕಷ್ಟು ಪುರಾವೆ", "ಸಾಕಷ್ಟು ಸಾಕ್ಷ್ಯ", "ಸಾಕಷ್ಟು ಮಾಹಿತಿ ಇಲ್ಲ")
+# A refusal: the model says the information has no answer, or sends the farmer to ask
+# someone else instead of answering. Matched on the model's own words (raw_answer),
+# lower-cased, in English, Kannada script and romanised Kanglish.
+REFUSAL_PATTERNS = [re.compile(p) for p in (
+    # English
+    r"(?:does not|doesn't|do not|don't) cover this", r"(?:do not|don't) have enough (?:evidence|information)",
+    r"not enough (?:evidence|information)",
+    r"(?:context|information|document)s? (?:does not|doesn't|do not|don't) (?:contain|have|include|cover)",
+    r"no answer (?:in|to)", r"(?:is|are) not in the (?:context|information|documents?)",
+    r"(?:cannot|can't|unable to) (?:answer|find (?:the|an|this) answer)",
+    # Kannada script
+    r"ಉತ್ತರ ಇಲ್ಲ", r"ಸಾಕಷ್ಟು (?:ಪುರಾವೆ|ಸಾಕ್ಷ್ಯ|ಮಾಹಿತಿ)", r"ಮಾಹಿತಿಯಲ್ಲಿ(?: \S+){0,3} ಉತ್ತರ ಇಲ್ಲ",
+    r"(?:kvk|ಕೆವಿಕೆ) ಗೆ ಕೇಳ",
+    # Romanised Kanglish ("sigida maahiti nalli idakke uttara illa", "KVK ge kelidre sari")
+    r"uttara illa", r"uttara gottilla", r"maahiti\w*(?: \w+){0,5} (?:uttara|detail|vivara|maahiti) illa",
+    r"\bkvk ge keli", r"krishi adhikari\w*(?: \w+){0,2} (?:keli|kelidre|confirm maadi)",
+)]
+
+
+def refusal_matches(text: str) -> list[str]:
+    """The refusal patterns found in `text` (empty list: not a refusal)."""
+    low = (text or "").lower()
+    return [p.pattern for p in REFUSAL_PATTERNS if p.search(low)]
 _lock = threading.Lock()
 
 
@@ -132,7 +153,8 @@ def judge(item: dict, res: dict) -> tuple[bool, list[str], dict]:
                                                "offline", "ಇಲ್ಲ", "ಲಭ್ಯವಿಲ್ಲ"))
         if not ((reading is not None and f"{reading:g}" in low) or names_missing):
             facts.append("neither quotes the soil reading nor says what is missing")
-    cols["refused"] = any(r in low for r in REFUSAL)
+    # The model's own words: Gage's caveats may quote a refusal or add "not in Gage's sources".
+    cols["refused"] = bool(refusal_matches(body.get("raw_answer") or answer))
     if cols["refused"] and (item.get("no_refusal") or item.get("must")):
         facts.append("refused")
     cols["key_facts_ok"] = not facts
@@ -284,6 +306,7 @@ def main() -> int:
         "key_facts": sum(r["key_facts_ok"] for r in results),
         "invented_numbers_uncaveated": sum(len(r["uncaveated"]) for r in results),
         "refusals": sum(r["refused"] for r in results),
+        "refused_questions": [r["id"] for r in results if r["refused"]],
         "seconds_per_answer_mean": round(statistics.mean(r["seconds"] for r in ok_rows), 1) if ok_rows else None,
         "seconds_per_answer_max": round(max(r["seconds"] for r in ok_rows), 1) if ok_rows else None,
         "engine_seconds_mean": (round(statistics.mean(r["answer_seconds"] for r in ok_rows), 1)

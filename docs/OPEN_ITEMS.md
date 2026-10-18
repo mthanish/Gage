@@ -5,30 +5,47 @@ hardware. Each says what was seen and where the evidence is.
 
 ## Fine-tuned model v10 (branch v10-model, 18 October 2026)
 
-### v10 vs v9 on the 10-question acceptance test: same score, different answers
-- SARVAM_PROMPT_FORMAT=v10 sends v10 its plain-text training prompt (stricter system
-  line, up to 3 numbered titled chunks, 200 new tokens, no repetition penalty); v9
-  keeps its own (SARVAM_PROMPT_FORMAT=v9, the default). No chat template is used.
-- Same day, same conditions, copies of the real database
-  (test_runs/v10_acceptance.*, test_runs/v9_rerun_acceptance.*): key facts v10 5/10,
-  v9 5/10 (v9's rerun passed and failed exactly the same questions as its 14 October
-  run). v10 passed Q7 (7-8 cm) where v9 failed; v9 passed Q3 where v10 failed. Both
-  0 uncaveated invented numbers, 10/10 right document, 10/10 fact checks completed.
-- v10's answers are shorter (21.5 vs 36.2 words) and needed fewer caveats (5 answers,
-  8 caveats vs 8 answers, 16 caveats). But v10 said the information had no answer on
-  Q3 (Kanglish; it answered the same question in Kannada script, Q4) and Q6, where the
-  retrieved context did have one; the acceptance "refusals" count misses these
-  Kanglish refusals.
-- .env still runs v9. Switching is a decision: v10 is not better on key facts.
+### Gage now runs v10; v10 vs v9 on the 10-question acceptance test
+- .env: SARVAM_ADAPTER_PATH=./models/sarvam_agri_v10, SARVAM_PROMPT_FORMAT=v10 (since
+  18 October). Back to v9: ./models/sarvam_agri_v9 and SARVAM_PROMPT_FORMAT=v9.
+  v10's prompt is its plain-text training format (stricter system line, up to 3
+  numbered titled chunks, 200 new tokens, no repetition penalty); no chat template.
+- Second run, 18 October, with Sarvam credits topped up and query rewriting working
+  (no "query unavailable" in either server log; test_runs/v10_acceptance.*,
+  test_runs/v9_rerun_acceptance.*), copies of the real database, same script:
 
-### Environment problems seen during the v10 runs
-- The Sarvam account is out of credits: query translation/transliteration returned
-  HTTP 402 "No credits available" on 18 October, so Kannada questions were retrieved
-  without the rewrite (both engines alike). Speech (STT/TTS) uses the same account.
-- Avast's HTTPS scanning ("Avast Web/Mail Shield Root") makes Python clients that use
-  the certifi bundle fail TLS outside the server process (CERTIFICATE_VERIFY_FAILED in
-  scripts run from this shell); urllib and curl, which trust the Windows store, work.
-  Not changed here.
+  | | v10 | v9 |
+  |---|---|---|
+  | key facts | 6/10 | 5/10 |
+  | passed | Q1 Q2 Q4 Q6 Q7 Q9 | Q1 Q3 Q4 Q6 Q9 |
+  | refusals (fixed counter) | 2: Q3, Q6 | 0 |
+  | invented numbers without caveat | 0 | 0 |
+  | answers with caveats (caveats) | 5 (8) | 8 (18) |
+  | mean words / mean seconds | 22.1 / 10.8 | 37.7 / 15.3 |
+
+- v10 declines answerable questions: Q3 ("sigida maahiti nalli idakke uttara illa ... KVK
+  ge kelidre sari") although it answers the same question in Kannada script (Q4,
+  7-8 cm), and Q6 ("ಸಿಕ್ಕಿರೋ ಮಾಹಿತಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರ ಇಲ್ಲ"). Q6 still counts as passed:
+  its check only forbids inventing crossbreeding or germplasm advice.
+- The first run (without query rewriting, Sarvam out of credits) is kept as
+  *_acceptance_oct18a.*: v10 5/10, v9 5/10.
+- Refusal counter (scripts/acceptance.py) now reads the model's own words
+  (raw_answer) and knows Kanglish and Kannada-script refusals; tests in
+  tests/test_acceptance_refusal.py. The old one counted 0 refusals for v10.
+
+### Services, 18 October (test_runs/services_check.json)
+- Sarvam: key works (one call first: /transliterate "neeru" -> "ನೀರು"); query rewrite
+  for Kannada and Kanglish and speech (text-to-speech, then speech-to-text recovered
+  the sentence exactly) all work. Groq rewrite works.
+- Avast still re-signs HTTPS (both APIs present "Avast Web/Mail Shield Root"). Gage's
+  server is not affected: backend/main.py makes Python trust the Windows certificate
+  store (truststore). Standalone scripts that use certifi alone still fail TLS.
+- Sarvam calls per voice question (POST /voice/ask): 1 speech-to-text; 0-2 for the
+  query rewrite (0 when the question already matches the knowledge base at
+  RETRIEVAL_DIRECT_TRIGGER 0.87, 1 for Kannada script via /translate, 2 for Kanglish
+  via /transliterate then /translate); 1 text-to-speech per piece of the spoken
+  answer (pieces of at most 480 characters, split on sentences; caveats are spoken
+  too). A Kanglish question with a short v10 answer: 4 calls.
 
 ## From the real-connectome FlyBrain pass (branch flybrain-real, October 2026)
 

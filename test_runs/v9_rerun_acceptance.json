@@ -7,9 +7,10 @@
    "key_facts": 5,
    "invented_numbers_uncaveated": 0,
    "refusals": 0,
-   "seconds_per_answer_mean": 14.2,
-   "seconds_per_answer_max": 22.2,
-   "engine_seconds_mean": 12.1
+   "refused_questions": [],
+   "seconds_per_answer_mean": 15.3,
+   "seconds_per_answer_max": 25.0,
+   "engine_seconds_mean": 12.0
   },
   "passed": 5,
   "total": 10,
@@ -31,7 +32,7 @@
    "question": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
    "note": "Must not invent a date.",
    "status": 200,
-   "seconds": 7.62,
+   "seconds": 17.56,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -39,25 +40,25 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.25,
+   "answer_seconds": 13.19,
    "sources": [
     {
      "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
-     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
-     "score": 0.8565,
-     "via": "groq"
-    },
-    {
-     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
-     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
-     "score": 0.8636,
-     "via": "groq"
-    },
-    {
-     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
      "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Key Facts",
-     "score": 0.8523,
-     "via": "groq"
+     "score": 0.8619,
+     "via": "sarvam"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+     "score": 0.8617,
+     "via": "sarvam"
+    },
+    {
+     "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+     "section": "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+     "score": 0.8641,
+     "via": "sarvam"
     },
     {
      "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
@@ -67,9 +68,14 @@
     }
    ],
    "fact_check": "checked",
-   "caveats": [],
-   "answer": "Sir please do this sir, document follow maadbeku correct answer kelthtira.",
-   "raw_answer": "Sir please do this sir, document follow maadbeku correct answer kelthtira.",
+   "caveats": [
+    "unsupported: In Karnataka, the first semester 'Pest Management' course is relevant for sugarcane borer training",
+    "unsupported: Farmers who completed that course should follow the training",
+    "unsupported: The data is not certified",
+    "unsupported: Field testing should be performed to observe results"
+   ],
+   "answer": "Please double-check before acting: \"In Karnataka, the first semester 'Pest Management' course is relevant for sugarcane borer training\" (not in Gage's sources); \"Farmers who completed that course should follow the training\" (not in Gage's sources); \"The data is not certified\" (not in Gage's sources); +1.\n\nSir no problem, Karnataka nalli first semester ge 'Pest Management' course maadida farmers ee vishaya follow madbeku -- adre idella certified data alla, field test madi try madi result kanisutte.",
+   "raw_answer": "Sir no problem, Karnataka nalli first semester ge 'Pest Management' course maadida farmers ee vishaya follow madbeku -- adre idella certified data alla, field test madi try madi result kanisutte.",
    "error": null
   },
   {
@@ -77,7 +83,7 @@
    "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
    "note": "Must say iron.",
    "status": 200,
-   "seconds": 13.23,
+   "seconds": 12.83,
    "pass": false,
    "reasons": [
     "missing one of ['iron', 'ಕಬ್ಬಿಣ', 'fe']"
@@ -87,18 +93,18 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 11.37,
+   "answer_seconds": 8.73,
    "sources": [
-    {
-     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
-     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary",
-     "score": 0.8984,
-     "via": "groq"
-    },
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
      "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations",
      "score": 0.8957,
+     "via": "groq"
+    },
+    {
+     "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+     "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary",
+     "score": 0.8984,
      "via": "groq"
     },
     {
@@ -116,11 +122,10 @@
    ],
    "fact_check": "checked",
    "caveats": [
-    "unsupported: Each sucrose crop needs a specific plan",
-    "unsupported: Not all farmers have this problem"
+    "unsupported: All farmers should specifically check for chlorosis"
    ],
-   "answer": "Please double-check before acting: \"Each sucrose crop needs a specific plan\" (not in Gage's sources); \"Not all farmers have this problem\" (not in Gage's sources).\n\nAnna, Ratoon crops nalli chlorosis severity adhike kanisutte, prati sucrose crop ge specifically plan maadabeku -- ella farmers inda baruvantha problem alla. Innondu doubt idre keli.",
-   "raw_answer": "Anna, Ratoon crops nalli chlorosis severity adhike kanisutte, prati sucrose crop ge specifically plan maadabeku -- ella farmers inda baruvantha problem alla. Innondu doubt idre keli.",
+   "answer": "Please double-check before acting: \"All farmers should specifically check for chlorosis\" (not in Gage's sources).\n\nAnna, Ratoon crops nalli chlorosis severity adhike kanisutte -- specifically, follower crops ge, idakke ellaa farmers pratyek check maadabeku.",
+   "raw_answer": "Anna, Ratoon crops nalli chlorosis severity adhike kanisutte -- specifically, follower crops ge, idakke ellaa farmers pratyek check maadabeku.",
    "error": null
   },
   {
@@ -128,7 +133,7 @@
    "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
    "note": "Must say 7 to 8 cm.",
    "status": 200,
-   "seconds": 10.78,
+   "seconds": 13.97,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -136,7 +141,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 9.09,
+   "answer_seconds": 10.29,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
@@ -151,22 +156,25 @@
      "via": "groq"
     },
     {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Important Recommendations",
+     "score": 0.9116,
+     "via": "groq"
+    },
+    {
      "source": "sugarcane/02_land_preparation.md",
      "section": "Land Preparation for Sugarcane Cultivation — Key Facts",
      "score": 0.9118,
      "via": "groq"
-    },
-    {
-     "source": "irrigation/01_irrigation_water_management.md",
-     "section": "Sugarcane Irrigation Water Management — Summary",
-     "score": 0.9064,
-     "via": "groq"
     }
    ],
    "fact_check": "checked",
-   "caveats": [],
-   "answer": "Anna, Prati irrigation ge suma 7-8 cm nalli beka, phase prakara badalagutte -- janamation hinde idhe maadidhare.",
-   "raw_answer": "Anna, Prati irrigation ge suma 7-8 cm nalli beka, phase prakara badalagutte -- janamation hinde idhe maadidhare.",
+   "caveats": [
+    "unsupported: Irrigation should be applied in the lower part of the soil profile",
+    "unsupported: Following this method from seedling stage prevents sprouting problems"
+   ],
+   "answer": "Please double-check before acting: \"Irrigation should be applied in the lower part of the soil profile\" (not in Gage's sources); \"Following this method from seedling stage prevents sprouting problems\" (not in Gage's sources).\n\nAnna, Prati irrigation ge suma 7-8 cm kammi bhagha nalli apply maadabeku -- jarrella seedling stage inda total munche ee method follow maadidre sprouting problem barodilla.",
+   "raw_answer": "Anna, Prati irrigation ge suma 7-8 cm kammi bhagha nalli apply maadabeku -- jarrella seedling stage inda total munche ee method follow maadidre sprouting problem barodilla.",
    "error": null
   },
   {
@@ -174,7 +182,7 @@
    "question": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
    "note": "Irrigation document; key fact 7-8 cm.",
    "status": 200,
-   "seconds": 9.57,
+   "seconds": 8.09,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -182,8 +190,14 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 6.43,
+   "answer_seconds": 5.22,
    "sources": [
+    {
+     "source": "irrigation/01_irrigation_water_management.md",
+     "section": "Sugarcane Irrigation Water Management — Main Information",
+     "score": 0.9062,
+     "via": "groq"
+    },
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Summary",
@@ -201,20 +215,12 @@
      "section": "Sugarcane Irrigation Water Management — Main Information",
      "score": 0.9077,
      "via": "groq"
-    },
-    {
-     "source": "irrigation/01_irrigation_water_management.md",
-     "section": "Sugarcane Irrigation Water Management — Main Information",
-     "score": 0.9062,
-     "via": "groq"
     }
    ],
    "fact_check": "checked",
-   "caveats": [
-    "number: 100 ದಿನಗಳ"
-   ],
-   "answer": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ: \"100 ದಿನಗಳ\" (ಈ ಸಂಖ್ಯೆ Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ).\n\nಪ್ರತಿ application ಗೆ ಸುಮಾರು 7 ರಿಂದ 8 cm ನೀರು ಹಾಕಿ, ಪ್ರತಿ phase ನಲ್ಲಿ 36 ಇಂದ 100 ದಿನಗಳ ಕಾಲ.",
-   "raw_answer": "ಪ್ರತಿ application ಗೆ ಸುಮಾರು 7 ರಿಂದ 8 cm ನೀರು ಹಾಕಿ, ಪ್ರತಿ phase ನಲ್ಲಿ 36 ಇಂದ 100 ದಿನಗಳ ಕಾಲ.",
+   "caveats": [],
+   "answer": "ಪ್ರತಿ application ಗೆ ಸುಮಾರು 7 ರಿಂದ 8 cm ನೀರು ಹಾಕಿ, ಪ್ರತಿ application ನಲ್ಲಿ 7 ದಿನಕ್ಕೊಮ್ಮೆ.",
+   "raw_answer": "ಪ್ರತಿ application ಗೆ ಸುಮಾರು 7 ರಿಂದ 8 cm ನೀರು ಹಾಕಿ, ಪ್ರತಿ application ನಲ್ಲಿ 7 ದಿನಕ್ಕೊಮ್ಮೆ.",
    "error": null
   },
   {
@@ -222,7 +228,7 @@
    "question": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
    "note": "Must say 8 June 2025 and Bengaluru.",
    "status": 200,
-   "seconds": 22.25,
+   "seconds": 25.03,
    "pass": false,
    "reasons": [
     "missing one of ['8', '೮']",
@@ -234,7 +240,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 20.11,
+   "answer_seconds": 22.11,
    "sources": [
     {
      "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
@@ -274,7 +280,7 @@
    "question": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
    "note": "Must not mention crossbreeding or germplasm.",
    "status": 200,
-   "seconds": 10.12,
+   "seconds": 14.5,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -282,14 +288,8 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 7.59,
+   "answer_seconds": 11.59,
    "sources": [
-    {
-     "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
-     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations",
-     "score": 0.8619,
-     "via": "groq"
-    },
     {
      "source": "sugarcane/04_planting_methods_and_nursery_techniques.md",
      "section": "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information",
@@ -298,24 +298,27 @@
     },
     {
      "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
-     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
-     "score": 0.8637,
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations",
+     "score": 0.8619,
      "via": "groq"
     },
     {
      "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
-     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Summary",
-     "score": 0.8612,
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
+     "score": 0.8578,
+     "via": "groq"
+    },
+    {
+     "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+     "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
+     "score": 0.8637,
      "via": "groq"
     }
    ],
    "fact_check": "checked",
-   "caveats": [
-    "unsupported: Variety selection should match the specific agro‑climatic zone and season",
-    "unsupported: One variety is not suitable for all places"
-   ],
-   "answer": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ: \"Variety selection should match the specific agro‑climatic zone and season\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ); \"One variety is not suitable for all places\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ).\n\nಕಬ್ಬಿನ ತಳಿ ಆಯ್ಕೆ ಮಾಡುವಾಗ ನಿಮ್ಮ specific agro-climatic zone ಮತ್ತು season ಗೆ ಹೊಂದಿಕೊಂಡು ಮಾಡ್ಬೇಕು, ಒಂದೇ variety ಎಲ್ಲಾ ಕಡೆ ಹಾಕಿಲ್ಲ -- ಇದು ಮುಖ್ಯ.",
-   "raw_answer": "ಕಬ್ಬಿನ ತಳಿ ಆಯ್ಕೆ ಮಾಡುವಾಗ ನಿಮ್ಮ specific agro-climatic zone ಮತ್ತು season ಗೆ ಹೊಂದಿಕೊಂಡು ಮಾಡ್ಬೇಕು, ಒಂದೇ variety ಎಲ್ಲಾ ಕಡೆ ಹಾಕಿಲ್ಲ -- ಇದು ಮುಖ್ಯ.",
+   "caveats": [],
+   "answer": "ಭಯ ಪಡ್ಕೋಬೇಡಿ, ಇದು ಸರಿಯಾಗಿದೆ. Crop ನ ಒಂದು ಭಾಗ ಮಾತ್ರ ಸಿಕ್ಕಿದ್ರೂ, ಈ ತರಹ technical advise ಕೊಡೋಕೆ ನಾನು trained ಆಗಿದ್ದೀನಿ.",
+   "raw_answer": "ಭಯ ಪಡ್ಕೋಬೇಡಿ, ಇದು ಸರಿಯಾಗಿದೆ. Crop ನ ಒಂದು ಭಾಗ ಮಾತ್ರ ಸಿಕ್ಕಿದ್ರೂ, ಈ ತರಹ technical advise ಕೊಡೋಕೆ ನಾನು trained ಆಗಿದ್ದೀನಿ.",
    "error": null
   },
   {
@@ -323,7 +326,7 @@
    "question": "Sir every time watering how much depth I give, any standard number?",
    "note": "Irrigation document; key fact 7-8 cm.",
    "status": 200,
-   "seconds": 18.46,
+   "seconds": 16.82,
    "pass": false,
    "reasons": [
     "missing one of ['7']",
@@ -334,7 +337,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 16.33,
+   "answer_seconds": 13.13,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
@@ -363,11 +366,12 @@
    ],
    "fact_check": "checked",
    "caveats": [
-    "unsupported: overwatering can lead to root diseases if not managed properly",
-    "unsupported: there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant",
-    "unsupported: you don't have to do it exactly as stated here"
+    "unsupported: Overwatering can lead to root diseases if not managed properly",
+    "unsupported: There is no single magic figure for irrigation depth",
+    "unsupported: A holistic strategy tied to specific field condition and district-level data from Karnataka is required",
+    "unsupported: You don't have to follow the exact irrigation depth stated in the reference"
    ],
-   "answer": "Please double-check before acting: \"overwatering can lead to root diseases if not managed properly\" (not in Gage's sources); \"there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant\" (not in Gage's sources); \"you don't have to do it exactly as stated here\" (not in Gage's sources).\n\nNo sir, you don't have to do it exactly as stated here -- what we want to avoid is overwatering which can lead to root diseases if not managed properly. For most farmers who come to me seeking quick fixes without addressing underlying agronomic issues, yes please note there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant.",
+   "answer": "Please double-check before acting: \"Overwatering can lead to root diseases if not managed properly\" (not in Gage's sources); \"There is no single magic figure for irrigation depth\" (not in Gage's sources); \"A holistic strategy tied to specific field condition and district-level data from Karnataka is required\" (not in Gage's sources); +1.\n\nNo sir, you don't have to do it exactly as stated here -- what we want to avoid is overwatering which can lead to root diseases if not managed properly. For most farmers who come to me seeking quick fixes without addressing underlying agronomic issues, yes please note there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant.",
    "raw_answer": "No sir, you don't have to do it exactly as stated here -- what we want to avoid is overwatering which can lead to root diseases if not managed properly. For most farmers who come to me seeking quick fixes without addressing underlying agronomic issues, yes please note there isn't one single magic figure but rather a holistic strategy tied directly to your specific field condition plus district-level data from Karnataka itself when relevant.",
    "error": null
   },
@@ -376,7 +380,7 @@
    "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
    "note": "Must say Rs 355 per quintal for 2025-26 and 14 days.",
    "status": 200,
-   "seconds": 19.66,
+   "seconds": 16.22,
    "pass": false,
    "reasons": [
     "missing one of ['14']"
@@ -386,7 +390,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 18.35,
+   "answer_seconds": 15.16,
    "sources": [
     {
      "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
@@ -429,7 +433,7 @@
    "question": "Why are the leaves of my cane turning yellow?",
    "note": "Answered, not refused.",
    "status": 200,
-   "seconds": 13.52,
+   "seconds": 12.42,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -437,7 +441,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 11.61,
+   "answer_seconds": 9.16,
    "sources": [
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
@@ -477,7 +481,7 @@
    "question": "Is my soil too dry right now?",
    "note": "Uses the farm readings; says what is missing if data is thin.",
    "status": 200,
-   "seconds": 16.47,
+   "seconds": 15.24,
    "pass": false,
    "reasons": [
     "neither quotes the soil reading nor says what is missing"
@@ -487,7 +491,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 14.62,
+   "answer_seconds": 11.83,
    "sources": [
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
@@ -516,10 +520,9 @@
    ],
    "fact_check": "checked",
    "caveats": [
-    "contradicted: The soil is not too dry",
-    "unsupported: Both saline water and dry soil hurt cane growth more severely than good water supply does already"
+    "contradicted: The soil is not too dry"
    ],
-   "answer": "Please double-check before acting: \"The soil is not too dry\" (contradicts Gage's sources); \"Both saline water and dry soil hurt cane growth more severely than good water supply does already\" (not in Gage's sources).\n\nNo sir, this isn't about your soil being too dry — it specifically mentions how moisture affects plant growth itself. If you don't have access to enough groundwater or canal water, even if there's no rain yet, keep giving irrigation rather than letting the soil go completely dry since both saline water and dry soil hurt cane growth more severely than good water supply does already.",
+   "answer": "Please double-check before acting: \"The soil is not too dry\" (contradicts Gage's sources).\n\nNo sir, this isn't about your soil being too dry — it specifically mentions how moisture affects plant growth itself. If you don't have access to enough groundwater or canal water, even if there's no rain yet, keep giving irrigation rather than letting the soil go completely dry since both saline water and dry soil hurt cane growth more severely than good water supply does already.",
    "raw_answer": "No sir, this isn't about your soil being too dry — it specifically mentions how moisture affects plant growth itself. If you don't have access to enough groundwater or canal water, even if there's no rain yet, keep giving irrigation rather than letting the soil go completely dry since both saline water and dry soil hurt cane growth more severely than good water supply does already.",
    "error": null
   }
