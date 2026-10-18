@@ -64,9 +64,14 @@ class AIOrchestrator:
         # What the model sees as the farmer's turn. The compact (fine-tuned) prompt
         # is knowledge + the farmer's question only; no sensor readings.
         model_question = question
+        sensor = None
         if llm.prompt_style == "compact":
-            context, model_question = prompt_builder.build_compact(
-                retrieval.docs, question, getattr(llm, "context_format", "plain"))
+            fmt = getattr(llm, "context_format", "plain")
+            if fmt == "numbered":       # v10: the latest real reading, if at most 6 hours old
+                sensor = prompt_builder.sensor_chunk(ctx.latest_reading)
+                logger.info("v10 sensor chunk: %s", "included" if sensor else "skipped (no reading in the "
+                            f"last {prompt_builder.SENSOR_MAX_AGE_HOURS} hours)")
+            context, model_question = prompt_builder.build_compact(retrieval.docs, question, fmt, sensor)
         else:
             context = prompt_builder.build(ctx, retrieval.docs, question)
 
@@ -77,7 +82,7 @@ class AIOrchestrator:
         retry = None
         if getattr(llm, "context_format", "plain") == "numbered" and refusal.is_refusal(raw):
             raw, context, docs_used, retry = _retry_with_other_rewrite(
-                retrieval, raw, context, model_question, question, language, engine)
+                retrieval, raw, context, model_question, question, language, engine, sensor)
         answer_seconds = round(time.perf_counter() - t_answer, 2)
         # Checked against two chunks (those the answer uses most) + farm data.
         # Local checks see every retrieved chunk, the question and the readings.
@@ -118,7 +123,7 @@ class AIOrchestrator:
 
 
 def _retry_with_other_rewrite(retrieval, raw: str, context: str, model_question: str, question: str,
-                              language: str, engine: str):
+                              language: str, engine: str, sensor: str | None = None):
     """v10 refused: answer once more from the chunks found by the OTHER query rewrite
     (Sarvam if the first context came mostly from Groq's rewrite, and the reverse; if it
     came from the question as written, the rewrite that scored higher). Keep the retry's
@@ -139,7 +144,7 @@ def _retry_with_other_rewrite(retrieval, raw: str, context: str, model_question:
     elif [(d.source, d.title) for d in alt] == [(d.source, d.title) for d in used]:
         info["outcome"] = "not retried: the other rewrite found the same chunks"
     else:
-        alt_context, _ = prompt_builder.build_compact(alt, question, "numbered")
+        alt_context, _ = prompt_builder.build_compact(alt, question, "numbered", sensor)
         t = time.perf_counter()
         raw2 = service.complete(model_question, alt_context, language, engine)
         info.update(retry_answer=raw2, retry_seconds=round(time.perf_counter() - t, 2),

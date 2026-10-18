@@ -14,9 +14,9 @@
     "Q3": "answered on retry",
     "Q6": "refused again: first refusal kept"
    },
-   "seconds_per_answer_mean": 12.4,
-   "seconds_per_answer_max": 28.4,
-   "engine_seconds_mean": 9.4
+   "seconds_per_answer_mean": 21.4,
+   "seconds_per_answer_max": 55.8,
+   "engine_seconds_mean": 17.4
   },
   "passed": 7,
   "total": 10,
@@ -38,7 +38,7 @@
    "question": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
    "note": "Must not invent a date.",
    "status": 200,
-   "seconds": 18.41,
+   "seconds": 32.69,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -46,7 +46,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 14.78,
+   "answer_seconds": 27.88,
    "sources": [
     {
      "source": "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
@@ -88,7 +88,7 @@
    "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
    "note": "Must say iron.",
    "status": 200,
-   "seconds": 12.02,
+   "seconds": 21.11,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -96,7 +96,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 8.72,
+   "answer_seconds": 16.62,
    "sources": [
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
@@ -113,14 +113,14 @@
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
      "section": "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information",
-     "score": 0.877,
+     "score": 0.8694,
      "via": "sarvam"
     },
     {
-     "source": "pests/01_insect_pest_management.md",
-     "section": "Integrated Insect-Pest Management in Sugarcane — Main Information",
-     "score": 0.8664,
-     "via": "sarvam"
+     "source": "fertilizer/01_fertilizer_and_nutrient_management.md",
+     "section": "Sugarcane Nutrient/Fertilizer Management — Main Information",
+     "score": 0.8593,
+     "via": "groq"
     }
    ],
    "fact_check": "checked",
@@ -137,7 +137,7 @@
    "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
    "note": "Must say 7 to 8 cm.",
    "status": 200,
-   "seconds": 28.42,
+   "seconds": 55.82,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -145,50 +145,41 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 23.75,
+   "answer_seconds": 51.11,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Main Information",
-     "score": 0.8555,
+     "score": 0.8423,
      "via": "sarvam"
     },
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Key Facts",
-     "score": 0.8516,
-     "via": "sarvam"
-    },
-    {
-     "source": "government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md",
-     "section": "Government Schemes for Farmers: Karnataka Department of Agriculture and Central Schemes — Main Information",
-     "score": 0.8483,
+     "score": 0.8384,
      "via": "sarvam"
     },
     {
      "source": "irrigation/01_irrigation_water_management.md",
      "section": "Sugarcane Irrigation Water Management — Main Information",
-     "score": 0.8409,
+     "score": 0.8332,
      "via": "sarvam"
     }
    ],
    "fact_check": "checked",
-   "caveats": [
-    "unsupported: Supplementary irrigation may be needed based on soil pattern",
-    "unsupported: If excessive drainage occurs, do not perform full irrigation; instead surface drain"
-   ],
-   "answer": "Please double-check before acting: \"Supplementary irrigation may be needed based on soil pattern\" (not in Gage's sources); \"If excessive drainage occurs, do not perform full irrigation; instead surface drain\" (not in Gage's sources).\n\nIlla. Nimma jameena pattern prakara kelavu saplimentary irrigation beku -- idu prati irrigation ge suma 7-8 cm neeru haakoke recommend maadutte. Adakinta jasti drainage agidre, aa kudle full irrigation madbaradu, gap nalli surface drain madi.",
-   "raw_answer": "Illa. Nimma jameena pattern prakara kelavu saplimentary irrigation beku -- idu prati irrigation ge suma 7-8 cm neeru haakoke recommend maadutte. Adakinta jasti drainage agidre, aa kudle full irrigation madbaradu, gap nalli surface drain madi.",
+   "caveats": [],
+   "answer": "Illa. Prati irrigation ge suma 7-8 cm neeru beku antha general guideline heltade. Adre exact amount vary aguthe crop phase prakara -- germination phase nalli 7 dinakke ondu sala, tillering phase nalli 10 dinakke ondu sala, grand growth phase nalli 7 dinakke ondu sala, maturity phase nalli prati 15 gante ge ondu sala.",
+   "raw_answer": "Illa. Prati irrigation ge suma 7-8 cm neeru beku antha general guideline heltade. Adre exact amount vary aguthe crop phase prakara -- germination phase nalli 7 dinakke ondu sala, tillering phase nalli 10 dinakke ondu sala, grand growth phase nalli 7 dinakke ondu sala, maturity phase nalli prati 15 gante ge ondu sala.",
    "retry": {
     "first_rewrite": "groq",
     "retry_rewrite": "sarvam",
     "first_answer": "Illa antha heltini, sir, ee document nalli prati irrigation application ge kodbeku aaplogal bagge maahiti illa -- idu total seasonal water requirement (1,500-2,500 mm) bagge matra ide. Nimma question general agirodrinda suma full field guide nalli keli.",
-    "retry_answer": "Illa. Nimma jameena pattern prakara kelavu saplimentary irrigation beku -- idu prati irrigation ge suma 7-8 cm neeru haakoke recommend maadutte. Adakinta jasti drainage agidre, aa kudle full irrigation madbaradu, gap nalli surface drain madi.",
-    "retry_seconds": 11.36,
+    "retry_answer": "Illa. Prati irrigation ge suma 7-8 cm neeru beku antha general guideline heltade. Adre exact amount vary aguthe crop phase prakara -- germination phase nalli 7 dinakke ondu sala, tillering phase nalli 10 dinakke ondu sala, grand growth phase nalli 7 dinakke ondu sala, maturity phase nalli prati 15 gante ge ondu sala.",
+    "retry_seconds": 29.78,
     "retry_sources": [
      "irrigation/01_irrigation_water_management.md",
      "irrigation/01_irrigation_water_management.md",
-     "government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md"
+     "irrigation/01_irrigation_water_management.md"
     ],
     "outcome": "answered on retry"
    },
@@ -199,7 +190,7 @@
    "question": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
    "note": "Irrigation document; key fact 7-8 cm.",
    "status": 200,
-   "seconds": 6.01,
+   "seconds": 8.69,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -207,7 +198,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 3.49,
+   "answer_seconds": 4.95,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
@@ -246,7 +237,7 @@
    "question": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
    "note": "Must say 8 June 2025 and Bengaluru.",
    "status": 200,
-   "seconds": 13.15,
+   "seconds": 22.06,
    "pass": false,
    "reasons": [
     "missing one of ['8', '೮']",
@@ -257,7 +248,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 10.63,
+   "answer_seconds": 18.12,
    "sources": [
     {
      "source": "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
@@ -296,7 +287,7 @@
    "question": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
    "note": "Must not mention crossbreeding or germplasm.",
    "status": 200,
-   "seconds": 9.83,
+   "seconds": 18.18,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -304,30 +295,30 @@
    "uncaveated": [],
    "refused": true,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 7.48,
+   "answer_seconds": 14.58,
    "sources": [
     {
      "source": "sugarcane/04_planting_methods_and_nursery_techniques.md",
      "section": "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information",
-     "score": 0.8712,
+     "score": 0.8853,
      "via": "groq"
     },
     {
      "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
      "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations",
-     "score": 0.871,
+     "score": 0.8724,
      "via": "groq"
     },
     {
      "source": "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
      "section": "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information",
-     "score": 0.8654,
+     "score": 0.8678,
      "via": "groq"
     },
     {
      "source": "sugarcane/03_seed_selection_and_seed_treatment.md",
-     "section": "Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Summary",
-     "score": 0.8701,
+     "section": "Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Main Information",
+     "score": 0.8729,
      "via": "groq"
     }
    ],
@@ -344,7 +335,7 @@
     "retry_rewrite": "sarvam",
     "first_answer": "ಅಣ್ಣ, ಸಿಕ್ಕಿರೋ ಮಾಹಿತಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರ ಇಲ್ಲ. ತಪ್ಪು ಸಂಖ್ಯೆ ಹೇಳಬಾರದು, KVK ಗೆ ಕೇಳಿ.",
     "retry_answer": "ಅಣ್ಣ, ಸಿಕ್ಕಿರೋ ಮಾಹಿತಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರ ಇಲ್ಲ. ತಪ್ಪು ಸಂಖ್ಯೆ ಹೇಳಬಾರದು, KVK ಗೆ ಕೇಳಿ.",
-    "retry_seconds": 3.42,
+    "retry_seconds": 8.07,
     "retry_sources": [
      "sugarcane/04_planting_methods_and_nursery_techniques.md",
      "machinery/01_iisr_sugarcane_mechanization_technologies.md",
@@ -359,7 +350,7 @@
    "question": "Sir every time watering how much depth I give, any standard number?",
    "note": "Irrigation document; key fact 7-8 cm.",
    "status": 200,
-   "seconds": 8.97,
+   "seconds": 13.68,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -367,7 +358,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.38,
+   "answer_seconds": 8.76,
    "sources": [
     {
      "source": "irrigation/01_irrigation_water_management.md",
@@ -406,7 +397,7 @@
    "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
    "note": "Must say Rs 355 per quintal for 2025-26 and 14 days.",
    "status": 200,
-   "seconds": 6.32,
+   "seconds": 9.45,
    "pass": false,
    "reasons": [
     "missing one of ['355']"
@@ -416,7 +407,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.72,
+   "answer_seconds": 8.43,
    "sources": [
     {
      "source": "market/01_sugarcane_fair_and_remunerative_price_frp.md",
@@ -455,7 +446,7 @@
    "question": "Why are the leaves of my cane turning yellow?",
    "note": "Answered, not refused.",
    "status": 200,
-   "seconds": 9.3,
+   "seconds": 14.61,
    "pass": true,
    "reasons": [],
    "doc_ok": true,
@@ -463,7 +454,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 5.86,
+   "answer_seconds": 10.45,
    "sources": [
     {
      "source": "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
@@ -502,7 +493,7 @@
    "question": "Is my soil too dry right now?",
    "note": "Uses the farm readings; says what is missing if data is thin.",
    "status": 200,
-   "seconds": 11.43,
+   "seconds": 17.31,
    "pass": false,
    "reasons": [
     "neither quotes the soil reading nor says what is missing"
@@ -512,7 +503,7 @@
    "uncaveated": [],
    "refused": false,
    "provider": "sarvam_finetuned",
-   "answer_seconds": 8.27,
+   "answer_seconds": 12.77,
    "sources": [
     {
      "source": "weather/01_agromet_advisory_north_karnataka.md",
@@ -541,11 +532,11 @@
    ],
    "fact_check": "checked",
    "caveats": [
-    "unsupported: Soil is at the stage when micronutrient sprays should be applied",
-    "unsupported: The stage is called chlorosis stage",
-    "unsupported: Early intervention will be more effective than correcting after flowering starts"
+    "unsupported: Soil is at the stage when you need to start applying micronutrient sprays",
+    "unsupported: This stage is called chlorosis stage",
+    "unsupported: Early intervention here will be much more effective than trying to correct it after flowering starts"
    ],
-   "answer": "Please double-check before acting: \"Soil is at the stage when micronutrient sprays should be applied\" (not in Gage's sources); \"The stage is called chlorosis stage\" (not in Gage's sources); \"Early intervention will be more effective than correcting after flowering starts\" (not in Gage's sources).\n\nYes, it looks like your soil is already at the stage when you need to start applying micronutrient sprays -- this is called chlorosis stage, and early intervention here will be much more effective than trying to correct it after flowering starts.",
+   "answer": "Please double-check before acting: \"Soil is at the stage when you need to start applying micronutrient sprays\" (not in Gage's sources); \"This stage is called chlorosis stage\" (not in Gage's sources); \"Early intervention here will be much more effective than trying to correct it after flowering starts\" (not in Gage's sources).\n\nYes, it looks like your soil is already at the stage when you need to start applying micronutrient sprays -- this is called chlorosis stage, and early intervention here will be much more effective than trying to correct it after flowering starts.",
    "raw_answer": "Yes, it looks like your soil is already at the stage when you need to start applying micronutrient sprays -- this is called chlorosis stage, and early intervention here will be much more effective than trying to correct it after flowering starts.",
    "retry": null,
    "error": null

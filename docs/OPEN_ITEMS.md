@@ -39,6 +39,49 @@ hardware. Each says what was seen and where the evidence is.
 - Still failing on both: Q5 (no 8 June or Bengaluru), Q8 (v10: no Rs 355; v9: no 14 days),
   Q10 (neither quotes the soil reading nor says what is missing); v9 also Q7.
 
+### v10 now sees the farm's latest sensor reading (Q10)
+- Before: no sensor data reached v10 (build_compact sent only knowledge; a 2026-10-04
+  test on the older adapter had answered the readings instead of the question).
+- Now (v10 format only; v9 unchanged): the latest real ESP32 reading becomes the first
+  context chunk, "[1] Your field sensor now": reading time (IST, with its age), soil
+  moisture, soil temperature, air temperature, humidity. Skipped when there is no
+  reading from the last 6 hours. Only real values: the node has no soil temperature
+  probe, so that line says "not measured by this sensor node"; soil moisture exactly 0
+  is reported as "not reporting (the probe reads 0 %, likely disconnected)". The
+  refusal retry keeps the chunk. Logged per answer ("v10 sensor chunk: included |
+  skipped"). Tests: tests/test_sensor_chunk.py.
+- Acceptance, 18 October (test_runs/v10_acceptance.*, test_runs/v10_sensor_acceptance.*):
+  - copy of the real database as it is (latest reading 6 October, soil 0): chunk
+    skipped on all 11 calls; Q10 FAIL; v10 7/10.
+  - same copy plus ONE test upload through POST /node/sensors (26.9 C, 68 %, soil 60 %,
+    the median of this node's own connected-probe readings; test_runs/v10_sensor_test_reading.txt):
+    chunk included on all 11 calls; Q10 PASS (quotes 60 %); v10 9/10 (Q5 also passed:
+    "8 June 2025", Bengaluru). No question lost.
+- But Q10's reasoning is wrong: "moisture stress ... because the readings show about
+  60% moisture level". Gage's dry-soil alert is below 20 %. The fact check caveated both
+  claims. The acceptance check only asks that the reading is quoted, so it passes; a
+  stricter check (and maybe the dry-soil threshold in the chunk) is still open.
+- The chunk changes the context of every question, so wording elsewhere shifts; Q7 began
+  "your reading is correct", which makes no sense for that question.
+- Q10 in the real deployment needs the ESP32 reporting (it has sent nothing since
+  6 October, and its soil probe read 0 then).
+
+### Test data written into the real database (found and removed, 18 October)
+- tests/test_flybrain_real.py redirected DATABASE_URL at its own import; in a full
+  `pytest tests` run another module had already imported the backend, so two FlyBrain
+  tests wrote into storage/observations.db: farmer 3 (7777777777), farm 3, node
+  own-node with 2,101 readings, 2 fake farm-1 readings (ids 635-636, timestamped in
+  local time so they looked like future readings), and 3 FlyBrain scores. No alerts.
+- Removed exactly those 2,109 rows after a full backup
+  (storage/observations.db.bak-2026-10-18-before-test-cleanup, gitignored); the database
+  is back to 634 readings, latest 6 October, integrity ok.
+- Fixed: tests/conftest.py points the whole session at a temporary database before any
+  test module loads and fails every test if the backend is connected to the real one; the
+  FlyBrain tests stamp readings in UTC. A full run afterwards (68 passed) left the real
+  database's row counts and modification time unchanged.
+- The two acceptance runs made on a copy of the polluted database are kept as
+  *_polluted (not valid results).
+
 ### Services, 18 October (test_runs/services_check.json)
 - Sarvam: key works (one call first: /transliterate "neeru" -> "ನೀರು"); query rewrite
   for Kannada and Kanglish and speech (text-to-speech, then speech-to-text recovered

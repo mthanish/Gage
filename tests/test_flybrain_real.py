@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -24,8 +24,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 TMP = Path(tempfile.mkdtemp(prefix="gage_flybrain_test_"))
+# The database itself is redirected for the whole session by tests/conftest.py (set here
+# too late if another test module imported the backend first).
 os.environ.update({
-    "DATABASE_URL": f"sqlite:///{(TMP / 'unit.db').as_posix()}", "FLYBRAIN_GRAPH": "malecns",
+    "FLYBRAIN_GRAPH": "malecns",
     "FLYBRAIN_MAPPING": "B", "LLM_PROVIDER": "mock", "SEED_DEMO": "false",
     "JWT_SECRET": "test-secret-" + "x" * 40,
 })
@@ -81,7 +83,7 @@ def test_normal_not_flagged_and_spike_flagged():
     spike = dict(normal, temperature=normal["temperature"] + 6 * st["temperature"][1])
     with SessionLocal() as db:
         seed_demo(db)
-        now = datetime.now()
+        now = datetime.now(timezone.utc).replace(tzinfo=None)   # stored as UTC, like real readings
         rows = []
         for i, vals in enumerate((normal, spike)):
             r = SensorReading(node_id="demo-node-1", farm_id=1, timestamp=now + timedelta(seconds=i), **vals)

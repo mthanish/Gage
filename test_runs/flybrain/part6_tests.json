@@ -10,7 +10,7 @@
    "humidity": 67.9,
    "soil_moisture": 26.07
   },
-  "normal_score": 0.1818,
+  "normal_score": 0.1816,
   "spike_score": 0.2739,
   "threshold": 0.2432,
   "normal_flagged": false,
@@ -24,14 +24,14 @@
    "enabled": false,
    "reason": "information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days)"
   },
-  "seconds": 9.6
+  "seconds": 13.8
  },
  "own_baseline_alerts": {
   "readings": 2100,
   "days": 14.6,
   "spike_temperature": 35.06771909839094,
-  "spike_score": 0.9033,
-  "threshold": 0.8635,
+  "spike_score": 0.9036,
+  "threshold": 0.8638,
   "spike_flagged": true,
   "open_anomaly_alerts_after": 1,
   "baseline_source": "farm",
@@ -39,18 +39,18 @@
    "enabled": true,
    "reason": "alerts on: the real graph reached AUROC 0.833 on the radish test set (at least 0.70)"
   },
-  "seconds": 94.3
+  "seconds": 120.5
  },
  "upload_latency_while_scoring": {
-  "uploads": 336,
+  "uploads": 384,
   "all_200": true,
-  "p50_ms": 37.8,
-  "p95_ms": 48.0,
-  "max_ms": 294.6,
-  "seconds_until_first_score": 97.5,
+  "p50_ms": 80.8,
+  "p95_ms": 107.4,
+  "max_ms": 350.8,
+  "seconds_until_first_score": 128.1,
   "flybrain_log": [
-   "2026-10-18 16:23:18,773 gage.flybrain INFO farm 1: FlyBrain baseline (malecns_v1_no_positions graph, mapping B, source reference_karnataka_era5) from 150 readings; validation scores 0.174..0.251, threshold (p99) 0.243; information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days)",
-   "2026-10-18 16:23:21,191 gage.flybrain INFO farm 1 reading 1: FlyBrain score 0.277 vs 0.243 -> above (information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days))"
+   "2026-10-18 19:25:49,528 gage.flybrain INFO farm 1: FlyBrain baseline (malecns_v1_no_positions graph, mapping B, source reference_karnataka_era5) from 150 readings; validation scores 0.173..0.255, threshold (p99) 0.243; information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days)",
+   "2026-10-18 19:25:53,590 gage.flybrain INFO farm 1 reading 1: FlyBrain score 0.277 vs 0.243 -> above (information only: this farm is compared with a reference baseline, not its own readings; alerts turn on once it has 2000 clean readings over 14 days (now 1 over 0.0 days))"
   ]
  }
 }

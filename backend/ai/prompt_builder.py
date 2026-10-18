@@ -7,7 +7,7 @@ Inference, a Confidence level, and Recommendations — and refuses to guess when
 the evidence is thin.
 """
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from backend.ai.knowledge import KnowledgeDoc
 from backend.models import Observation
@@ -260,9 +260,41 @@ def _conversation_block(ctx: FarmContext) -> str:
 
 V10_MAX_CHUNKS = 3
 V10_MAX_CHUNK_CHARS = 900
+SENSOR_CHUNK_TITLE = "Your field sensor now"
+SENSOR_MAX_AGE_HOURS = 6
+_IST = timedelta(hours=5, minutes=30)
 
 
-def build_compact(docs: list[KnowledgeDoc], question: str, fmt: str = "plain") -> tuple[str, str]:
+def sensor_chunk(reading, now: datetime | None = None) -> str | None:
+    """The farm's latest ESP32 reading as v10 context text, or None when there is no
+    reading from the last SENSOR_MAX_AGE_HOURS hours. Only measured values: the node has
+    no soil temperature probe, so that line says so; soil moisture exactly 0 is how Gage
+    recognises a disconnected probe, so it is reported as not reporting, not as 0 %."""
+    if reading is None or reading.timestamp is None:
+        return None
+    now = now or datetime.now(timezone.utc)
+    taken = reading.timestamp if reading.timestamp.tzinfo else reading.timestamp.replace(tzinfo=timezone.utc)
+    age = now - taken
+    if age > timedelta(hours=SENSOR_MAX_AGE_HOURS) or age < timedelta(minutes=-5):
+        return None
+    minutes = max(0, int(age.total_seconds() // 60))
+    ago = f"{minutes} minutes ago" if minutes < 120 else f"{minutes / 60:.1f} hours ago"
+
+    def val(v, unit):
+        return "no value in this reading" if v is None else f"{v:g}{unit}"
+    soil = ("not reporting (the probe reads 0 %, likely disconnected)" if reading.soil_moisture == 0
+            else val(reading.soil_moisture, " %"))
+    return "\n".join([
+        f"Reading time: {(taken + _IST):%Y-%m-%d %H:%M} IST ({ago})",
+        f"Soil moisture: {soil}",
+        "Soil temperature: not measured by this sensor node",
+        f"Air temperature: {val(reading.temperature, ' C')}",
+        f"Humidity: {val(reading.humidity, ' %')}",
+    ])
+
+
+def build_compact(docs: list[KnowledgeDoc], question: str, fmt: str = "plain",
+                  sensor: str | None = None) -> tuple[str, str]:
     """(context, farmer turn) for the fine-tuned Sarvam-1 adapter: retrieved
     knowledge and the farmer's own question, nothing else.
 
@@ -271,16 +303,20 @@ def build_compact(docs: list[KnowledgeDoc], question: str, fmt: str = "plain") -
     "[n] <title>" on its own line then its text (at most V10_MAX_CHUNK_CHARS
     characters), blank line between.
 
-    No farm sensor data is sent to this model. Readings in the context and
-    readings appended to the question both tested worse than none (2026-10-04
-    verification runs: the model answered the readings instead of the question).
-    Sensor data still drives alerts and the health score, outside the model.
+    v9 gets no farm sensor data: readings in the context and appended to the question
+    both tested worse than none on the older adapter (2026-10-04 verification runs:
+    the model answered the readings instead of the question). v10 ("numbered") gets
+    `sensor` (sensor_chunk: the latest real reading, at most 6 hours old) as one extra
+    chunk, "[1] Your field sensor now", placed first; the knowledge chunks follow.
     """
+    if fmt == "numbered":
+        chunks = ([(SENSOR_CHUNK_TITLE, sensor)] if sensor else []) + \
+                 [(d.title, d.text[:V10_MAX_CHUNK_CHARS]) for d in docs[:V10_MAX_CHUNKS]]
+        if not chunks:
+            return "No knowledge-base entry matched.", question
+        return "\n\n".join(f"[{i}] {title}\n{text}" for i, (title, text) in enumerate(chunks, 1)), question
     if not docs:
         return "No knowledge-base entry matched.", question
-    if fmt == "numbered":
-        return "\n\n".join(f"[{i}] {d.title}\n{d.text[:V10_MAX_CHUNK_CHARS]}"
-                           for i, d in enumerate(docs[:V10_MAX_CHUNKS], 1)), question
     return "\n\n".join(d.text for d in docs), question
 
 
