@@ -130,12 +130,22 @@ hardware. Each says what was seen and where the evidence is.
 - "Nanna crop hegide?", "Yavudadru disease ide na?", "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?" were
   refused: Groq rewrote the first to "What crop am I growing?" and Sarvam's literal
   "How is my crop?" ranked the crop *insurance* document first; "Do I have any
-  disease?" found nothing above the score floor. Fixed: the Groq rewrite prompt says
-  the crop is sugarcane and maps crop-status / "any disease" questions to symptom
-  searches; Sarvam's translation is anchored to sugarcane (knowledge.anchor_sugarcane,
-  no network). All three now retrieve diseases/01_disease_management.md, with or
-  without Groq; the ten acceptance questions retrieve the same documents as before
-  (test_runs/false_refusal_anchor_ab.json).
+  disease?" found nothing above the score floor. Fixed: Sarvam's translation is
+  anchored to sugarcane (knowledge.anchor_sugarcane, no network). All three now
+  retrieve diseases/01_disease_management.md, with or without Groq.
+- ff15728 also added crop-status rules to the Groq rewrite prompt. That broke
+  "Naanu irrigation madbeka?": Groq padded it into "sugarcane irrigation requirement
+  for current growth stage and rainfall conditions", the Key Facts chunk ("Recommended
+  irrigation depth per application: 7-8 cm") dropped out of v10's three, and v10 said
+  "sigida maahiti nalli idakke uttara illa" (retry refused too). The Groq prompt is
+  back to its pre-ff15728 text; the anchor alone keeps the crop-status fix.
+  Evidence: test_runs/irrigation_madbeka_debug.json (full v10 prompts and outputs,
+  before / after), test_runs/retrieval_regression.json (scripts/retrieval_regression.py:
+  ten acceptance questions + the four above + insurance, no Sarvam calls; no
+  regressions, Q2 now gets three iron-chlorosis chunks instead of two).
+- v10 is sensitive to which three chunks it gets: Q3 refused with this same sentence
+  on 2026-10-18 (v10_acceptance_oct18a/b) with four irrigation chunks scoring 0.90+.
+  "Naanu irrigation madbeka?" is not in the acceptance set; worth adding.
 - Open: with no fresh sensor reading and no photo, v10 answers "how is my crop" by
   inventing a diagnosis ("the photo shows chlorosis", "this is red rot"). The fact
   check flags it and the farmer sees the soft note, but the answer is still wrong.

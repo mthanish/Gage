@@ -1,0 +1,1424 @@
+{
+ "rows": [
+  {
+   "id": "Q1",
+   "question": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
+   "expected": [
+    "pests/02_iisr_current_helpline_and_2024_2025_activities.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
+     "sarvam": "Sir, please confirm the date of conducting the Sugarcane Borer Training by IIRSAR.",
+     "groq": "sugarcane borer training IISR when conducted confirm"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8859 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Key Facts",
+     "0.8841 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information",
+     "0.8905 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Important Recommendations",
+     "0.8859 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Key Facts"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
+     "sarvam": "Sir, please confirm the date of conducting the Sugarcane Borer Training by IIRSAR.",
+     "groq": "sugarcane borer training IISR when conducted confirm"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8859 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Key Facts",
+     "0.8841 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information",
+     "0.8905 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Important Recommendations",
+     "0.8859 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Key Facts"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Nodi anna, sugarcane borer training IISR yavaga nadesidru confirm madi.",
+     "sarvam": "Sir, please confirm the date of conducting the Sugarcane Borer Training by IIRSAR.",
+     "groq": "sugarcane borer training IISR when conducted confirm"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8859 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Key Facts",
+     "0.8841 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information",
+     "0.8905 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Important Recommendations",
+     "0.8859 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Key Facts"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q2",
+   "question": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+   "expected": [
+    "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+     "sarvam": "Cause of chlorosis in rotted crop and how to fix it.",
+     "groq": "Ratoon crop chlorosis causes and solutions query for agricultural knowledge base"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8770 [sarvam] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8734 [sarvam] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8664 [sarvam] pests/01_insect_pest_management.md | Main Information",
+     "0.8665 [sarvam] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "pests/01_insect_pest_management.md",
+      "Integrated Insect-Pest Management in Sugarcane — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+     "sarvam": "Cause of chlorosis in rotted sugarcane crop and how to fix it.",
+     "groq": "sugarcane ratoon crop chlorosis causes symptoms and management steps query"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9081 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.9031 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Summary",
+     "0.8974 [sarvam] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8949 [groq] diseases/01_disease_management.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Ratoon crop nalli chlorosis yaake jaasti aaguttade yenu madbeku heli.",
+     "sarvam": "Cause of chlorosis in rotted sugarcane crop and how to fix it.",
+     "groq": "Ratoon crop chlorosis causes and solutions query for agricultural knowledge base"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8974 [sarvam] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8900 [sarvam] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8888 [sarvam] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Summary",
+     "0.8928 [sarvam] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": false
+  },
+  {
+   "id": "Q3",
+   "question": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+   "expected": [
+    "irrigation/01_irrigation_water_management.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+     "sarvam": "For each irrigation, the amount of water supplied is measured in centimeters.Me water pour karne ki hai. cm",
+     "groq": "How many cm water per irrigation for sugarcane"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9258 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.9236 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9214 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.9152 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+     "sarvam": "For each irrigation, the amount of water supplied is measured in centimeters.Me water pour karne ki hai. cm",
+     "groq": "sugarcane irrigation requirement cm per irrigation cycle"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9194 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.9229 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.9182 [groq] irrigation/01_irrigation_water_management.md | Important Recommendations",
+     "0.9225 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Prathi irrigation ge eshtu cm neeru hakbeku.",
+     "sarvam": "For each irrigation, the amount of water supplied is measured in centimeters.Me water pour karne ki hai. cm",
+     "groq": "How many cm water per irrigation for sugarcane"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9258 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.9236 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9214 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.9152 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q4",
+   "question": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
+   "expected": [
+    "irrigation/01_irrigation_water_management.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
+     "sarvam": "How many cubic decimeters of water are required for each irrigation? cm",
+     "groq": "How many cm water per irrigation?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8677 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.8758 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.8706 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.8531 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
+     "sarvam": "How many cubic decimeters of water are required for each irrigation? cm",
+     "groq": "sugarcane irrigation water requirement per irrigation cm"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9352 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.9193 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9275 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.9213 [groq] irrigation/01_irrigation_water_management.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
+     "sarvam": "How many cubic decimeters of water are required for each irrigation? cm",
+     "groq": "How many cm water per irrigation?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8677 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.8758 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.8706 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.8531 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q5",
+   "question": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
+   "expected": [
+    "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
+     "sarvam": "I have heard that there is a programme called VKSA in our Karnataka.",
+     "groq": "VKSA programme Karnataka availability?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8838 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Summary",
+     "0.8812 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Key Facts",
+     "0.8714 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Important Recommendations",
+     "0.8686 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Summary"
+     ],
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Key Facts"
+     ],
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
+     "sarvam": "I have heard that there is a programme called VKSA in our Karnataka.",
+     "groq": "VKSA programme Karnataka sugarcane availability?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8902 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Important Recommendations",
+     "0.8839 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Important Recommendations",
+     "0.8787 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Summary",
+     "0.8735 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Key Facts"
+    ],
+    "v10_top3": [
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Important Recommendations"
+     ],
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Important Recommendations"
+     ],
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "VKSA ಅಂತ ಒಂದು programme ಇದೆ ಅಂತ ಕೇಳಿದ್ದೀನಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲಿ ಬಂತಾ?",
+     "sarvam": "I have heard that there is a programme called VKSA in our Karnataka.",
+     "groq": "VKSA programme Karnataka availability?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8838 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Summary",
+     "0.8812 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Key Facts",
+     "0.8714 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Important Recommendations",
+     "0.8686 [groq] government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Summary"
+     ],
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Key Facts"
+     ],
+     [
+      "government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md",
+      "Viksit Krishi Sankalp Abhiyan (VKSA-2025): Current National Farmer-Scientist Outreach Campaign — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q6",
+   "question": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
+   "expected": [
+    "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
+     "sarvam": "I am confused about which variety of sugarcane to plant, please tell me how to choose the right one.",
+     "groq": "How to choose the best sugarcane variety for planting and cultivation conditions?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8853 [groq] sugarcane/04_planting_methods_and_nursery_techniques.md | Main Information",
+     "0.8724 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Important Recommendations",
+     "0.8678 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Main Information",
+     "0.8729 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "sugarcane/04_planting_methods_and_nursery_techniques.md",
+      "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information"
+     ],
+     [
+      "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+      "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations"
+     ],
+     [
+      "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+      "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
+     "sarvam": "I am confused about which variety of sugarcane to plant, please tell me how to choose the right one.",
+     "groq": "sugarcane variety selection criteria for best yield and suitability in my region"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8854 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Important Recommendations",
+     "0.8847 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Main Information",
+     "0.8883 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Main Information",
+     "0.8838 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+      "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations"
+     ],
+     [
+      "sugarcane/03_seed_selection_and_seed_treatment.md",
+      "Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Main Information"
+     ],
+     [
+      "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+      "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "ನಾನು ಯಾವ ಕಬ್ಬಿನ ತಳಿ ಹಾಕೊಬೇಕು ಅಂತ confuse ಆಗಿದೀನಿ, ಸರಿಯಾದ variety ಹೇಗೆ ಆರಿಸ್ಕೊಳಿ ಅಂತ ಹೇಳಿ.",
+     "sarvam": "I am confused about which variety of sugarcane to plant, please tell me how to choose the right one.",
+     "groq": "How to choose the best sugarcane variety for planting and cultivation conditions?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8853 [groq] sugarcane/04_planting_methods_and_nursery_techniques.md | Main Information",
+     "0.8724 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Important Recommendations",
+     "0.8678 [groq] sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md | Main Information",
+     "0.8729 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "sugarcane/04_planting_methods_and_nursery_techniques.md",
+      "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information"
+     ],
+     [
+      "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+      "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Important Recommendations"
+     ],
+     [
+      "sugarcane/01_sugarcane_cultivation_overview_india_and_karnataka.md",
+      "Sugarcane Cultivation in India: Agro-Climatic Overview (with Karnataka Focus) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q7",
+   "question": "Sir every time watering how much depth I give, any standard number?",
+   "expected": [
+    "irrigation/01_irrigation_water_management.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Sir every time watering how much depth I give, any standard number?",
+     "sarvam": "Sir, every time watering, how much depth I give, any standard number?",
+     "groq": "water depth standard depth for sugarcane irrigation depth standard number?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9184 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.8929 [groq] sugarcane/02_land_preparation.md | Key Facts",
+     "0.8978 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.8930 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "sugarcane/02_land_preparation.md",
+      "Land Preparation for Sugarcane Cultivation — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Sir every time watering how much depth I give, any standard number?",
+     "sarvam": "Sir, every time watering, how much depth I give, any standard number?",
+     "groq": "sugarcane irrigation depth standard depth per watering schedule"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9307 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9064 [groq] sugarcane/02_land_preparation.md | Key Facts",
+     "0.9041 [groq] irrigation/01_irrigation_water_management.md | Important Recommendations",
+     "0.9003 [groq] irrigation/01_irrigation_water_management.md | Key Facts"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "sugarcane/02_land_preparation.md",
+      "Land Preparation for Sugarcane Cultivation — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Sir every time watering how much depth I give, any standard number?",
+     "sarvam": "Sir, every time watering, how much depth I give, any standard number?",
+     "groq": "water depth standard depth for sugarcane irrigation depth standard number?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9184 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.8929 [groq] sugarcane/02_land_preparation.md | Key Facts",
+     "0.8978 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.8930 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "sugarcane/02_land_preparation.md",
+      "Land Preparation for Sugarcane Cultivation — Key Facts"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q8",
+   "question": "What is the FRP for sugarcane this season and how soon must the mill pay?",
+   "expected": [
+    "market/01_sugarcane_fair_and_remunerative_price_frp.md"
+   ],
+   "pre": {
+    "queries": {
+     "original": "What is the FRP for sugarcane this season and how soon must the mill pay?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9058 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Important Recommendations",
+     "0.8992 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Main Information",
+     "0.8921 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Summary",
+     "0.8860 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Important Recommendations"
+     ],
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Main Information"
+     ],
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "What is the FRP for sugarcane this season and how soon must the mill pay?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9058 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Important Recommendations",
+     "0.8992 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Main Information",
+     "0.8921 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Summary",
+     "0.8860 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Important Recommendations"
+     ],
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Main Information"
+     ],
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "What is the FRP for sugarcane this season and how soon must the mill pay?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9058 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Important Recommendations",
+     "0.8992 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Main Information",
+     "0.8921 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Summary",
+     "0.8860 [original] market/01_sugarcane_fair_and_remunerative_price_frp.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Important Recommendations"
+     ],
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Main Information"
+     ],
+     [
+      "market/01_sugarcane_fair_and_remunerative_price_frp.md",
+      "Sugarcane Market Price: Fair and Remunerative Price (FRP) System — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q9",
+   "question": "Why are the leaves of my cane turning yellow?",
+   "expected": [
+    "nutrient_deficiency/",
+    "diseases/"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Why are the leaves of my cane turning yellow?",
+     "groq": "yellow leaves sugarcane cause of chlorosis and nutrient deficiency"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9116 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Summary",
+     "0.9048 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8943 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8845 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Why are the leaves of my cane turning yellow?",
+     "groq": "sugarcane leaf yellowing symptoms and causes of chlorosis in cane leaves"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8884 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8735 [groq] diseases/01_disease_management.md | Important Recommendations",
+     "0.8803 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Summary",
+     "0.8728 [groq] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Why are the leaves of my cane turning yellow?",
+     "groq": "yellow leaves sugarcane cause of chlorosis and nutrient deficiency"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9116 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Summary",
+     "0.9048 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8943 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8845 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "Q10",
+   "question": "Is my soil too dry right now?",
+   "expected": [],
+   "pre": {
+    "queries": {
+     "original": "Is my soil too dry right now?",
+     "sarvam": "Is my soil too dry?",
+     "groq": "soil moisture too dry right now query for sugarcane field"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8763 [groq] soil/01_soil_health_management.md | Important Recommendations",
+     "0.8746 [groq] sugarcane/04_planting_methods_and_nursery_techniques.md | Main Information",
+     "0.8764 [groq] sugarcane/02_land_preparation.md | Summary",
+     "0.8717 [groq] fertilizer/01_fertilizer_and_nutrient_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "soil/01_soil_health_management.md",
+      "Soil Health Management for Sugarcane — Important Recommendations"
+     ],
+     [
+      "sugarcane/04_planting_methods_and_nursery_techniques.md",
+      "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information"
+     ],
+     [
+      "sugarcane/02_land_preparation.md",
+      "Land Preparation for Sugarcane Cultivation — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Is my soil too dry right now?",
+     "sarvam": "Is my soil too dry?",
+     "groq": "sugarcane soil moisture deficiency symptoms and diagnosis"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8880 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8887 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8864 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Summary",
+     "0.8849 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Is my soil too dry right now?",
+     "sarvam": "Is my soil too dry?",
+     "groq": "soil moisture too dry right now query for sugarcane field"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8763 [groq] soil/01_soil_health_management.md | Important Recommendations",
+     "0.8746 [groq] sugarcane/04_planting_methods_and_nursery_techniques.md | Main Information",
+     "0.8764 [groq] sugarcane/02_land_preparation.md | Summary",
+     "0.8717 [groq] fertilizer/01_fertilizer_and_nutrient_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "soil/01_soil_health_management.md",
+      "Soil Health Management for Sugarcane — Important Recommendations"
+     ],
+     [
+      "sugarcane/04_planting_methods_and_nursery_techniques.md",
+      "Sugarcane Planting Methods and Advanced Nursery Techniques — Main Information"
+     ],
+     [
+      "sugarcane/02_land_preparation.md",
+      "Land Preparation for Sugarcane Cultivation — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "N1",
+   "question": "Nanna crop hegide?",
+   "expected": [
+    "diseases/",
+    "pests/",
+    "nutrient_deficiency/"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Nanna crop hegide?",
+     "sarvam": "How is my crop?",
+     "groq": "What crop am I growing?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8489 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Main Information",
+     "0.8413 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Main Information",
+     "0.8532 [groq] sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md | Main Information",
+     "0.8521 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information"
+     ],
+     [
+      "sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md",
+      "ICAR Kharif Agro-Advisory 2025: Sugarcane (Current Season Practices) — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Nanna crop hegide?",
+     "sarvam": "How is my sugarcane crop? health, disease and pest symptoms",
+     "groq": "sugarcane crop health symptoms and assessment guide"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8990 [groq] diseases/01_disease_management.md | Important Recommendations",
+     "0.8974 [groq] diseases/01_disease_management.md | Main Information",
+     "0.8841 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Important Recommendations",
+     "0.8912 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ],
+     [
+      "nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md",
+      "Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Nanna crop hegide?",
+     "sarvam": "How is my sugarcane crop? health, disease and pest symptoms",
+     "groq": "What crop am I growing?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8904 [sarvam] diseases/01_disease_management.md | Main Information",
+     "0.8826 [sarvam] diseases/01_disease_management.md | Important Recommendations",
+     "0.8847 [sarvam] pests/01_insect_pest_management.md | Summary",
+     "0.8845 [sarvam] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "pests/01_insect_pest_management.md",
+      "Integrated Insect-Pest Management in Sugarcane — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": false
+  },
+  {
+   "id": "N2",
+   "question": "Yavudadru disease ide na?",
+   "expected": [
+    "diseases/"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Yavudadru disease ide na?",
+     "sarvam": "Do I have any disease?",
+     "groq": "Sugarcane disease identification query for farmer"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8892 [groq] diseases/01_disease_management.md | Important Recommendations",
+     "0.8870 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Important Recommendations",
+     "0.8797 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Main Information",
+     "0.8763 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "sugarcane/03_seed_selection_and_seed_treatment.md",
+      "Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Important Recommendations"
+     ],
+     [
+      "pests/02_iisr_current_helpline_and_2024_2025_activities.md",
+      "ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Yavudadru disease ide na?",
+     "sarvam": "Do I have any disease in my sugarcane crop?",
+     "groq": "sugarcane disease symptoms identification query"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8983 [sarvam] diseases/01_disease_management.md | Important Recommendations",
+     "0.9049 [sarvam] diseases/01_disease_management.md | Summary",
+     "0.9022 [sarvam] diseases/01_disease_management.md | Main Information",
+     "0.9011 [sarvam] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Summary"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Yavudadru disease ide na?",
+     "sarvam": "Do I have any disease in my sugarcane crop?",
+     "groq": "Sugarcane disease identification query for farmer"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9049 [sarvam] diseases/01_disease_management.md | Summary",
+     "0.9022 [sarvam] diseases/01_disease_management.md | Main Information",
+     "0.9011 [sarvam] diseases/01_disease_management.md | Main Information",
+     "0.8983 [sarvam] diseases/01_disease_management.md | Important Recommendations"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Summary"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": false
+  },
+  {
+   "id": "N3",
+   "question": "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+   "expected": [
+    "diseases/",
+    "pests/",
+    "nutrient_deficiency/"
+   ],
+   "pre": {
+    "queries": {
+     "original": "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+     "sarvam": "How is my crop?",
+     "groq": "crop status"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8524 [sarvam] sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md | Main Information",
+     "0.8521 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Main Information",
+     "0.8489 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Main Information",
+     "0.8485 [sarvam] fertilizer/01_fertilizer_and_nutrient_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md",
+      "ICAR Kharif Agro-Advisory 2025: Sugarcane (Current Season Practices) — Main Information"
+     ],
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information"
+     ],
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information"
+     ]
+    ],
+    "doc_ok": false
+   },
+   "ff15728": {
+    "queries": {
+     "original": "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+     "sarvam": "How is my sugarcane crop? health, disease and pest symptoms",
+     "groq": "sugarcane crop health symptoms and disease identification for my crop"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9093 [groq] diseases/01_disease_management.md | Important Recommendations",
+     "0.9040 [groq] diseases/01_disease_management.md | Summary",
+     "0.9052 [groq] diseases/01_disease_management.md | Main Information",
+     "0.8979 [groq] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Summary"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+     "sarvam": "How is my sugarcane crop? health, disease and pest symptoms",
+     "groq": "crop status"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8904 [sarvam] diseases/01_disease_management.md | Main Information",
+     "0.8826 [sarvam] diseases/01_disease_management.md | Important Recommendations",
+     "0.8847 [sarvam] pests/01_insect_pest_management.md | Summary",
+     "0.8845 [sarvam] diseases/01_disease_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Main Information"
+     ],
+     [
+      "diseases/01_disease_management.md",
+      "Sugarcane Disease Management — Important Recommendations"
+     ],
+     [
+      "pests/01_insect_pest_management.md",
+      "Integrated Insect-Pest Management in Sugarcane — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": false
+  },
+  {
+   "id": "I1",
+   "question": "Bele vime yojane yavudu ide? PMFBY bagge heli",
+   "expected": [
+    "insurance/"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Bele vime yojane yavudu ide? PMFBY bagge heli",
+     "sarvam": "What is the price insurance scheme? Tell me about PMFBY",
+     "groq": "PMFBY sugarcane scheme details and benefits for farmers"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9111 [groq] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Important Recommendations",
+     "0.8991 [groq] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Key Facts",
+     "0.8855 [groq] government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md | Important Recommendations",
+     "0.8847 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Summary"
+    ],
+    "v10_top3": [
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Important Recommendations"
+     ],
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Key Facts"
+     ],
+     [
+      "government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md",
+      "Government Schemes for Farmers: Karnataka Department of Agriculture and Central Schemes — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Bele vime yojane yavudu ide? PMFBY bagge heli",
+     "sarvam": "What is the price insurance scheme? Tell me about PMFBY",
+     "groq": "sugarcane scheme PMFBY details query"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8961 [groq] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Important Recommendations",
+     "0.8847 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Summary",
+     "0.8748 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Key Facts",
+     "0.8716 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Important Recommendations"
+     ],
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Summary"
+     ],
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Bele vime yojane yavudu ide? PMFBY bagge heli",
+     "sarvam": "What is the price insurance scheme? Tell me about PMFBY",
+     "groq": "PMFBY sugarcane scheme details and benefits for farmers"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9111 [groq] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Important Recommendations",
+     "0.8991 [groq] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Key Facts",
+     "0.8855 [groq] government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md | Important Recommendations",
+     "0.8847 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Summary"
+    ],
+    "v10_top3": [
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Important Recommendations"
+     ],
+     [
+      "insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md",
+      "Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Key Facts"
+     ],
+     [
+      "government_schemes/01_karnataka_and_central_govt_schemes_for_farmers.md",
+      "Government Schemes for Farmers: Karnataka Department of Agriculture and Central Schemes — Important Recommendations"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  },
+  {
+   "id": "R1",
+   "question": "Naanu irrigation madbeka?",
+   "expected": [
+    "irrigation/"
+   ],
+   "pre": {
+    "queries": {
+     "original": "Naanu irrigation madbeka?",
+     "sarvam": "Should I do irrigation?",
+     "groq": "Do I need irrigation for sugarcane?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8908 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9056 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.8952 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.8929 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "ff15728": {
+    "queries": {
+     "original": "Naanu irrigation madbeka?",
+     "sarvam": "Should I do irrigation?",
+     "groq": "sugarcane irrigation requirement for current growth stage and rainfall conditions"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.9038 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9066 [groq] irrigation/01_irrigation_water_management.md | Important Recommendations",
+     "0.9058 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.8982 [groq] irrigation/01_irrigation_water_management.md | Key Facts"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Important Recommendations"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed": {
+    "queries": {
+     "original": "Naanu irrigation madbeka?",
+     "sarvam": "Should I do irrigation?",
+     "groq": "Do I need irrigation for sugarcane?"
+    },
+    "groq_used": true,
+    "top_k": [
+     "0.8908 [groq] irrigation/01_irrigation_water_management.md | Main Information",
+     "0.9056 [groq] irrigation/01_irrigation_water_management.md | Summary",
+     "0.8952 [groq] irrigation/01_irrigation_water_management.md | Key Facts",
+     "0.8929 [groq] irrigation/01_irrigation_water_management.md | Main Information"
+    ],
+    "v10_top3": [
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Main Information"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Summary"
+     ],
+     [
+      "irrigation/01_irrigation_water_management.md",
+      "Sugarcane Irrigation Water Management — Key Facts"
+     ]
+    ],
+    "doc_ok": true
+   },
+   "fixed_same_top3_as_pre": true
+  }
+ ],
+ "regressions_vs_pre": []
+}

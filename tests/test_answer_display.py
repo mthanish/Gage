@@ -66,6 +66,18 @@ def test_chat_response_has_the_note_field():
     ("When to apply urea for sugarcane?", "When to apply urea for sugarcane?"),
     ("How much water per irrigation?", "How much water per irrigation?"),
     ("Is my soil too dry?", "Is my soil too dry?"),
+    ("Should I do irrigation?", "Should I do irrigation?"),      # "Naanu irrigation madbeka?"
 ])
 def test_anchor_sugarcane(english, anchored):
     assert anchor_sugarcane(english) == anchored
+
+
+def test_groq_rewrite_prompt_has_no_crop_status_rules():
+    """ff15728 added crop-status rules to the Groq rewrite prompt; Groq then padded
+    "Naanu irrigation madbeka?" into "sugarcane irrigation requirement for current growth
+    stage and rainfall conditions", which dropped the 7-8 cm Key Facts chunk and v10
+    refused. Crop-status questions are handled by anchor_sugarcane instead."""
+    from backend.ai.groq_client import _REWRITE_SYSTEM
+
+    for rule in ("hegide", "symptoms", "my crop", "ide na"):
+        assert rule not in _REWRITE_SYSTEM
