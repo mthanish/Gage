@@ -210,13 +210,43 @@ def _merge(*hit_lists: list[KnowledgeDoc], k: int, queries: list[str] | None = N
     return sorted(best.values(), key=rank, reverse=True)[:k]
 
 
+_CANE = re.compile(r"\b(?:sugar\s*cane|sugarcane|cane)\b", re.I)
+_CROP = re.compile(r"\b(crops?|fields?|plants?)\b", re.I)
+_HEALTH_WORDS = re.compile(r"\b(?:disease|diseases|pest|pests|infection|infected|sick)\b", re.I)
+_HOW_IS_CROP = re.compile(r"\bhow\s+(?:is|are)\s+(?:my|the|our)\s+(?:sugarcane\s+)?(?:crops?|plants?|fields?|cane)\b",
+                          re.I)
+
+
+def anchor_sugarcane(text: str) -> str:
+    """A literal translation of a Kannada / Kanglish question, anchored to the crop
+    Gage knows: every farmer grows sugarcane. Without it "How is my crop?" ranks the
+    crop *insurance* document first and "Do I have any disease?" finds nothing above
+    the score floor (2026-10-19 false refusals). Only queries that name neither
+    sugarcane nor cane change:
+      - "crop" / "field" / "plant" -> "sugarcane crop" ...; disease / pest with none of
+        those -> "... in my sugarcane crop"
+      - "how is my crop" also asks for "health, disease and pest symptoms"."""
+    if not text or _CANE.search(text):
+        return text
+    out = text
+    if _CROP.search(out):
+        out = _CROP.sub(r"sugarcane \1", out, count=1)
+    elif _HEALTH_WORDS.search(out):
+        out = out.rstrip(" ?.!") + " in my sugarcane crop?"
+    if _HOW_IS_CROP.search(out):
+        out = out.rstrip() + " health, disease and pest symptoms"
+    return out
+
+
 def _sarvam_english(question: str) -> str:
     from backend.ai import query_translation as qt
     from backend.ai.query_units import keep_units_and_numbers
 
     if _has_kannada(question):
-        return keep_units_and_numbers(question, qt.kannada_to_english(question))
-    return keep_units_and_numbers(question, qt.romanized_kannada_to_english(question))
+        english = qt.kannada_to_english(question)
+    else:
+        english = qt.romanized_kannada_to_english(question)
+    return keep_units_and_numbers(question, anchor_sugarcane(english))
 
 
 def _groq_english(question: str) -> str:

@@ -135,7 +135,11 @@ def generate_summary(observation_id: str, session_factory=SessionLocal) -> None:
             ).scalars()]
             context = _obs_context(obs, farm, open_alerts)
             text = summarize_observation(context, language)
-            obs.ai_summary = claim_check.check(text, context, language).answer
+            chk = claim_check.check(text, context, language)
+            # The farmer sees the summary (+ the soft note if flagged); QA details go to the log.
+            obs.ai_summary = f"{chk.answer}\n\n{chk.note}" if chk.note else chk.answer
+            if chk.review:
+                logger.info("observation %s summary QA review: %s", obs.id, chk.review)
             db.commit()
             db.refresh(obs)
             _build_dataset_entry(db, obs)

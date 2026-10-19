@@ -10,9 +10,11 @@ Local checks, always run (no network; ai/number_check.py and below):
 Groq check, when the token budget allows: one call that lists each factual
 claim and marks it supported, unsupported or contradicted (strict JSON).
 
-All findings are merged into one short caveat before the answer, naming them.
+All findings are merged into one short caveat naming them: `review`, for the
+server log (answer trace) only. The farmer never sees that QA text: they get the
+model's answer unchanged, plus `note`, one soft line, when anything was flagged.
 The checks never block the answer: if the Groq call is skipped, fails or times
-out, the answer gets a one-line note that only the local checks ran.
+out, `review` records that only the local checks ran.
 """
 import logging
 import re
@@ -66,17 +68,26 @@ _UNAVAILABLE = {
           "and name checks ran.)",
     "kn": "(ಈ ಉತ್ತರದ ಪೂರ್ಣ ಪರಿಶೀಲನೆ ಈಗ ಲಭ್ಯವಿಲ್ಲ; ಸಂಖ್ಯೆ ಮತ್ತು ಹೆಸರು ಪರಿಶೀಲನೆ ಮಾತ್ರ ನಡೆದಿದೆ.)",
 }
+# The farmer's side of a flagged answer: one soft line, no QA details.
+_NOTE = {
+    "en": "Some details in this answer could not be confirmed in Gage's sources. "
+          "Check with your local KVK or agriculture officer before acting.",
+    "kn": "ಈ ಉತ್ತರದ ಕೆಲವು ವಿವರಗಳನ್ನು Gage ಮಾಹಿತಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಲು ಆಗಲಿಲ್ಲ. ಮುಂದುವರಿಯುವ "
+          "ಮೊದಲು ನಿಮ್ಮ ಹತ್ತಿರದ KVK ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ.",
+}
 _MAX_CAVEAT_ITEMS = 3
 
 
 @dataclass(frozen=True)
 class CheckResult:
-    answer: str              # what the farmer receives (caveated / noted if needed)
+    answer: str              # what the farmer receives: the model's answer, unchanged
     unsupported: list[str]   # claims flagged, e.g. "unsupported: X", "name: Y"
     checked: list[str]       # every claim examined, with its status
     status: str = "checked"  # checked | unavailable | skipped (token budget)
     seconds: float = 0.0     # time spent in the grounding call
     claims: list[dict] = field(default_factory=list)  # raw grounding verdicts
+    review: str = ""         # the QA caveat / unavailable note: logs only, never the farmer
+    note: str = ""           # one soft line for the farmer when anything was flagged
 
 
 _CAP = r"[A-Z][a-z]+(?:-[A-Z][a-z]+)?"
@@ -149,7 +160,7 @@ def local_findings(answer: str, sources: str, readings: str = "",
 
 def check(answer: str, context: str, language: str = "en", *, sources: str | None = None,
           readings: str = "", knowledge: str | None = None) -> CheckResult:
-    """Check `answer`; caveat or note it. `context` goes to the Groq check;
+    """Check `answer`; `review` (logs) and `note` (farmer) say what was flagged. `context` goes to the Groq check;
     `sources` (default: `context`) to the local checks — see local_findings."""
     lang = "kn" if language == "kn" else "en"
     labels = _LABEL[lang]
@@ -185,15 +196,16 @@ def check(answer: str, context: str, language: str = "en", *, sources: str | Non
                 continue
             caveat_items.append(f'"{c["claim"]}" ({labels[c["status"]]})')
 
-    final = answer
+    review = []
     if caveat_items:
         shown = caveat_items[:_MAX_CAVEAT_ITEMS]
         if len(caveat_items) > len(shown):
             shown.append(f"+{len(caveat_items) - len(shown)}")
-        final = _CAVEAT[lang].format(items="; ".join(shown)) + "\n\n" + final
+        review.append(_CAVEAT[lang].format(items="; ".join(shown)))
     if status != "checked":
-        final = f"{final}\n\n{_UNAVAILABLE[lang]}"
+        review.append(_UNAVAILABLE[lang])
     logger.info("grounding %s in %.2fs: %d claims, %d flagged", status, seconds,
                 len(claims), len(flagged))
-    return CheckResult(final, flagged, [f'{c["status"]}: {c["claim"]}' for c in claims],
-                       status, seconds, claims)
+    return CheckResult(answer, flagged, [f'{c["status"]}: {c["claim"]}' for c in claims],
+                       status, seconds, claims, review="\n\n".join(review),
+                       note=_NOTE[lang] if caveat_items else "")

@@ -512,7 +512,7 @@ async function askText(q) {
   const body = { farm_id: state.farmId, question: q };
   if (state.prefs.engine) body.provider = state.prefs.engine;
   try { const r = await jpost("/chat", body);
-    pending.innerHTML = docInline(r.answer) +
+    pending.innerHTML = docInline(r.answer) + factNote(r.fact_check_note) +
       `<div class="engine-tag">Answered by ${esc(engineName(r.provider))}${r.answer_seconds != null ? ` · ${(+r.answer_seconds).toFixed(1)} s` : ""}</div>`;
     attachPlay(pending, r.answer, r.language);
   } catch (e) {
@@ -532,13 +532,14 @@ function parseDoc(text) {
 }
 const confClass = (c) => /high/i.test(c) ? "high" : /low/i.test(c) ? "low" : "medium";
 function bullets(t) { const i = t.split("\n").map((l) => l.replace(/^[-•]\s*/, "").trim()).filter(Boolean); return i.length <= 1 ? `<p>${esc(t || "—")}</p>` : `<ul>${i.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`; }
+// The server's soft fact-check note (never the QA details): small, under the answer.
+const factNote = (note) => note ? `<div class="fact-note" role="note"><span aria-hidden="true">⚠</span> ${esc(note)}</div>` : "";
 function docInline(answer) {
   const d = parseDoc(answer); if (!d.structured) return esc(answer);
-  // Anything before the first section is the grounding caveat (claims the server
-  // could not find in its sources). It must stay visible, never be dropped.
+  // The model's own words before its first section: keep them, as plain text.
   const first = answer.search(/\**\s*(Observation|Analysis|Confidence|Recommendations)\b/i);
   const pre = first > 0 ? answer.slice(0, first).trim() : "";
-  return `${pre ? `<p class="caveat">${esc(pre)}</p>` : ""}
+  return `${pre ? `<p>${esc(pre)}</p>` : ""}
     ${d.observation ? `<b>Observation</b>${bullets(d.observation)}` : ""}
     ${d.analysis ? `<b>Analysis</b><p>${esc(d.analysis)}</p>` : ""}
     ${d.confidence ? `<span class="conf ${confClass(d.confidence)}">Confidence: ${esc((d.confidence.match(/high|medium|low/i) || ["Medium"])[0])}</span>` : ""}
@@ -718,7 +719,7 @@ async function toggleMic() {
       const r = await fetch("/voice/ask", { method: "POST", headers: { Authorization: `Bearer ${state.token}` }, body: fd });
       if (!r.ok) throw new Error(); const d = await r.json();
       $("#ask-log").lastChild.textContent = d.transcript;
-      attachPlay(logBubble(docInline(d.answer), "bot"), d.answer, d.language, d.audio_base64);
+      attachPlay(logBubble(docInline(d.answer) + factNote(d.fact_check_note), "bot"), d.answer, d.language, d.audio_base64);
     } catch { $("#ask-log").lastChild.textContent = "Couldn't hear that — try again"; }
     hint.textContent = "Tap to speak — Kannada or English";
   };

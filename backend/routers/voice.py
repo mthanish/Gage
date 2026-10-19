@@ -54,12 +54,13 @@ async def voice_ask(
                             headers={"Retry-After": str(int(exc.retry_after) + 1)}) from exc
     except LLMError as exc:
         raise HTTPException(503, f"The assistant could not answer right now: {exc}") from exc
-    answer, language = result.answer, result.language
+    answer, language, note = result.answer, result.language, result.fact_check_note
 
     try:
-        # The final answer the farmer receives (model text + any caveat) is
-        # exactly what gets spoken.
-        audio_out = await run_in_threadpool(ai.synthesize, answer, language)
+        # Spoken: the model's answer, then the soft fact-check note if there is one
+        # (a voice user may not read the screen). Never the QA caveat itself.
+        spoken = f"{answer}\n\n{note}" if note else answer
+        audio_out = await run_in_threadpool(ai.synthesize, spoken, language)
     except Exception:  # text answer still valuable if TTS hiccups
         logger.exception("text-to-speech failed")
         audio_out = b""
@@ -71,6 +72,7 @@ async def voice_ask(
         answer=answer,
         language=language,
         audio_base64=base64.b64encode(audio_out).decode(),
+        fact_check_note=note or None,
     )
 
 

@@ -82,7 +82,7 @@ panel; every answer bubble says which engine wrote it. The fine-tuned Sarvam-1
 adapter (local GPU) is loaded once, on the first request that asks for it, never
 at startup. If its model or GPU is missing, that request gets a clear HTTP 503;
 it is never answered by Groq instead. Both engines get the same retrieval, the
-same local number and name checks and the same caveat. (`mock` returns a fixed
+same local number and name checks and the same fact-check note. (`mock` returns a fixed
 text and is for offline tests only.) How the two compare:
 [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md). Gage does not analyse
 photos: images uploaded by a node are stored with the observation, nothing more.
@@ -91,7 +91,9 @@ How an answer is made (`backend/ai/orchestrator.py`): build the farm context →
 retrieve the top 4 knowledge chunks (the question as written; if that scores
 below 0.87, also a Sarvam translation and a Groq rewrite) → structured prompt
 (knowledge or farm question, number rules, four sections) → Groq answer →
-local checks + Groq fact check → one caveat naming anything unsupported.
+local checks + Groq fact check. The farmer sees the model's answer only; if
+anything was flagged, one soft line under it (`fact_check_note`, with a ⚠ icon).
+The caveat naming what was flagged (`qa_review`) goes to the answer-trace log only.
 
 ---
 

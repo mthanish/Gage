@@ -1,0 +1,72 @@
+[
+ {
+  "question": "Nanna crop hegide?",
+  "wants_sensor": true,
+  "queries": [
+   "Nanna crop hegide?",
+   "How is my crop?",
+   "What crop am I growing?"
+  ],
+  "chunks": [
+   "0.8489 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information",
+   "0.8413 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Main Information",
+   "0.8532 [groq] sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md | ICAR Kharif Agro-Advisory 2025: Sugarcane (Current Season Practices) — Main Information",
+   "0.8521 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information"
+  ],
+  "refused": true,
+  "raw_answer": "Anna, ee document nalli karnival mattu stem borer bagge maahiti illa. Nimma hattira iro KVK athava krishi adhikari hattira confirm maadi.",
+  "farmer_answer": "Anna, ee document nalli karnival mattu stem borer bagge maahiti illa. Nimma hattira iro KVK athava krishi adhikari hattira confirm maadi.",
+  "unsupported": [],
+  "fact_check": "checked",
+  "retry": "refused again: first refusal kept"
+ },
+ {
+  "question": "Yavudadru disease ide na?",
+  "wants_sensor": false,
+  "queries": [
+   "Yavudadru disease ide na?",
+   "Do I have any disease?",
+   "Sugarcane disease identification query for farmer"
+  ],
+  "chunks": [
+   "0.8892 [groq] diseases/01_disease_management.md | Sugarcane Disease Management — Important Recommendations",
+   "0.8870 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Important Recommendations",
+   "0.8797 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Main Information",
+   "0.8763 [groq] pests/02_iisr_current_helpline_and_2024_2025_activities.md | ICAR-IISR Current Farmer Helpline and 2024–2025 Institutional Activities — Important Recommendations"
+  ],
+  "refused": true,
+  "raw_answer": "Sir, ee document nalli sugarcane disease management bagge maahiti illa. Nimma hattira iro KVK athava krishi adhikari hattira confirm maadi.",
+  "farmer_answer": "Please double-check before acting: \"The document contains no information about sugarcane disease management\" (contradicts Gage's sources); \"The farmer should confirm with a local KVK or agricultural officer\" (not in Gage's sources).\n\nSir, ee document nalli sugarcane disease management bagge maahiti illa. Nimma hattira iro KVK athava krishi adhikari hattira confirm maadi.",
+  "unsupported": [
+   "contradicted: The document contains no information about sugarcane disease management",
+   "unsupported: The farmer should confirm with a local KVK or agricultural officer"
+  ],
+  "fact_check": "checked",
+  "retry": "not retried: the other rewrite found no chunks"
+ },
+ {
+  "question": "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+  "wants_sensor": true,
+  "queries": [
+   "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+   "How is my crop?",
+   "crop status"
+  ],
+  "chunks": [
+   "0.8524 [sarvam] sugarcane/06_icar_kharif_agro_advisory_2025_sugarcane.md | ICAR Kharif Agro-Advisory 2025: Sugarcane (Current Season Practices) — Main Information",
+   "0.8521 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information",
+   "0.8489 [sarvam] insurance/01_pradhan_mantri_fasal_bima_yojana_pmfby.md | Pradhan Mantri Fasal Bima Yojana (PMFBY): Crop Insurance for Farmers — Main Information",
+   "0.8485 [sarvam] fertilizer/01_fertilizer_and_nutrient_management.md | Sugarcane Nutrient/Fertilizer Management — Main Information"
+  ],
+  "refused": true,
+  "raw_answer": "ಅಣ್ಣ, ಸಿಕ್ಕಿರೋ ಮಾಹಿತಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರ ಇಲ್ಲ. ತಪ್ಪು ಸಂಖ್ಯೆ ಹೇಳಬಾರದು, KVK ಗೆ ಕೇಳಿ.",
+  "farmer_answer": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ: \"There is no answer in the information\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ); \"Do not give wrong numbers\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ); \"Ask KVK\" (Gage ಮಾಹಿತಿ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ).\n\nಅಣ್ಣ, ಸಿಕ್ಕಿರೋ ಮಾಹಿತಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರ ಇಲ್ಲ. ತಪ್ಪು ಸಂಖ್ಯೆ ಹೇಳಬಾರದು, KVK ಗೆ ಕೇಳಿ.",
+  "unsupported": [
+   "unsupported: There is no answer in the information",
+   "unsupported: Do not give wrong numbers",
+   "unsupported: Ask KVK"
+  ],
+  "fact_check": "checked",
+  "retry": "refused again: first refusal kept"
+ }
+]

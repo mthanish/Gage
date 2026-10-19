@@ -73,7 +73,8 @@ What Gage does not do well yet, stated plainly. Evidence files are in
   readings and titled person names. Other kinds of invented claims are caught
   only by the Groq check.
 - The Groq check sometimes lists generic advice (for example "observe the
-  crop") as "not in Gage's sources", so caveats can be longer than needed.
+  crop") as "not in Gage's sources", so caveats can be longer than needed, and
+  the farmer's soft fact-check note can appear on an answer that is fine.
 
 ## Answers and retrieval
 

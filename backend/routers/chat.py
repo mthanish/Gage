@@ -41,6 +41,7 @@ def chat(
         # made-up answer.
         raise HTTPException(503, f"The assistant could not answer right now: {exc}") from exc
     return ChatResponse(question=req.question, answer=result.answer, language=result.language,
+                        fact_check_note=result.fact_check_note or None,
                         unsupported_claims=result.unsupported, fact_check=result.fact_check,
                         provider=result.provider, answer_seconds=result.answer_seconds,
                         fact_check_seconds=result.fact_check_seconds, raw_answer=result.raw_answer,

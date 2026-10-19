@@ -1,0 +1,77 @@
+[
+ {
+  "question": "Nanna crop hegide?",
+  "wants_sensor": true,
+  "queries": [
+   "Nanna crop hegide?",
+   "How is my sugarcane crop? health, disease and pest symptoms",
+   "sugarcane crop health symptoms and assessment guide"
+  ],
+  "chunks": [
+   "0.8990 [groq] diseases/01_disease_management.md | Sugarcane Disease Management — Important Recommendations",
+   "0.8974 [groq] diseases/01_disease_management.md | Sugarcane Disease Management — Main Information",
+   "0.8841 [groq] nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md | Nutrient Deficiency Management in Sugarcane (Iron Chlorosis and Micronutrients) — Important Recommendations",
+   "0.8912 [groq] sugarcane/03_seed_selection_and_seed_treatment.md | Sugarcane Seed Selection, Seed Rate, and Seed Treatment — Important Recommendations"
+  ],
+  "refused": false,
+  "raw_answer": "Anna, ee photo nalli iLidre neredu tarah chlorosis symptoms kanisutte. Idu early stage, yeno shortfall idre yield ge haani aagabahudu.",
+  "farmer_answer": "Anna, ee photo nalli iLidre neredu tarah chlorosis symptoms kanisutte. Idu early stage, yeno shortfall idre yield ge haani aagabahudu.",
+  "unsupported": [
+   "unsupported: The photo shows chlorosis symptoms",
+   "unsupported: The condition is early stage",
+   "unsupported: A shortfall could harm yield"
+  ],
+  "fact_check": "checked",
+  "retry": null,
+  "fact_check_note": "Some details in this answer could not be confirmed in Gage's sources. Check with your local KVK or agriculture officer before acting."
+ },
+ {
+  "question": "Yavudadru disease ide na?",
+  "wants_sensor": false,
+  "queries": [
+   "Yavudadru disease ide na?",
+   "Do I have any disease in my sugarcane crop?",
+   "sugarcane disease symptoms identification query for my crop"
+  ],
+  "chunks": [
+   "0.9061 [groq] diseases/01_disease_management.md | Sugarcane Disease Management — Important Recommendations",
+   "0.9049 [sarvam] diseases/01_disease_management.md | Sugarcane Disease Management — Summary",
+   "0.9022 [sarvam] diseases/01_disease_management.md | Sugarcane Disease Management — Main Information",
+   "0.9011 [sarvam] diseases/01_disease_management.md | Sugarcane Disease Management — Main Information"
+  ],
+  "refused": false,
+  "raw_answer": "Illandu documented disease yenu -- Red Rot, Smut, Wilt, Grassy Shoot, Ratoon Stunting, Yellow Leaf Disease, Pokkah Boeng, mattu Rust. Resistant variety, healthy cultural practices jothe crop rotation best control.",
+  "farmer_answer": "Illandu documented disease yenu -- Red Rot, Smut, Wilt, Grassy Shoot, Ratoon Stunting, Yellow Leaf Disease, Pokkah Boeng, mattu Rust. Resistant variety, healthy cultural practices jothe crop rotation best control.",
+  "unsupported": [
+   "unsupported: Using resistant varieties, healthy cultural practices, and crop rotation is the best control strategy"
+  ],
+  "fact_check": "checked",
+  "retry": null,
+  "fact_check_note": "Some details in this answer could not be confirmed in Gage's sources. Check with your local KVK or agriculture officer before acting."
+ },
+ {
+  "question": "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+  "wants_sensor": true,
+  "queries": [
+   "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?",
+   "How is my sugarcane crop? health, disease and pest symptoms"
+  ],
+  "chunks": [
+   "0.8826 [sarvam] diseases/01_disease_management.md | Sugarcane Disease Management — Important Recommendations",
+   "0.8904 [sarvam] diseases/01_disease_management.md | Sugarcane Disease Management — Main Information",
+   "0.8847 [sarvam] pests/01_insect_pest_management.md | Integrated Insect-Pest Management in Sugarcane — Summary",
+   "0.8845 [sarvam] diseases/01_disease_management.md | Sugarcane Disease Management — Main Information"
+  ],
+  "refused": false,
+  "raw_answer": "ಇದನ್ನ ಕೆಂಪು ಕೊಳೆ ರೋಗ (red rot) ಅಂತಾರೆ. ಇದು ಬಿತ್ತನೆ ವಸ್ತು ಮೂಲಕ ಬರುತ್ತೆ, ಅದಕ್ಕೆ ಹೊಸ ಬಿತ್ತನೆ ಮಾತ್ರ ತಗೋ.",
+  "farmer_answer": "ಇದನ್ನ ಕೆಂಪು ಕೊಳೆ ರೋಗ (red rot) ಅಂತಾರೆ. ಇದು ಬಿತ್ತನೆ ವಸ್ತು ಮೂಲಕ ಬರುತ್ತೆ, ಅದಕ್ಕೆ ಹೊಸ ಬಿತ್ತನೆ ಮಾತ್ರ ತಗೋ.",
+  "unsupported": [
+   "unsupported: The disease affecting the crop is red rot",
+   "unsupported: Red rot is transmitted through seed material",
+   "unsupported: Only new seed should be used to prevent red rot"
+  ],
+  "fact_check": "checked",
+  "retry": null,
+  "fact_check_note": "ಈ ಉತ್ತರದ ಕೆಲವು ವಿವರಗಳನ್ನು Gage ಮಾಹಿತಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಲು ಆಗಲಿಲ್ಲ. ಮುಂದುವರಿಯುವ ಮೊದಲು ನಿಮ್ಮ ಹತ್ತಿರದ KVK ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ."
+ }
+]

@@ -204,16 +204,16 @@ def _chunk_text(source: str, section: str) -> str:
 
 def uncaveated_numbers(body: dict, question: str, readings: str) -> list[str]:
     """Numbers with units in the model's raw answer that are in neither the
-    retrieved text, the question nor the farm readings, AND are not named in
-    the caveat the farmer sees."""
+    retrieved text, the question nor the farm readings, AND were not flagged by
+    the fact check (named in unsupported_claims, with the farmer shown the soft
+    fact_check_note). The QA caveat itself is no longer in the farmer's answer."""
     from backend.ai.number_check import _normalise_text, unsupported_numbers
 
     raw = body.get("raw_answer") or ""
-    final = body.get("answer") or ""
     knowledge = "\n\n".join(_chunk_text(s["source"], s["section"]) for s in body.get("sources", []))
     missing = unsupported_numbers(raw, f"{knowledge}\n\n{readings}\n\n{question}")
-    caveat = _normalise_text(final[:max(0, final.find(raw[:40]))] if raw and raw[:40] in final else
-                             final.split("\n\n")[0])
+    caveat = _normalise_text(" ; ".join(body.get("unsupported_claims") or [])) \
+        if body.get("fact_check_note") else ""
     out = []
     for n in missing:
         digits = re.findall(r"\d+(?:\.\d+)?", _normalise_text(n))

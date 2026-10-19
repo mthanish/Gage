@@ -155,17 +155,20 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     question: str
-    answer: str
+    answer: str          # the model's answer only: never any fact-check (QA) text
     language: str
-    # Specific claims the grounding check could not find in the model's context
-    # (the answer is already prefixed with a caveat when this is non-empty).
+    # One soft line for the farmer when the fact check flagged something; the UI
+    # shows it under the answer with a small warning icon. None: nothing flagged.
+    fact_check_note: str | None = None
+    # Audit data, not for display: the claims the grounding check could not find
+    # in the model's context (the full QA caveat goes to the server log only).
     unsupported_claims: list[str] = []
     # Groq grounding check: checked | unavailable | skipped (token budget).
     fact_check: str | None = None
     provider: str | None = None          # the engine that wrote this answer
     answer_seconds: float | None = None  # time in that engine
     fact_check_seconds: float | None = None
-    # The model's own text before any caveat or note was added.
+    # The model's own text (the same as `answer` since QA text left the answer).
     raw_answer: str | None = None
     # Retrieved knowledge chunks: source document, section and score.
     sources: list[dict] = []
@@ -179,6 +182,7 @@ class VoiceAnswer(BaseModel):
     answer: str
     language: str
     audio_base64: str  # spoken answer (WAV); empty if TTS unavailable
+    fact_check_note: str | None = None  # as ChatResponse: soft line, shown with a warning icon
 
 
 class SpeakRequest(BaseModel):

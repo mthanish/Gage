@@ -115,8 +115,32 @@ hardware. Each says what was seen and where the evidence is.
   query rewrite (0 when the question already matches the knowledge base at
   RETRIEVAL_DIRECT_TRIGGER 0.87, 1 for Kannada script via /translate, 2 for Kanglish
   via /transliterate then /translate); 1 text-to-speech per piece of the spoken
-  answer (pieces of at most 480 characters, split on sentences; caveats are spoken
-  too). A Kanglish question with a short v10 answer: 4 calls.
+  answer (pieces of at most 480 characters, split on sentences; the soft
+  fact-check note is spoken too, the QA caveat never). A Kanglish question with a
+  short v10 answer: 4 calls.
+
+## Fact-check display and crop-status false refusals (2026-10-19)
+
+- The QA caveat ("Please double-check before acting: ...") is no longer in the
+  farmer's answer (chat, voice, spoken audio, photo summaries, chat memory). The
+  farmer gets the model's answer and, if anything was flagged, one soft line
+  (`fact_check_note`) shown under it with a ⚠ icon. The full caveat is `qa_review`
+  in the answer-trace log. `unsupported_claims` is still in the /chat JSON for
+  scripts/acceptance.py; the UI does not show it. There is no admin panel yet.
+- "Nanna crop hegide?", "Yavudadru disease ide na?", "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?" were
+  refused: Groq rewrote the first to "What crop am I growing?" and Sarvam's literal
+  "How is my crop?" ranked the crop *insurance* document first; "Do I have any
+  disease?" found nothing above the score floor. Fixed: the Groq rewrite prompt says
+  the crop is sugarcane and maps crop-status / "any disease" questions to symptom
+  searches; Sarvam's translation is anchored to sugarcane (knowledge.anchor_sugarcane,
+  no network). All three now retrieve diseases/01_disease_management.md, with or
+  without Groq; the ten acceptance questions retrieve the same documents as before
+  (test_runs/false_refusal_anchor_ab.json).
+- Open: with no fresh sensor reading and no photo, v10 answers "how is my crop" by
+  inventing a diagnosis ("the photo shows chlorosis", "this is red rot"). The fact
+  check flags it and the farmer sees the soft note, but the answer is still wrong.
+  Gage cannot see the crop; this question needs a fresh reading or a fixed reply
+  ("I can't see your crop; check for these symptoms").
 
 ## From the real-connectome FlyBrain pass (branch flybrain-real, October 2026)
 

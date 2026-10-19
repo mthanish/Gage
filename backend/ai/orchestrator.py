@@ -34,8 +34,10 @@ class AnswerResult:
     context: str            # exactly what the model was given
     raw_answer: str         # the model's own text
     unsupported: list[str]  # specific claims not found in the context
-    answer: str             # what the farmer receives (caveated if needed)
+    answer: str             # what the farmer receives: the model's answer, no QA text
     claims: list[str] = field(default_factory=list)
+    fact_check_note: str = ""       # one soft line for the farmer when the check flagged something
+    qa_review: str = ""             # the full QA caveat: answer-trace log only, never the farmer
     fact_check: str = "checked"     # checked | unavailable | skipped
     fact_check_seconds: float = 0.0
     groq_calls: list[dict] = field(default_factory=list)
@@ -48,7 +50,7 @@ class AIOrchestrator:
     @staticmethod
     def answer(db: Session, farm: Farm, question: str, provider: str | None = None) -> AnswerResult:
         """`provider`: groq | sarvam_finetuned, default LLM_PROVIDER. Both engines
-        get the same retrieval, local checks and caveat logic; only the prompt
+        get the same retrieval, local checks and fact-check note; only the prompt
         shape differs (the fine-tuned model was trained on the compact one)."""
         import time
 
@@ -93,6 +95,8 @@ class AIOrchestrator:
         checked = claim_check.check(
             raw, prompt_builder.build_check_context(ctx, docs_used, question, raw), language,
             sources=sources, readings=readings, knowledge=knowledge_text)
+        # A refusal makes no claims to warn about ("ask your KVK" is not advice to doubt).
+        note = "" if refusal.is_refusal(raw) else checked.note
 
         db.add(Conversation(
             farm_id=farm.id, farmer_id=farm.farmer_id,
@@ -104,7 +108,7 @@ class AIOrchestrator:
             question=question, language=language, retrieval_queries=retrieval.queries,
             docs=docs_used, context=context, raw_answer=raw,
             unsupported=checked.unsupported, answer=checked.answer, claims=checked.checked,
-            fact_check=checked.status, fact_check_seconds=checked.seconds,
+            fact_check_note=note, qa_review=checked.review, fact_check=checked.status, fact_check_seconds=checked.seconds,
             groq_calls=groq_client.calls_since(calls_before),
             provider=engine, answer_seconds=answer_seconds, retry=retry,
         )
@@ -119,6 +123,7 @@ class AIOrchestrator:
                           for d in retrieval.docs],
             "raw_answer": raw, "claims": checked.checked,
             "unsupported": checked.unsupported, "final_answer": checked.answer,
+            "qa_review": checked.review, "fact_check_note": note,
             "fact_check": checked.status, "fact_check_seconds": checked.seconds,
             "groq_calls": result.groq_calls, "refusal_retry": retry,
         }, ensure_ascii=False))

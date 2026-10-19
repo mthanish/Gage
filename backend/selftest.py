@@ -219,21 +219,27 @@ def test_claim_check() -> None:
             {"claim": "Spray 2% FeSO4 and 2% urea", "status": "supported", "reason": "in context"}]
         ok = claim_check.check("Spray 2% FeSO4 and 2% urea.", ctx)
         assert ok.status == "checked" and ok.unsupported == [] and ok.answer == "Spray 2% FeSO4 and 2% urea."
+        assert ok.review == "" and ok.note == ""
 
-        # Unsupported / contradicted -> a caveat naming them comes first.
+        # Unsupported / contradicted -> a caveat naming them, in `review` (logs) only;
+        # the farmer's answer is the model's text unchanged, plus one soft `note`.
         claim_check._grounding = lambda a, c: [
             {"claim": "Gypsum supplies iron", "status": "contradicted", "reason": "context: sulphur"},
             {"claim": "Apply 75 kg/ha", "status": "unsupported", "reason": "no dose in context"}]
         bad = claim_check.check("Gypsum supplies iron; apply 75 kg/ha.", ctx)
-        assert bad.answer.startswith("Please double-check before acting:"), bad.answer
+        assert bad.answer == "Gypsum supplies iron; apply 75 kg/ha.", bad.answer
+        assert bad.review.startswith("Please double-check before acting:"), bad.review
+        assert bad.note.startswith("Some details in this answer could not be confirmed")
+        assert "double-check" not in bad.note and "Gypsum" not in bad.note
         # "75 kg" is caught by the local number check; Groq's finding about the
         # same number is kept in `unsupported` but not repeated in the caveat.
-        assert '"Gypsum supplies iron" (contradicts' in bad.answer and '"75 kg" (this number' in bad.answer
-        assert "Apply 75 kg/ha" not in bad.answer.split("\n\n")[0]
+        assert '"Gypsum supplies iron" (contradicts' in bad.review and '"75 kg" (this number' in bad.review
+        assert "Apply 75 kg/ha" not in bad.review
         assert {"contradicted: Gypsum supplies iron", "unsupported: Apply 75 kg/ha",
                 "number: 75 kg"} <= set(bad.unsupported)
         kn = claim_check.check("ಜಿಪ್ಸಮ್ ಕಬ್ಬಿಣ ಕೊಡುತ್ತದೆ.", ctx, "kn")
-        assert kn.answer.startswith("ದಯವಿಟ್ಟು")
+        assert kn.answer == "ಜಿಪ್ಸಮ್ ಕಬ್ಬಿಣ ಕೊಡುತ್ತದೆ." and kn.review.startswith("ದಯವಿಟ್ಟು")
+        assert kn.note.startswith("ಈ ಉತ್ತರದ")
 
         # The cheap name filter still runs first: invented people are flagged,
         # a person named in the context is not.
@@ -245,13 +251,13 @@ def test_claim_check() -> None:
         assert claim_check.check("It was launched by Shivraj Singh Chouhan, Union Minister.",
                                  vksa).unsupported == []
 
-        # A failed or timed-out check never blocks the answer: it is returned with a note.
+        # A failed or timed-out check never blocks the answer; the log records it.
         def boom(a, c):
             raise TimeoutError("grounding timed out")
         claim_check._grounding = boom
         r = claim_check.check("Spray 2% FeSO4.", ctx)
-        assert r.status == "unavailable" and r.answer.startswith("Spray 2% FeSO4.")
-        assert r.answer.endswith("only the local number and name checks ran.)")
+        assert r.status == "unavailable" and r.answer == "Spray 2% FeSO4." and r.note == ""
+        assert r.review.endswith("only the local number and name checks ran.)")
     finally:
         claim_check._grounding = real
 
@@ -759,17 +765,17 @@ def test_local_number_and_name_checks() -> None:
             {"claim": "Gypsum supplies iron", "status": "contradicted", "reason": ""}]
         r = claim_check.check("Keep soil moisture at 30 to 35 %. Gypsum supplies iron.", kb,
                               sources=sources, readings=readings, knowledge=kb)
-        assert r.answer.count("Please double-check") == 1
-        assert '"30 to 35 %"' in r.answer and "Gypsum supplies iron" in r.answer
-        assert "30-35% is best" not in r.answer.split("\n\n")[0]   # not listed twice
+        assert r.review.count("Please double-check") == 1 and "double-check" not in r.answer
+        assert '"30 to 35 %"' in r.review and "Gypsum supplies iron" in r.review
+        assert "30-35% is best" not in r.review   # not listed twice
 
         def skipped(a, c):
             from backend.ai.groq_client import GroqSkipped
             raise GroqSkipped("budget")
         claim_check._grounding = skipped
         r = claim_check.check(correct, kb, sources=sources, readings=readings, knowledge=kb)
-        assert r.status == "skipped" and "Please double-check" not in r.answer
-        assert "only the local number and name checks ran" in r.answer
+        assert r.status == "skipped" and "Please double-check" not in r.review
+        assert "only the local number and name checks ran" in r.review and r.answer == correct
     finally:
         claim_check._grounding = real
     print("ok  local checks: numbers (units, ranges, Kannada digits), inputs, judgements, merge")
@@ -857,8 +863,10 @@ def test_answer_engine_switch() -> None:
         r = AIOrchestrator.answer(db, farm, "How deep should each irrigation be for sugarcane?",
                                   "sarvam_finetuned")
         assert r.provider == "sarvam_finetuned"
-        # Same local checks and caveat as Groq answers: the invented range is named.
-        assert "number: 30 to 35 %" in r.unsupported and '"30 to 35 %"' in r.answer
+        # Same local checks as Groq answers: the invented range is named in the QA
+        # review (log); the farmer gets the model's text and the soft note.
+        assert "number: 30 to 35 %" in r.unsupported and '"30 to 35 %"' in r.qa_review
+        assert r.answer == r.raw_answer and "double-check" not in r.answer and r.fact_check_note
         r2 = AIOrchestrator.answer(db, farm, "How deep should each irrigation be?")
         assert r2.provider == "mock"                      # default engine when not given
     finally:
