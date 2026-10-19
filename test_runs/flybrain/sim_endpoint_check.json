@@ -1,0 +1,492 @@
+{
+ "windows": [
+  {
+   "place": "Mandya",
+   "start_date": "2024-04-24",
+   "end_date": "2024-04-30",
+   "max_score": 0.2349,
+   "max_score_date": "2024-04-24",
+   "threshold": 0.2432,
+   "threshold_rule": "Gage's calibrated FlyBrain threshold: the 99th percentile of the Karnataka reference baseline's validation scores",
+   "about_0_7": "0.7 is not a score threshold: it is the minimum test AUROC FlyBrain had to reach (it reached 0.8328) before Gage may raise its alerts. Scores are shown against it only for comparison (above_0_7).",
+   "anomalous_days": [],
+   "alert": {
+    "fired": false,
+    "simulated": true,
+    "stored": false,
+    "message": null
+   },
+   "days": [
+    {
+     "date": "2024-04-24",
+     "temperature_c": 37.77,
+     "humidity_pct": 16.8,
+     "soil_moisture_pct": 12.64,
+     "score": 0.2349,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-25",
+     "temperature_c": 37.98,
+     "humidity_pct": 17.7,
+     "soil_moisture_pct": 12.44,
+     "score": 0.2274,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-26",
+     "temperature_c": 38.31,
+     "humidity_pct": 17.6,
+     "soil_moisture_pct": 12.29,
+     "score": 0.2293,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-27",
+     "temperature_c": 38.38,
+     "humidity_pct": 17.1,
+     "soil_moisture_pct": 12.19,
+     "score": 0.2223,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-28",
+     "temperature_c": 38.73,
+     "humidity_pct": 18.5,
+     "soil_moisture_pct": 12.11,
+     "score": 0.2199,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-29",
+     "temperature_c": 37.75,
+     "humidity_pct": 20.1,
+     "soil_moisture_pct": 12.06,
+     "score": 0.2177,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-30",
+     "temperature_c": 38.65,
+     "humidity_pct": 20.0,
+     "soil_moisture_pct": 12.03,
+     "score": 0.2174,
+     "above_threshold": false,
+     "above_0_7": false
+    }
+   ],
+   "graph": "real MaleCNS v1.0 connections, mapping B (thermo- and hygrosensory neurons)",
+   "baseline": "Karnataka ERA5-Land reference (Mandya, Belagavi, Mudhol; baseline slice 2015 to mid 2020); dates in that slice are part of the baseline itself",
+   "readings": "one ERA5-Land hourly reading per day at 09:00 UTC (14:30 IST); model reanalysis on a ~9 km grid, not a field sensor",
+   "http": 200,
+   "seconds": 10.7,
+   "why": "April 2024 heat wave, Mandya's hottest afternoons (38.7 C)"
+  },
+  {
+   "place": "Mudhol",
+   "start_date": "2024-04-24",
+   "end_date": "2024-04-30",
+   "max_score": 0.2383,
+   "max_score_date": "2024-04-30",
+   "threshold": 0.2432,
+   "threshold_rule": "Gage's calibrated FlyBrain threshold: the 99th percentile of the Karnataka reference baseline's validation scores",
+   "about_0_7": "0.7 is not a score threshold: it is the minimum test AUROC FlyBrain had to reach (it reached 0.8328) before Gage may raise its alerts. Scores are shown against it only for comparison (above_0_7).",
+   "anomalous_days": [],
+   "alert": {
+    "fired": false,
+    "simulated": true,
+    "stored": false,
+    "message": null
+   },
+   "days": [
+    {
+     "date": "2024-04-24",
+     "temperature_c": 37.8,
+     "humidity_pct": 22.5,
+     "soil_moisture_pct": 26.47,
+     "score": 0.2117,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-25",
+     "temperature_c": 38.63,
+     "humidity_pct": 22.5,
+     "soil_moisture_pct": 26.04,
+     "score": 0.2135,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-26",
+     "temperature_c": 38.9,
+     "humidity_pct": 20.4,
+     "soil_moisture_pct": 25.75,
+     "score": 0.2247,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-27",
+     "temperature_c": 40.4,
+     "humidity_pct": 17.3,
+     "soil_moisture_pct": 25.5,
+     "score": 0.2252,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-28",
+     "temperature_c": 40.88,
+     "humidity_pct": 17.4,
+     "soil_moisture_pct": 25.34,
+     "score": 0.231,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-29",
+     "temperature_c": 40.23,
+     "humidity_pct": 20.4,
+     "soil_moisture_pct": 25.25,
+     "score": 0.2256,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2024-04-30",
+     "temperature_c": 41.59,
+     "humidity_pct": 15.7,
+     "soil_moisture_pct": 25.2,
+     "score": 0.2383,
+     "above_threshold": false,
+     "above_0_7": false
+    }
+   ],
+   "graph": "real MaleCNS v1.0 connections, mapping B (thermo- and hygrosensory neurons)",
+   "baseline": "Karnataka ERA5-Land reference (Mandya, Belagavi, Mudhol; baseline slice 2015 to mid 2020); dates in that slice are part of the baseline itself",
+   "readings": "one ERA5-Land hourly reading per day at 09:00 UTC (14:30 IST); model reanalysis on a ~9 km grid, not a field sensor",
+   "http": 200,
+   "seconds": 4.2,
+   "why": "same week at Mudhol, above Gage's 40 C line (41.6 C on 30 April)"
+  },
+  {
+   "place": "Mandya",
+   "start_date": "2017-08-22",
+   "end_date": "2017-08-28",
+   "max_score": 0.2045,
+   "max_score_date": "2017-08-23",
+   "threshold": 0.2432,
+   "threshold_rule": "Gage's calibrated FlyBrain threshold: the 99th percentile of the Karnataka reference baseline's validation scores",
+   "about_0_7": "0.7 is not a score threshold: it is the minimum test AUROC FlyBrain had to reach (it reached 0.8328) before Gage may raise its alerts. Scores are shown against it only for comparison (above_0_7).",
+   "anomalous_days": [],
+   "alert": {
+    "fired": false,
+    "simulated": true,
+    "stored": false,
+    "message": null
+   },
+   "days": [
+    {
+     "date": "2017-08-22",
+     "temperature_c": 26.27,
+     "humidity_pct": 66.1,
+     "soil_moisture_pct": 35.72,
+     "score": 0.1988,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2017-08-23",
+     "temperature_c": 28.73,
+     "humidity_pct": 57.4,
+     "soil_moisture_pct": 33.9,
+     "score": 0.2045,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2017-08-24",
+     "temperature_c": 26.29,
+     "humidity_pct": 70.4,
+     "soil_moisture_pct": 34.39,
+     "score": 0.1808,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2017-08-25",
+     "temperature_c": 25.72,
+     "humidity_pct": 70.4,
+     "soil_moisture_pct": 36.82,
+     "score": 0.1718,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2017-08-26",
+     "temperature_c": 27.35,
+     "humidity_pct": 63.4,
+     "soil_moisture_pct": 34.69,
+     "score": 0.1903,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2017-08-27",
+     "temperature_c": 24.85,
+     "humidity_pct": 76.1,
+     "soil_moisture_pct": 37.37,
+     "score": 0.1882,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2017-08-28",
+     "temperature_c": 23.3,
+     "humidity_pct": 93.6,
+     "soil_moisture_pct": 43.0,
+     "score": 0.1977,
+     "above_threshold": false,
+     "above_0_7": false
+    }
+   ],
+   "graph": "real MaleCNS v1.0 connections, mapping B (thermo- and hygrosensory neurons)",
+   "baseline": "Karnataka ERA5-Land reference (Mandya, Belagavi, Mudhol; baseline slice 2015 to mid 2020); dates in that slice are part of the baseline itself",
+   "readings": "one ERA5-Land hourly reading per day at 09:00 UTC (14:30 IST); model reanalysis on a ~9 km grid, not a field sensor",
+   "http": 200,
+   "seconds": 4.2,
+   "why": "Mandya's wettest soil (43 %), August 2017 monsoon"
+  },
+  {
+   "place": "Mandya",
+   "start_date": "2019-02-21",
+   "end_date": "2019-02-27",
+   "max_score": 0.2482,
+   "max_score_date": "2019-02-23",
+   "threshold": 0.2432,
+   "threshold_rule": "Gage's calibrated FlyBrain threshold: the 99th percentile of the Karnataka reference baseline's validation scores",
+   "about_0_7": "0.7 is not a score threshold: it is the minimum test AUROC FlyBrain had to reach (it reached 0.8328) before Gage may raise its alerts. Scores are shown against it only for comparison (above_0_7).",
+   "anomalous_days": [
+    "2019-02-23",
+    "2019-02-24"
+   ],
+   "alert": {
+    "fired": true,
+    "simulated": true,
+    "stored": false,
+    "message": "FlyBrain detected unusual field conditions: low humidity anomaly on 2019-02-23 at Mandya. Very dry air (9.7 % humidity): watch irrigation and crop water stress. (2 of 7 days above the threshold.)"
+   },
+   "days": [
+    {
+     "date": "2019-02-21",
+     "temperature_c": 33.24,
+     "humidity_pct": 18.1,
+     "soil_moisture_pct": 12.12,
+     "score": 0.2119,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2019-02-22",
+     "temperature_c": 34.0,
+     "humidity_pct": 12.1,
+     "soil_moisture_pct": 12.09,
+     "score": 0.2306,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2019-02-23",
+     "temperature_c": 35.06,
+     "humidity_pct": 9.7,
+     "soil_moisture_pct": 12.06,
+     "score": 0.2482,
+     "above_threshold": true,
+     "above_0_7": false
+    },
+    {
+     "date": "2019-02-24",
+     "temperature_c": 35.12,
+     "humidity_pct": 9.8,
+     "soil_moisture_pct": 12.03,
+     "score": 0.2453,
+     "above_threshold": true,
+     "above_0_7": false
+    },
+    {
+     "date": "2019-02-25",
+     "temperature_c": 35.63,
+     "humidity_pct": 7.5,
+     "soil_moisture_pct": 12.01,
+     "score": 0.2432,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2019-02-26",
+     "temperature_c": 34.9,
+     "humidity_pct": 18.4,
+     "soil_moisture_pct": 12.0,
+     "score": 0.2148,
+     "above_threshold": false,
+     "above_0_7": false
+    },
+    {
+     "date": "2019-02-27",
+     "temperature_c": 34.36,
+     "humidity_pct": 21.6,
+     "soil_moisture_pct": 11.99,
+     "score": 0.2102,
+     "above_threshold": false,
+     "above_0_7": false
+    }
+   ],
+   "graph": "real MaleCNS v1.0 connections, mapping B (thermo- and hygrosensory neurons)",
+   "baseline": "Karnataka ERA5-Land reference (Mandya, Belagavi, Mudhol; baseline slice 2015 to mid 2020); dates in that slice are part of the baseline itself",
+   "readings": "one ERA5-Land hourly reading per day at 09:00 UTC (14:30 IST); model reanalysis on a ~9 km grid, not a field sensor",
+   "http": 200,
+   "seconds": 4.2,
+   "why": "Mandya's driest air (7.5 % humidity, 25 February 2019)"
+  }
+ ],
+ "no_token": 401,
+ "bad_range": {
+  "detail": "end_date is before start_date"
+ },
+ "demo": {
+  "place": "Mudhol",
+  "start_date": "2017-04-13",
+  "end_date": "2017-04-19",
+  "max_score": 0.3019,
+  "max_score_date": "2017-04-18",
+  "threshold": 0.2432,
+  "threshold_rule": "Gage's calibrated FlyBrain threshold: the 99th percentile of the Karnataka reference baseline's validation scores",
+  "about_0_7": "0.7 is not a score threshold: it is the minimum test AUROC FlyBrain had to reach (it reached 0.8328) before Gage may raise its alerts. Scores are shown against it only for comparison (above_0_7).",
+  "anomalous_days": [
+   "2017-04-13",
+   "2017-04-14",
+   "2017-04-15",
+   "2017-04-16",
+   "2017-04-18",
+   "2017-04-19"
+  ],
+  "alert": {
+   "fired": true,
+   "simulated": true,
+   "stored": false,
+   "message": "FlyBrain detected unusual field conditions: high temperature anomaly on 2017-04-18 at Mudhol. Air temperature 41.23 C is above Gage's 40 C heat-stress line: risk of heat stress to the sugarcane crop. (6 of 7 days above the threshold.)"
+  },
+  "days": [
+   {
+    "date": "2017-04-13",
+    "temperature_c": 40.26,
+    "humidity_pct": 7.8,
+    "soil_moisture_pct": 25.12,
+    "score": 0.2578,
+    "above_threshold": true,
+    "above_0_7": false
+   },
+   {
+    "date": "2017-04-14",
+    "temperature_c": 40.2,
+    "humidity_pct": 9.3,
+    "soil_moisture_pct": 25.12,
+    "score": 0.2655,
+    "above_threshold": true,
+    "above_0_7": false
+   },
+   {
+    "date": "2017-04-15",
+    "temperature_c": 40.15,
+    "humidity_pct": 9.8,
+    "soil_moisture_pct": 25.12,
+    "score": 0.2579,
+    "above_threshold": true,
+    "above_0_7": false
+   },
+   {
+    "date": "2017-04-16",
+    "temperature_c": 40.0,
+    "humidity_pct": 9.9,
+    "soil_moisture_pct": 25.11,
+    "score": 0.271,
+    "above_threshold": true,
+    "above_0_7": false
+   },
+   {
+    "date": "2017-04-17",
+    "temperature_c": 39.71,
+    "humidity_pct": 11.6,
+    "soil_moisture_pct": 25.11,
+    "score": 0.242,
+    "above_threshold": false,
+    "above_0_7": false
+   },
+   {
+    "date": "2017-04-18",
+    "temperature_c": 41.23,
+    "humidity_pct": 8.8,
+    "soil_moisture_pct": 25.11,
+    "score": 0.3019,
+    "above_threshold": true,
+    "above_0_7": false
+   },
+   {
+    "date": "2017-04-19",
+    "temperature_c": 40.76,
+    "humidity_pct": 9.2,
+    "soil_moisture_pct": 25.11,
+    "score": 0.2536,
+    "above_threshold": true,
+    "above_0_7": false
+   }
+  ],
+  "graph": "real MaleCNS v1.0 connections, mapping B (thermo- and hygrosensory neurons)",
+  "baseline": "Karnataka ERA5-Land reference (Mandya, Belagavi, Mudhol; baseline slice 2015 to mid 2020); dates in that slice are part of the baseline itself",
+  "readings": "one ERA5-Land hourly reading per day at 09:00 UTC (14:30 IST); model reanalysis on a ~9 km grid, not a field sensor",
+  "window_choice": {
+   "rule": "the 7-day window with the highest mean daily score in the daily scans",
+   "window_mean_score_in_scan": 0.2644,
+   "places_scanned": [
+    {
+     "place": "Mandya",
+     "days_scanned": 4018,
+     "from": "2015-01-01",
+     "to": "2025-12-31",
+     "days_above_threshold": 15,
+     "best_window_start": "2018-02-28",
+     "best_window_mean_score": 0.2366
+    },
+    {
+     "place": "Belagavi",
+     "days_scanned": 4018,
+     "from": "2015-01-01",
+     "to": "2025-12-31",
+     "days_above_threshold": 2,
+     "best_window_start": "2017-03-20",
+     "best_window_mean_score": 0.2284
+    },
+    {
+     "place": "Mudhol",
+     "days_scanned": 4018,
+     "from": "2015-01-01",
+     "to": "2025-12-31",
+     "days_above_threshold": 27,
+     "best_window_start": "2017-04-13",
+     "best_window_mean_score": 0.2644
+    }
+   ],
+   "places_not_scanned": []
+  },
+  "http": 200,
+  "seconds": 4.2
+ },
+ "alerts_written": 0
+}

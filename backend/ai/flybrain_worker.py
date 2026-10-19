@@ -60,3 +60,12 @@ def score_live(spec: tuple, mean: np.ndarray, std: np.ndarray, reading: dict) ->
     from backend.ai import flybrain_live
 
     return flybrain_live.score(spec, mean, std, reading)
+
+
+def score_many_live(spec: tuple, mean: np.ndarray, std: np.ndarray, readings: list[dict]) -> list[float]:
+    """Many readings at once (batched on the GPU), e.g. a simulated weather window."""
+    from backend.ai import flybrain_live
+
+    if not readings:
+        return []
+    return flybrain_live._scores(spec, flybrain_live._rates(spec, readings), mean, std).tolist()

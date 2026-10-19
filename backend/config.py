@@ -121,6 +121,8 @@ class Settings(BaseSettings):
     flybrain_reference_era5_csvs: str = ("./data/public/clean/era5_mandya.csv,./data/public/clean/era5_belagavi.csv,"
                                          "./data/public/clean/era5_mudhol.csv")
     flybrain_reference_csv: str = "./data/public/clean/radish.csv"
+    # FlyBrain weather simulation (/api/flybrain/simulate, /demo): ERA5-Land hourly series.
+    flybrain_era5_csv: str = "./data/public/era5_land/era5_land_karnataka.csv"
     flybrain_reference_cache_dir: str = "./data/flybrain_reference"
     # Readings before this time are the old bench test, never a farm baseline.
     flybrain_exclude_before: str = "2026-10-01"

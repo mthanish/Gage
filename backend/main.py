@@ -54,6 +54,7 @@ from backend.routers import (  # noqa: E402
     observation,
     voice,
 )
+from backend.routers import flybrain_sim as flybrain_sim_router  # noqa: E402
 from backend.schemas import AlertOut, NodeHealthOut, ObservationOut  # noqa: E402
 from backend.seed import seed_demo  # noqa: E402
 from backend.services import alerts  # noqa: E402
@@ -70,6 +71,7 @@ app.include_router(observation.router)
 app.include_router(chat.router)
 app.include_router(voice.router)
 app.include_router(dataset.router)
+app.include_router(flybrain_sim_router.router)
 
 
 @app.on_event("startup")

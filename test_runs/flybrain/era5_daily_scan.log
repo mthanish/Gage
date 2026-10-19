@@ -1,0 +1,4 @@
+{"place": "Mandya", "days": 4018, "seconds": 1543.2, "threshold": 0.2432, "days_above_threshold": 15, "days_above_0_7": 0, "score_min_median_max": [0.1675, 0.1951, 0.2835]}
+{"place": "Belagavi", "days": 4018, "seconds": 1244.3, "threshold": 0.2432, "days_above_threshold": 2, "days_above_0_7": 0, "score_min_median_max": [0.1687, 0.1997, 0.2488]}
+{"place": "Mudhol", "days": 4018, "seconds": 1215.6, "threshold": 0.2432, "days_above_threshold": 27, "days_above_0_7": 0, "score_min_median_max": [0.1726, 0.2049, 0.3019]}
+exit 0
