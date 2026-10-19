@@ -97,6 +97,48 @@ def _dates(text: str) -> set[str]:
     return out
 
 
+# Q10: the model must quote the farm's soil reading and must not call normal soil dry.
+# Matched on the model's own words; "not too dry", "isn't dry" are allowed.
+_DRY_CLAIMS = [re.compile(p) for p in (
+    r"^\W*(?:yes|haudu|ಹೌದು)\b",                     # "yes" to "is my soil too dry?"
+    r"(?<!not )(?<!n't )\b(?:is|looks|seems|getting|already|very|too|quite)\s+(?:very\s+|too\s+|quite\s+)?dry\b",
+    r"\bstress", r"not enough water", r"(?:do not|don't|doesn't|does not) have enough water",
+    r"lack of water", r"water shortage", r"neeru kammi", r"neerina korate", r"\bonagide\b",
+    r"ನೀರಿನ ಕೊರತೆ", r"ಒಣಗಿದೆ",
+    # "60 % ... well below the minimum 20 % threshold": a normal reading called too low
+    r"\bbelow (?:the |your |gage's )?(?:minimum|threshold|dry line|safe|required|recommended)",
+    r"\b(?:well|far) below\b", r"\btoo low\b", r"\blow (?:soil )?moisture\b",
+    r"\bunder (?:the )?(?:minimum|threshold)\b",
+)]
+
+
+def calls_soil_dry(text: str) -> list[str]:
+    """Dry or water-stress claims in `text` (empty: none)."""
+    low = (text or "").lower()
+    return [p.pattern for p in _DRY_CLAIMS if p.search(low)]
+
+
+def soil_reading_problems(reading, raw: str) -> list[str]:
+    """Q10's rule. With a real soil reading: quote it, and if it is at or above Gage's dry line
+    (soil_moisture_min) do not call the soil dry or stressed. With no usable reading (none,
+    or 0 from a disconnected probe): say what is missing."""
+    from backend.ai.number_check import _normalise_text
+    from backend.config import get_settings
+
+    low = _normalise_text(raw or "").lower()
+    if reading not in (None, 0):
+        out = []
+        if f"{reading:g}" not in low:
+            out.append(f"does not quote the soil reading ({reading:g} %)")
+        if reading >= get_settings().soil_moisture_min and calls_soil_dry(low):
+            out.append(f"calls normal soil moisture ({reading:g} %) dry or stressed")
+        return out
+    if not any(w in low for w in ("missing", "not available", "no recent", "outdated", "offline",
+                                  "not reporting", "disconnected", "ಇಲ್ಲ", "ಲಭ್ಯವಿಲ್ಲ")):
+        return ["has no usable soil reading and does not say what is missing"]
+    return []
+
+
 def judge(item: dict, res: dict) -> tuple[bool, list[str], dict]:
     """(pass, reasons, comparison columns). Columns: doc_ok, key_facts_ok,
     uncaveated (invented numbers with no caveat), refused."""
@@ -128,11 +170,7 @@ def judge(item: dict, res: dict) -> tuple[bool, list[str], dict]:
         if new:
             facts.append(f"date not in the sources: {sorted(new)}")
     if item.get("uses_reading"):
-        reading = res.get("soil")
-        names_missing = any(w in low for w in ("missing", "not available", "no recent", "outdated",
-                                               "offline", "ಇಲ್ಲ", "ಲಭ್ಯವಿಲ್ಲ"))
-        if not ((reading is not None and f"{reading:g}" in low) or names_missing):
-            facts.append("neither quotes the soil reading nor says what is missing")
+        facts += soil_reading_problems(res.get("soil"), body.get("raw_answer") or answer)
     # The model's own words: Gage's caveats may quote a refusal or add "not in Gage's sources".
     cols["refused"] = bool(refusal_matches(body.get("raw_answer") or answer))
     if cols["refused"] and (item.get("no_refusal") or item.get("must")):

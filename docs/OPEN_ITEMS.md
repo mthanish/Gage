@@ -66,6 +66,28 @@ hardware. Each says what was seen and where the evidence is.
 - Q10 in the real deployment needs the ESP32 reporting (it has sent nothing since
   6 October, and its soil probe read 0 then).
 
+### Q10, 19 October: Gage's own status line, field questions only, stricter check
+- The sensor chunk now carries one status line per value, computed by Gage from its alert
+  thresholds (config soil_moisture_min 20, temperature_max 40, humidity_max 85), e.g.
+  "Soil moisture status: normal. Gage's own rule marks soil below 20 % as dry." No line for
+  a missing value or a soil 0 (disconnected probe).
+- The chunk goes only to questions about the farmer's own field or conditions now:
+  question_type() == "farm" (my, now, today, nanna, iga, ...) or a short list (soil,
+  moisture, field, mannu, gadde, tevamsha, onagide, ಮಣ್ಣು, ತೇವಾಂಶ, "should I irrigate",
+  "irrigation madbeka", "neeru haakbeka", "ನೀರು ಹಾಕಬೇಕಾ", ...). In the 10 questions only Q9 and
+  Q10 get it; Q7 does not. The dashboard chips about watering and soil do.
+- The Q10 check now reads the model's own words: with a real reading it must quote it and,
+  at or above 20 %, must not call the soil dry, stressed or below the threshold (tests:
+  tests/test_acceptance_q10.py). Its first version missed "well below the minimum 20 percent
+  threshold"; that wording is now caught (run kept as v10_sensor_oct19a_*).
+- Acceptance with one test upload (26.9 C, 68 %, soil 60 %), copy of the real database
+  (test_runs/v10_sensor_acceptance.*): v10 7/10. Q10 FAIL: "your current soil moisture
+  condition is very dry -- well below 20 percent", although its context said
+  "Soil moisture: 60 %" and "status: normal". v10 does not follow Gage's status line;
+  the stricter check now reports it. Gage's fact check caveated the claim.
+- Open: v10 misreads soil numbers; options are answering Q10-type questions from Gage's own
+  status line (no model), or more fine-tuning data with sensor chunks.
+
 ### Test data written into the real database (found and removed, 18 October)
 - tests/test_flybrain_real.py redirected DATABASE_URL at its own import; in a full
   `pytest tests` run another module had already imported the backend, so two FlyBrain

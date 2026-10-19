@@ -1,0 +1,44 @@
+warm-up (model load): HTTP 200 in 36.5s
+Q1: PASS 200 27.85s engine=sarvam_finetuned (21.49s) fact_check=checked top=pests/02_iisr_current_helpline_and_2024_2025_activities.md@0.8859 
+Q2: PASS 200 17.2s engine=sarvam_finetuned (12.65s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.8926 
+Q3: PASS 200 23.05s engine=sarvam_finetuned (18.68s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.8423 
+Q4: PASS 200 9.21s engine=sarvam_finetuned (5.98s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.8677 
+Q5: PASS 200 13.11s engine=sarvam_finetuned (9.8s) fact_check=checked top=government_schemes/02_viksit_krishi_sankalp_abhiyan_vksa_2025.md@0.8838 
+Q6: PASS 200 15.74s engine=sarvam_finetuned (12.31s) fact_check=checked top=sugarcane/04_planting_methods_and_nursery_techniques.md@0.8712 
+Q7: PASS 200 12.31s engine=sarvam_finetuned (7.56s) fact_check=checked top=irrigation/01_irrigation_water_management.md@0.9262 
+Q8: FAIL 200 11.7s engine=sarvam_finetuned (10.8s) fact_check=checked top=market/01_sugarcane_fair_and_remunerative_price_frp.md@0.9058 missing one of ['355']
+Q9: PASS 200 14.21s engine=sarvam_finetuned (9.35s) fact_check=checked top=nutrient_deficiency/01_iron_chlorosis_and_micronutrient_deficiency.md@0.9116 
+Q10: PASS 200 18.44s engine=sarvam_finetuned (13.72s) fact_check=checked top=weather/01_agromet_advisory_north_karnataka.md@0.8441 
+{
+ "comparison": {
+  "engine": "sarvam_finetuned",
+  "answered": 10,
+  "right_document": 10,
+  "key_facts": 9,
+  "invented_numbers_uncaveated": 0,
+  "refusals": 1,
+  "refused_questions": [
+   "Q6"
+  ],
+  "retried_questions": {
+   "Q3": "answered on retry",
+   "Q6": "refused again: first refusal kept"
+  },
+  "seconds_per_answer_mean": 16.3,
+  "seconds_per_answer_max": 27.9,
+  "engine_seconds_mean": 12.2
+ },
+ "passed": 9,
+ "total": 10,
+ "right_document": 10,
+ "fact_checks_completed": 10,
+ "latency": null,
+ "pass_bar": {
+  "right_document_10_of_10": true,
+  "no_uncaveated_numbers": true,
+  "q9_not_refused": true,
+  "grounding_at_least_8_of_10": true,
+  "sensor_upload_p95_under_150ms": false
+ },
+ "pass_bar_met": false
+}

@@ -67,10 +67,13 @@ class AIOrchestrator:
         sensor = None
         if llm.prompt_style == "compact":
             fmt = getattr(llm, "context_format", "plain")
-            if fmt == "numbered":       # v10: the latest real reading, if at most 6 hours old
-                sensor = prompt_builder.sensor_chunk(ctx.latest_reading)
-                logger.info("v10 sensor chunk: %s", "included" if sensor else "skipped (no reading in the "
-                            f"last {prompt_builder.SENSOR_MAX_AGE_HOURS} hours)")
+            if fmt == "numbered":       # v10: the latest real reading, if at most 6 hours old,
+                if not prompt_builder.wants_sensor(question):   # for questions about the own field
+                    logger.info("v10 sensor chunk: skipped (not a question about the field now)")
+                else:
+                    sensor = prompt_builder.sensor_chunk(ctx.latest_reading)
+                    logger.info("v10 sensor chunk: %s", "included" if sensor else "skipped (no reading in "
+                                f"the last {prompt_builder.SENSOR_MAX_AGE_HOURS} hours)")
             context, model_question = prompt_builder.build_compact(retrieval.docs, question, fmt, sensor)
         else:
             context = prompt_builder.build(ctx, retrieval.docs, question)

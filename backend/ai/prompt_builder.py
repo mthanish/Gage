@@ -284,13 +284,56 @@ def sensor_chunk(reading, now: datetime | None = None) -> str | None:
         return "no value in this reading" if v is None else f"{v:g}{unit}"
     soil = ("not reporting (the probe reads 0 %, likely disconnected)" if reading.soil_moisture == 0
             else val(reading.soil_moisture, " %"))
-    return "\n".join([
-        f"Reading time: {(taken + _IST):%Y-%m-%d %H:%M} IST ({ago})",
-        f"Soil moisture: {soil}",
-        "Soil temperature: not measured by this sensor node",
-        f"Air temperature: {val(reading.temperature, ' C')}",
-        f"Humidity: {val(reading.humidity, ' %')}",
-    ])
+    status = status_lines(reading)
+    return "\n".join(
+        [f"Reading time: {(taken + _IST):%Y-%m-%d %H:%M} IST ({ago})", f"Soil moisture: {soil}"]
+        + status.get("soil", [])
+        + ["Soil temperature: not measured by this sensor node",
+           f"Air temperature: {val(reading.temperature, ' C')}"]
+        + status.get("temperature", [])
+        + [f"Humidity: {val(reading.humidity, ' %')}"]
+        + status.get("humidity", []))
+
+
+def status_lines(reading) -> dict[str, list[str]]:
+    """One plain status line per measured value, computed by Gage from the same
+    thresholds its alerts use (config: soil_moisture_min, temperature_max, humidity_max),
+    never by the model. Missing values (and soil 0, a disconnected probe) get none."""
+    from backend.config import get_settings
+
+    s = get_settings()
+    out: dict[str, list[str]] = {}
+    if reading.soil_moisture not in (None, 0):
+        word = "dry" if reading.soil_moisture < s.soil_moisture_min else "normal"
+        out["soil"] = [f"Soil moisture status: {word}. Gage's own rule marks soil below "
+                       f"{s.soil_moisture_min:g} % as dry."]
+    if reading.temperature is not None:
+        word = "heat stress" if reading.temperature > s.temperature_max else "normal"
+        out["temperature"] = [f"Air temperature status: {word}. Gage's own rule marks air above "
+                              f"{s.temperature_max:g} C as heat stress."]
+    if reading.humidity is not None:
+        word = "too humid" if reading.humidity > s.humidity_max else "normal"
+        out["humidity"] = [f"Humidity status: {word}. Gage's own rule marks humidity above "
+                           f"{s.humidity_max:g} % as too humid (disease risk)."]
+    return out
+
+
+# Questions about the farmer's own field or current conditions get the sensor chunk:
+# question_type() == "farm" (my / now / today / nanna / iga / ...), or one of these.
+# Whole words; "-beka?" (should I?) asks about now, "-beku" (one must) is general advice.
+_SENSOR_WORDS = ("soil", "moisture", "field", "fields", "mannu", "gadde", "hola", "tevamsha",
+                 "tevaamsha", "onagide", "onagidya", "onagidiya", "ಮಣ್ಣು", "ಮಣ್ಣಿನ", "ತೇವಾಂಶ",
+                 "ಗದ್ದೆ", "ಹೊಲ", "ಒಣಗಿದೆ", "ಒಣಗಿದ್ಯಾ")
+_SENSOR_PHRASES = ("should i irrigate", "should i water", "do i need to irrigate", "do i need to water",
+                   "irrigation madbeka", "irrigation maadbeka", "neeru haakbeka", "neeru hakbeka",
+                   "neeru bidbeka", "neeru kodbeka", "ನೀರು ಹಾಕಬೇಕಾ", "ನೀರು ಹಾಕ್ಬೇಕಾ", "ನೀರು ಬಿಡಬೇಕಾ")
+
+
+def wants_sensor(question: str) -> bool:
+    """Is the question about the farmer's own field or current conditions?"""
+    q = question.lower()
+    return (question_type(question) == "farm" or bool(set(_WORD.findall(q)) & set(_SENSOR_WORDS))
+            or any(p in q for p in _SENSOR_PHRASES))
 
 
 def build_compact(docs: list[KnowledgeDoc], question: str, fmt: str = "plain",
