@@ -2,8 +2,8 @@
 
     python scripts/retrieval_regression.py test_runs/retrieval_regression.json
 
-The ten acceptance questions, the three 2026-10-19 crop-status false refusals, an
-insurance question and "Naanu irrigation madbeka?", retrieved three ways:
+The acceptance questions (Q11 is "Naanu irrigation madbeka?"), the three 2026-10-19
+crop-status false refusals and an insurance question, retrieved three ways:
   pre      the Groq rewrite prompt and Sarvam path as before ff15728 (no sugarcane anchor)
   ff15728  ff15728's longer Groq rewrite prompt + the anchor (broke the irrigation question)
   fixed    the current code (pre's Groq prompt + the anchor on the Sarvam translation)
@@ -43,9 +43,8 @@ EXTRA = [
     ("N2", "Yavudadru disease ide na?", ["diseases/"]),
     ("N3", "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?", ["diseases/", "pests/", "nutrient_deficiency/"]),
     ("I1", "Bele vime yojane yavudu ide? PMFBY bagge heli", ["insurance/"]),
-    ("R1", "Naanu irrigation madbeka?", ["irrigation/"]),
-]
-# Sarvam's translation of R1, recorded in test_runs/irrigation_madbeka_debug.json
+]   # "Naanu irrigation madbeka?" is acceptance Q11 (was R1 here)
+# Sarvam's translation of Q11, recorded in test_runs/irrigation_madbeka_debug.json
 EXTRA_TRANSLATIONS = {"Naanu irrigation madbeka?": "Should I do irrigation?"}
 
 

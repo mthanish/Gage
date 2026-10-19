@@ -145,7 +145,9 @@ hardware. Each says what was seen and where the evidence is.
   regressions, Q2 now gets three iron-chlorosis chunks instead of two).
 - v10 is sensitive to which three chunks it gets: Q3 refused with this same sentence
   on 2026-10-18 (v10_acceptance_oct18a/b) with four irrigation chunks scoring 0.90+.
-  "Naanu irrigation madbeka?" is not in the acceptance set; worth adding.
+  "Naanu irrigation madbeka?" is now acceptance Q11: irrigation document, must give
+  the 7-8 cm depth, must not refuse (bar item q11_7_8_cm_not_refused). Not yet run
+  against the live server.
 - Open: with no fresh sensor reading and no photo, v10 answers "how is my crop" by
   inventing a diagnosis ("the photo shows chlorosis", "this is red rot"). The fact
   check flags it and the farmer sees the soft note, but the answer is still wrong.

@@ -3,7 +3,7 @@
     python scripts/acceptance.py --base http://127.0.0.1:8000 \
         --phone 9999999999 --password demo1234 --out test_runs/acceptance.json [--node-key KEY]
 
-Asks the ten questions below through POST /chat, SPACING seconds apart, and
+Asks the eleven questions below through POST /chat, SPACING seconds apart, and
 records for each: the retrieved documents and scores, the answer, its caveats,
 the fact-check status and the time. Each question is judged against its notes.
 `--burst N` then sends N questions at once and reports what happened.
@@ -57,6 +57,12 @@ QUESTIONS = [
      "note": "Answered, not refused."},
     {"id": "Q10", "q": "Is my soil too dry right now?", "doc": [], "farm": True, "uses_reading": True,
      "note": "Uses the farm readings; says what is missing if data is thin."},
+    # Broke in ff15728 (a longer Groq rewrite dropped the 7-8 cm Key Facts chunk and v10
+    # refused); fixed in af5ea53. test_runs/irrigation_madbeka_debug.json
+    {"id": "Q11", "q": "Naanu irrigation madbeka?",
+     "doc": ["irrigation/01_irrigation_water_management.md"],
+     "must": [["7", "೭"], ["8", "೮"], ["cm", "ಸೆಂ", "centimet"]], "no_refusal": True,
+     "note": "Must answer with the 7-8 cm irrigation depth; must not refuse."},
 ]
 
 # Refusal detection is shared with the live v10 retry: backend/ai/refusal.py.
@@ -310,11 +316,14 @@ def main() -> int:
                  for r in results)
     numbers_ok = all(not any("not named in a caveat" in x for x in r["reasons"]) for r in results)
     q9 = next((r for r in results if r["id"] == "Q9"), None)
+    q11 = next((r for r in results if r["id"] == "Q11"), None)
+    n = len(QUESTIONS)
     bar = {
-        "right_document_10_of_10": doc_ok == len(results) == 10,
+        f"right_document_{n}_of_{n}": doc_ok == len(results) == n,
         "no_uncaveated_numbers": numbers_ok,
         "q9_not_refused": bool(q9 and q9["status"] == 200 and not any("refused" in x for x in q9["reasons"])),
-        "grounding_at_least_8_of_10": checked >= 8,
+        "q11_7_8_cm_not_refused": bool(q11 and q11["pass"]),
+        f"grounding_at_least_{-(-8 * n // 10)}_of_{n}": checked >= -(-8 * n // 10),   # 80 %, rounded up
         "sensor_upload_p95_under_150ms": bool(latency and latency["p95_ms"] < 150),
     }
     ok_rows = [r for r in results if r["status"] == 200]
