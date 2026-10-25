@@ -58,7 +58,9 @@ def test_chat_response_has_the_note_field():
 @pytest.mark.parametrize("english, anchored", [
     # Sarvam's literal translations of the 2026-10-19 false refusals
     ("How is my crop?", "How is my sugarcane crop? health, disease and pest symptoms"),
-    ("Do I have any disease?", "Do I have any disease in my sugarcane crop?"),
+    ("Do I have any disease?",
+     "Do I have any disease in my sugarcane crop? disease symptoms and identification"),
+    ("Any pests?", "Any pests in my sugarcane crop? pest symptoms and identification"),
     ("Are there pests in my field?", "Are there pests in my sugarcane field?"),
     ("How are my plants?", "How are my sugarcane plants? health, disease and pest symptoms"),
     # already about sugarcane, or not about the crop: unchanged

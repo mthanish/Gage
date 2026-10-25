@@ -224,15 +224,19 @@ def anchor_sugarcane(text: str) -> str:
     the score floor (2026-10-19 false refusals). Only queries that name neither
     sugarcane nor cane change:
       - "crop" / "field" / "plant" -> "sugarcane crop" ...; disease / pest with none of
-        those -> "... in my sugarcane crop"
+        those -> "... in my sugarcane crop? disease (pest) symptoms and identification"
       - "how is my crop" also asks for "health, disease and pest symptoms"."""
     if not text or _CANE.search(text):
         return text
     out = text
     if _CROP.search(out):
         out = _CROP.sub(r"sugarcane \1", out, count=1)
-    elif _HEALTH_WORDS.search(out):
-        out = out.rstrip(" ?.!") + " in my sugarcane crop?"
+    elif m := _HEALTH_WORDS.search(out):
+        # "... symptoms and identification" keeps the disease document's Important
+        # Recommendations chunk in v10's three; without it v10 refused "Yavudadru disease
+        # ide na?" (test_runs/disease_ide_na_debug.json).
+        kind = "pest" if m.group(0).lower().startswith("pest") else "disease"
+        out = out.rstrip(" ?.!") + f" in my sugarcane crop? {kind} symptoms and identification"
     if _HOW_IS_CROP.search(out):
         out = out.rstrip() + " health, disease and pest symptoms"
     return out

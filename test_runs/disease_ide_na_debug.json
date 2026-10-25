@@ -1,0 +1,114 @@
+{
+ "question": "Yavudadru disease ide na?",
+ "wants_sensor": false,
+ "runs": {
+  "now": {
+   "retrieval_queries": [
+    "Yavudadru disease ide na?",
+    "Do I have any disease in my sugarcane crop?",
+    "Sugarcane disease identification query for farmer"
+   ],
+   "chunks": [
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Summary",
+     "score": 0.9049,
+     "via": "sarvam"
+    },
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Main Information",
+     "score": 0.9022,
+     "via": "sarvam"
+    },
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Main Information",
+     "score": 0.9011,
+     "via": "sarvam"
+    },
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Important Recommendations",
+     "score": 0.8983,
+     "via": "sarvam"
+    }
+   ],
+   "v10_prompts": [
+    "### System\nYou are Gage, an AI assistant that provides accurate, practical agricultural advice in Kannada-English. Answer only from the context. Use only numbers that appear in the context. If the context does not contain the answer, say so.\n\n### Context\n[1] Sugarcane Disease Management — Summary\nSugarcane in India is affected by several economically damaging diseases — red rot, smut, wilt, grassy shoot disease, ratoon stunting disease, yellow leaf disease, pokkah boeng, and rust. IISR documents the causal organism and specific management approach for each, with an overarching emphasis on resistant varieties, sett/seed health, and hot-water/heat treatment as the primary defence.\n\n[2] Sugarcane Disease Management — Main Information\n- **Red Rot** (fungus: *Colletotrichum falcatum*): the most serious sugarcane disease in India. The most effective control is planting resistant varieties, combined with healthy cultural practices and crop rotation.\n- **Smut** (fungus: *Sporisorium scitamineum*): managed through resistant varieties, seed selection and roguing of infected clumps, hot water treatment (52°C for 2 hours), and/or sett dipping in 0.2% Bavistin (carbendazim) for half an hour before planting.\n- **Wilt** (fungus: *Fusarium sacchari*): seed material should be dipped in 0.2% Bavistin before planting; crop rotation with coriander or mustard as a companion crop is recommended; soil treatment with Borax at 15 kg/ha is beneficial; Trichoderma culture (10 kg/ha, CFU 10⁷ per g) is beneficial; roguing of infected clumps should be practiced.\n\n[3] Sugarcane Disease Management — Main Information\n- **Grassy Shoot Disease** (caused by a Phytoplasma): avoid selecting setts from diseased areas; rogue infected clumps; hot water treatment at 52°C for 2 hours is effective; the aphid vector should be controlled by insecticide spraying to prevent secondary infection.\n- **Ratoon Stunting Disease** (bacterium: *Leifsonia xyli* subsp. *xyli*): planting healthy, disease-free seed cane is the key control measure. Planting material can be produced via meristem tip tissue culture, or via hot-water treatment: immersion of cuttings in running water at ambient temperature for 24–48 hours, followed by immersion in water at 50°C for 2–3 hours, to eliminate the bacterium before establishing seed nurseries.\n\n### Farmer\nYavudadru disease ide na?\n\n### Assistant\n"
+   ],
+   "raw_outputs": [
+    "Illa idre heli -- sigida maahiti nalli yenu idilla. Tappu information kododu risk. correct source nodi athva scientist ge kelidre."
+   ],
+   "refused_first": false,
+   "retry": null,
+   "final_raw_answer": "Illa idre heli -- sigida maahiti nalli yenu idilla. Tappu information kododu risk. correct source nodi athva scientist ge kelidre.",
+   "farmer_answer": "Illa idre heli -- sigida maahiti nalli yenu idilla. Tappu information kododu risk. correct source nodi athva scientist ge kelidre.",
+   "fact_check_note": "",
+   "groq_calls": [
+    [
+     "rewrite",
+     "ok"
+    ],
+    [
+     "fact_check",
+     "ok"
+    ]
+   ]
+  },
+  "ff15728": {
+   "retrieval_queries": [
+    "Yavudadru disease ide na?",
+    "Do I have any disease in my sugarcane crop?",
+    "sugarcane disease symptoms identification query for my crop"
+   ],
+   "chunks": [
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Important Recommendations",
+     "score": 0.9061,
+     "via": "groq"
+    },
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Summary",
+     "score": 0.9049,
+     "via": "sarvam"
+    },
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Main Information",
+     "score": 0.9022,
+     "via": "sarvam"
+    },
+    {
+     "source": "diseases/01_disease_management.md",
+     "section": "Sugarcane Disease Management — Main Information",
+     "score": 0.9011,
+     "via": "sarvam"
+    }
+   ],
+   "v10_prompts": [
+    "### System\nYou are Gage, an AI assistant that provides accurate, practical agricultural advice in Kannada-English. Answer only from the context. Use only numbers that appear in the context. If the context does not contain the answer, say so.\n\n### Context\n[1] Sugarcane Disease Management — Important Recommendations\n- Because most of these diseases (red rot, smut, wilt, grassy shoot, ratoon stunting, yellow leaf) are seed/sett-transmitted, the single highest-leverage preventive action for farmers is sourcing certified disease-free planting material (ideally tissue-culture or nursery-derived, per the Planting Methods document) rather than relying on curative treatment after symptoms appear.\n- Hot water treatment at 50–52°C for 2–3 hours is a recurring, low-cost control measure across multiple diseases (smut, grassy shoot, ratoon stunting) and should be a standard nursery practice before establishing new seed material.\n- For fungal foliar diseases (pokkah boeng, rust), timely fungicide spraying at first symptom appearance, repeated at 15-day intervals, is more effective than a single late-stage application.\n\n[2] Sugarcane Disease Management — Summary\nSugarcane in India is affected by several economically damaging diseases — red rot, smut, wilt, grassy shoot disease, ratoon stunting disease, yellow leaf disease, pokkah boeng, and rust. IISR documents the causal organism and specific management approach for each, with an overarching emphasis on resistant varieties, sett/seed health, and hot-water/heat treatment as the primary defence.\n\n[3] Sugarcane Disease Management — Main Information\n- **Red Rot** (fungus: *Colletotrichum falcatum*): the most serious sugarcane disease in India. The most effective control is planting resistant varieties, combined with healthy cultural practices and crop rotation.\n- **Smut** (fungus: *Sporisorium scitamineum*): managed through resistant varieties, seed selection and roguing of infected clumps, hot water treatment (52°C for 2 hours), and/or sett dipping in 0.2% Bavistin (carbendazim) for half an hour before planting.\n- **Wilt** (fungus: *Fusarium sacchari*): seed material should be dipped in 0.2% Bavistin before planting; crop rotation with coriander or mustard as a companion crop is recommended; soil treatment with Borax at 15 kg/ha is beneficial; Trichoderma culture (10 kg/ha, CFU 10⁷ per g) is beneficial; roguing of infected clumps should be practiced.\n\n### Farmer\nYavudadru disease ide na?\n\n### Assistant\n"
+   ],
+   "raw_outputs": [
+    "Illandu documented disease yenu -- Red Rot, Smut, Wilt, Grassy Shoot, Ratoon Stunting, Yellow Leaf Disease, Pokkah Boeng, mattu Rust. Resistant variety, healthy cultural practices jothe crop rotation best control."
+   ],
+   "refused_first": false,
+   "retry": null,
+   "final_raw_answer": "Illandu documented disease yenu -- Red Rot, Smut, Wilt, Grassy Shoot, Ratoon Stunting, Yellow Leaf Disease, Pokkah Boeng, mattu Rust. Resistant variety, healthy cultural practices jothe crop rotation best control.",
+   "farmer_answer": "Illandu documented disease yenu -- Red Rot, Smut, Wilt, Grassy Shoot, Ratoon Stunting, Yellow Leaf Disease, Pokkah Boeng, mattu Rust. Resistant variety, healthy cultural practices jothe crop rotation best control.",
+   "fact_check_note": "Some details in this answer could not be confirmed in Gage's sources. Check with your local KVK or agriculture officer before acting.",
+   "groq_calls": [
+    [
+     "rewrite",
+     "ok"
+    ],
+    [
+     "fact_check",
+     "ok"
+    ]
+   ]
+  }
+ }
+}

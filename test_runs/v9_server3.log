@@ -1,0 +1,94 @@
+INFO:     Started server process [30516]
+INFO:     Waiting for application startup.
+W1014 22:19:56.609000 30516 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+2026-10-14 22:19:58,084 sentence_transformers.SentenceTransformer INFO Load pretrained SentenceTransformer: ./models/embeddings/multilingual-e5-small
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|#6        | 1/6 [00:04<00:21,  4.24s/it]Batches:  33%|###3      | 2/6 [00:07<00:14,  3.58s/it]Batches:  50%|#####     | 3/6 [00:09<00:08,  2.92s/it]Batches:  67%|######6   | 4/6 [00:11<00:04,  2.44s/it]Batches:  83%|########3 | 5/6 [00:12<00:02,  2.04s/it]Batches: 100%|##########| 6/6 [00:12<00:00,  1.43s/it]Batches: 100%|##########| 6/6 [00:12<00:00,  2.13s/it]
+2026-10-14 22:20:12,487 gage.knowledge INFO knowledge index built: 167 chunks from 25 documents (./models/embeddings/multilingual-e5-small)
+2026-10-14 22:20:12,609 gage.offline INFO offline watcher started: every 60s, offline after 180s silence
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49315 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49318 - "POST /auth/login HTTP/1.1" 200 OK
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+2026-10-14 22:20:26,571 gage.ai ERROR fine-tuned engine could not be loaded
+Traceback (most recent call last):
+  File "D:\Zaids Work\Gage\backend\ai\service.py", line 38, in _create
+    return SarvamFinetunedLLMProvider()
+  File "D:\Zaids Work\Gage\backend\ai\providers\sarvam_llm.py", line 114, in __init__
+    base = AutoModelForCausalLM.from_pretrained(
+        base_path, dtype=dtype, quantization_config=qconfig, device_map={"": 0},
+        low_cpu_mem_usage=True,
+    )
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<12 lines>...
+        weights_only=weights_only,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 831, in load_shard_file
+    state_dict = load_state_dict(
+        shard_file, is_quantized=is_quantized, map_location=map_location, weights_only=weights_only
+    )
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 484, in load_state_dict
+    with safe_open(checkpoint_file, framework="pt") as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: The paging file is too small for this operation to complete. (os error 1455)
+INFO:     127.0.0.1:49320 - "POST /chat HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:49322 - "POST /auth/login HTTP/1.1" 200 OK
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+2026-10-14 22:20:33,665 gage.ai ERROR fine-tuned engine could not be loaded
+Traceback (most recent call last):
+  File "D:\Zaids Work\Gage\backend\ai\service.py", line 38, in _create
+    return SarvamFinetunedLLMProvider()
+  File "D:\Zaids Work\Gage\backend\ai\providers\sarvam_llm.py", line 114, in __init__
+    base = AutoModelForCausalLM.from_pretrained(
+        base_path, dtype=dtype, quantization_config=qconfig, device_map={"": 0},
+        low_cpu_mem_usage=True,
+    )
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<12 lines>...
+        weights_only=weights_only,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 831, in load_shard_file
+    state_dict = load_state_dict(
+        shard_file, is_quantized=is_quantized, map_location=map_location, weights_only=weights_only
+    )
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 484, in load_state_dict
+    with safe_open(checkpoint_file, framework="pt") as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: The paging file is too small for this operation to complete. (os error 1455)
+INFO:     127.0.0.1:49324 - "POST /chat HTTP/1.1" 503 Service Unavailable

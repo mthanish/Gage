@@ -1,0 +1,40 @@
+A: patched
+B: loading base model...
+W1014 22:39:16.677000 28924 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "<stdin>", line 55, in <module>
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<12 lines>...
+        weights_only=weights_only,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 843, in load_shard_file
+    disk_offload_index = _load_state_dict_into_meta_model(
+        model,
+    ...<8 lines>...
+        device_mesh=device_mesh,
+    )
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 698, in _load_state_dict_into_meta_model
+    file_pointer = safe_open(shard_file, framework="pt", device=tensor_device) if is_meta_state_dict else None
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _NomapReader.__init__() got an unexpected keyword argument 'device'

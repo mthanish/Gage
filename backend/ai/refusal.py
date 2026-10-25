@@ -20,7 +20,7 @@ REFUSAL_PATTERNS = [re.compile(p) for p in (
     r"(?:kvk|ಕೆವಿಕೆ) ಗೆ ಕೇಳ",
     # Romanised Kanglish ("sigida maahiti nalli idakke uttara illa", "KVK ge kelidre sari")
     r"uttara illa", r"uttara gottilla", r"maahiti\w*(?: \w+){0,5} (?:uttara|detail|vivara|maahiti) illa",
-    r"\bmaahiti illa",
+    r"\bmaahiti illa", r"maahiti\w*(?: \w+){0,2} (?:yenu |enu )?idilla",   # "sigida maahiti nalli yenu idilla"
     r"\bkvk ge keli", r"krishi adhikari\w*(?: \w+){0,2} (?:keli|kelidre|confirm maadi)",
 )]
 

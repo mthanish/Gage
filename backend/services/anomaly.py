@@ -199,6 +199,7 @@ def _graph():
 def _is_normal(r: SensorReading) -> bool:
     s = get_settings()
     return (r.humidity <= s.humidity_max and r.soil_moisture >= s.soil_moisture_min
+            and r.soil_moisture <= s.soil_moisture_max
             and r.temperature <= s.temperature_max)
 
 

@@ -1,0 +1,4 @@
+A: loading index
+B: 255 weight tensors across shards
+C: 2 shard files
+  loading model-00001-of-00002.safetensors...

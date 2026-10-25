@@ -3,6 +3,7 @@
 Rules (thresholds in config):
 - humidity_high   : humidity > humidity_max
 - soil_low        : soil_moisture < soil_moisture_min
+- soil_high       : soil_moisture > soil_moisture_max
 - temp_high       : temperature > temperature_max
 - low_battery     : battery < low_battery_percent
 - node_offline    : last_seen older than offline_seconds
@@ -78,6 +79,8 @@ def _recovered_types(humidity: float | None, soil: float | None, temp: float | N
         out["humidity_high"] = f"humidity {humidity:g}%"
     if soil is not None and soil >= s.soil_moisture_min + s.soil_moisture_clear_margin:
         out["soil_low"] = f"soil moisture {soil:g}%"
+    if soil is not None and soil <= s.soil_moisture_max - s.soil_high_clear_margin:
+        out["soil_high"] = f"soil moisture {soil:g}%"
     if temp is not None and temp <= s.temperature_max - s.temperature_clear_margin:
         out["temp_high"] = f"temperature {temp:g}C"
     if battery is not None and battery >= s.low_battery_percent + s.battery_clear_margin:
@@ -118,6 +121,10 @@ def evaluate_reading(db: Session, reading: SensorReading) -> list[Alert]:
     if reading.soil_moisture is not None and reading.soil_moisture < s.soil_moisture_min:
         add(_raise(db, reading.farm_id, reading.node_id, "soil_low", "warning",
                    f"Low soil moisture {reading.soil_moisture:.0f}% (water stress)",
+                   reading.soil_moisture))
+    if reading.soil_moisture is not None and reading.soil_moisture > s.soil_moisture_max:
+        add(_raise(db, reading.farm_id, reading.node_id, "soil_high", "warning",
+                   f"High soil moisture {reading.soil_moisture:.0f}% (waterlogging risk)",
                    reading.soil_moisture))
     if reading.temperature is not None and reading.temperature > s.temperature_max:
         add(_raise(db, reading.farm_id, reading.node_id, "temp_high", "warning",

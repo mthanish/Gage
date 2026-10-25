@@ -323,7 +323,11 @@ def status_lines(reading) -> dict[str, list[str]]:
 # Whole words; "-beka?" (should I?) asks about now, "-beku" (one must) is general advice.
 _SENSOR_WORDS = ("soil", "moisture", "field", "fields", "mannu", "gadde", "hola", "tevamsha",
                  "tevaamsha", "onagide", "onagidya", "onagidiya", "ಮಣ್ಣು", "ಮಣ್ಣಿನ", "ತೇವಾಂಶ",
-                 "ಗದ್ದೆ", "ಹೊಲ", "ಒಣಗಿದೆ", "ಒಣಗಿದ್ಯಾ")
+                 "ಗದ್ದೆ", "ಹೊಲ", "ಒಣಗಿದೆ", "ಒಣಗಿದ್ಯಾ",
+                 # what the node measures in the air: "temperature yeshtu ide?" refused without
+                 # the reading (2026-10-24); with it v10 quotes the measured value
+                 "temperature", "temp", "humidity", "thapamana", "taapamaana", "ushnamsha",
+                 "ತಾಪಮಾನ", "ಉಷ್ಣಾಂಶ", "ಆರ್ದ್ರತೆ")
 _SENSOR_PHRASES = ("should i irrigate", "should i water", "do i need to irrigate", "do i need to water",
                    "irrigation madbeka", "irrigation maadbeka", "neeru haakbeka", "neeru hakbeka",
                    "neeru bidbeka", "neeru kodbeka", "ನೀರು ಹಾಕಬೇಕಾ", "ನೀರು ಹಾಕ್ಬೇಕಾ", "ನೀರು ಬಿಡಬೇಕಾ")

@@ -137,35 +137,25 @@ const jpost = (path, body) => api(path, { method: "POST", headers: { "Content-Ty
 
 // ---------- health helpers (client-side, mirrors backend thresholds) ----------
 const TH = { soilMin: 20, humMax: 85, tempMax: 40 };
-// FlyBrain sensor-pattern check: which graph, the latest score, or why nothing is scored.
+// FlyBrain, in plain words: is the field's pattern normal, are alerts on, when it last checked.
+// The technical details (graph, mapping, scores, thresholds) stay in GET /farm/{id}/anomaly.
 function flyBrainCard(fb) {
   if (!fb || !fb.enabled) return "";
   const L = fb.latest, d = fb.data;
-  let line;
-  const infoOnly = fb.alerts && !fb.alerts.enabled;
-  if (L) line = `${L.is_anomalous ? (infoOnly ? "Above threshold (information only)" : "Unusual pattern") : "Normal pattern"} · score ${(+L.score).toFixed(2)} (threshold ${(+L.threshold).toFixed(2)}) · ${ago(L.at)}`;
-  else if (d && !d.fitted) line = `Not scoring: ${d.reason}`;
-  else line = "No reading scored yet";
-  const rows = d ? ` · ${d.clean} of ${d.history} readings usable (${d.excluded} left out as sensor faults)` : "";
-  const facts = [
-    ["Graph", fb.graph_description || fb.configured_graph || "—"],
-    ["Mapping", fb.mapping_description ? `${fb.mapping} · ${fb.mapping_description}` : (fb.mapping || "—")],
-    ["Baseline", fb.baseline_source_description || "not fitted yet"],
-    ["Threshold", fb.baseline ? (+fb.baseline.threshold).toFixed(3) : (L ? (+L.threshold).toFixed(3) : "—")],
-    ["Last score", L ? `${(+L.score).toFixed(3)} · ${ago(L.at)}` : "—"],
-    ["Alerts", fb.alerts ? fb.alerts.reason : "—"],
-  ].map(([k, v]) => `<div><span class="muted">${esc(k)}:</span> ${esc(String(v))}</div>`).join("");
-  // Alerts off: say so first, and how far the farm is from its own baseline.
-  const need = fb.own_baseline_needs, onRef = (fb.baseline_source || "").startsWith("reference");
-  const progress = onRef && need && d ? ` Progress to this farm's own baseline: ${d.normal ?? 0} of ${need.clean_readings} clean readings, ${(+(d.normal_days ?? 0)).toFixed(1)} of ${need.days} days.` : "";
-  const banner = infoOnly
-    ? `<div class="alert" style="margin:6px 0 0"><span class="ic">${icon("warning")}</span><div style="flex:1"><div class="sev">Information only — no alerts</div><div class="msg">${esc(fb.alerts.reason)}.${esc(progress)}</div></div></div>`
-    : "";
+  const alertsOn = !!(fb.alerts && fb.alerts.enabled);
+  let status;
+  if (!L) status = "Waiting for sensor readings to check.";
+  else if (!L.is_anomalous) status = "Normal. Your field readings look as expected.";
+  else if (alertsOn) status = "Unusual. Your field readings don't match their normal pattern.";
+  else status = "Unusual for this region. No alert yet, because Gage is still learning your field.";
+  const need = fb.own_baseline_needs;
+  const learned = d && need ? ` (${Math.min(d.normal ?? 0, need.clean_readings)} of ${need.clean_readings} readings)` : "";
+  const alerts = alertsOn ? "Alerts: on" : `Alerts: off while Gage learns your field${learned}`;
   return `<div class="section-title">Sensor pattern check</div>
-    <div class="card flat"><div class="calc-title">FlyBrain</div>${banner}
-      <p style="margin:6px 0 0">${esc(line)}</p>
-      <div style="margin:6px 0 0;font-size:13px;display:grid;gap:2px">${facts}</div>
-      <p class="muted" style="margin:4px 0 0;font-size:13px">A statistical flag, not a diagnosis${esc(rows)}</p></div>`;
+    <div class="card flat"><div class="calc-title">FlyBrain</div>
+      <p style="margin:6px 0 0;font-size:16px">${esc(status)}</p>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(alerts)}${L ? ` · Last checked ${esc(ago(L.at))}` : ""}</p>
+      <p class="muted" style="margin:4px 0 0;font-size:13px">FlyBrain watches for unusual patterns in your sensor readings. It is a warning sign, not a diagnosis.</p></div>`;
 }
 
 // Stuck-sensor rule: shown on its own, never mixed into the FlyBrain score.

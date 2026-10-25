@@ -1,0 +1,9 @@
+A: patched
+B: loading...
+W1014 22:39:47.639000 13908 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:13<00:13, 13.05s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:13<00:00,  5.80s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:13<00:00,  6.89s/it]
+C: 16.4s GPU=1.61GiB
+D: v9 adapter OK
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+ANSWER (10.7s/39tok): Crop type yeshtu: sugarcane, adu 10–12 tingalu long growing season plant, sucrose-rich yield maadutte.
+DONE

@@ -1,0 +1,36 @@
+A: patched safe_open
+B: loading...
+W1014 22:37:13.510000 17972 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "<stdin>", line 54, in <module>
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<12 lines>...
+        weights_only=weights_only,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 831, in load_shard_file
+    state_dict = load_state_dict(
+        shard_file, is_quantized=is_quantized, map_location=map_location, weights_only=weights_only
+    )
+  File "C:\Users\MOHAMMED ZAID\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\transformers\modeling_utils.py", line 485, in load_state_dict
+    metadata = f.metadata()
+               ^^^^^^^^^^
+AttributeError: '_NomapReader' object has no attribute 'metadata'

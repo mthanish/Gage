@@ -1,0 +1,18 @@
+INFO:     Started server process [24844]
+INFO:     Waiting for application startup.
+W1014 22:09:41.309000 24844 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+2026-10-14 22:09:44,052 sentence_transformers.SentenceTransformer INFO Load pretrained SentenceTransformer: ./models/embeddings/multilingual-e5-small
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|#6        | 1/6 [00:03<00:18,  3.62s/it]Batches:  33%|###3      | 2/6 [00:06<00:12,  3.10s/it]Batches:  50%|#####     | 3/6 [00:08<00:08,  2.68s/it]Batches:  67%|######6   | 4/6 [00:10<00:04,  2.29s/it]Batches:  83%|########3 | 5/6 [00:11<00:01,  1.96s/it]Batches: 100%|##########| 6/6 [00:11<00:00,  1.37s/it]Batches: 100%|##########| 6/6 [00:11<00:00,  1.97s/it]
+2026-10-14 22:09:57,396 gage.knowledge INFO knowledge index built: 167 chunks from 25 documents (./models/embeddings/multilingual-e5-small)
+2026-10-14 22:09:57,438 gage.offline INFO offline watcher started: every 60s, offline after 180s silence
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-14 22:09:57,459 gage.alerts INFO node demo-node-1 offline: no contact for 693514s
+2026-10-14 22:09:57,460 gage.alerts INFO alert raised: node_offline node=demo-node-1 value=None
+2026-10-14 22:09:57,496 gage.realtime INFO dashboard updated: broadcast 'node_health' -> 0 client(s)
+2026-10-14 22:09:57,497 gage.realtime INFO dashboard updated: broadcast 'alert' -> 0 client(s)
+INFO:     127.0.0.1:64237 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64240 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64242 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64246 - "POST /auth/login HTTP/1.1" 200 OK
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]

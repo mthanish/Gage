@@ -24,6 +24,9 @@ REFUSALS = [
     "Illa antha heltini, sir, ee document nalli prati irrigation application ge kodbeku aaplogal bagge maahiti "
     "illa -- idu total seasonal water requirement (1,500-2,500 mm) bagge matra ide. Nimma question general "
     "agirodrinda suma full field guide nalli keli.",
+    # v10, "Yavudadru disease ide na?", 19 October: missed before "maahiti ... idilla" was a pattern
+    "Illa idre heli -- sigida maahiti nalli yenu idilla. Tappu information kododu risk. correct source nodi "
+    "athva scientist ge kelidre.",
     "The context does not contain the answer to this question.",
     "I don't have enough information to answer that.",
     "Gage's sources do not cover this.",

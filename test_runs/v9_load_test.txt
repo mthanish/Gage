@@ -1,0 +1,4 @@
+A: start
+B: config made
+W1014 22:33:22.159000 16944 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]

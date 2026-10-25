@@ -104,7 +104,7 @@ def test_which_questions_get_the_sensor_chunk():
     own_field = ["Is my soil too dry right now?", "Why are the leaves of my cane turning yellow?",
                  "Should I irrigate?", "Naanu irrigation madbeka?", "Soil moisture sari ideya?",
                  "Gadde onagide na?", "Iga neeru haakbeka?", "Will it rain today?", "ಮಣ್ಣಿನ ತೇವಾಂಶ ಸರಿ ಇದೆಯಾ?",
-                 "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?"]
+                 "ನನ್ನ ಬೆಳೆ ಹೇಗಿದೆ?", "temperature yeshtu ide?", "Humidity eshtu ide?", "ತಾಪಮಾನ ಎಷ್ಟು ಇದೆ?"]
     general = ["Sir every time watering how much depth I give, any standard number?",       # Q7
                "Prathi irrigation ge eshtu cm neeru hakbeku.", "ಪ್ರತಿ irrigation ಗೆ ಎಷ್ಟು cm water ಹಾಕ್ಬೇಕು?",
                "What is the FRP for sugarcane this season and how soon must the mill pay?",
