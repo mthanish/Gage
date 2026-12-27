@@ -21,7 +21,7 @@ legitimately holds the same whole-percent value for hours.
 """
 from datetime import timedelta
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from backend.models import SensorReading
@@ -81,20 +81,21 @@ def check(readings: list, hours: dict | None = None) -> list[dict]:
 
 def status(db: Session, farm_id: int) -> dict:
     """API view: per node and channel, whether the latest readings are stuck."""
+    known_time = or_(SensorReading.timestamp_quality.is_(None), SensorReading.timestamp_quality != "unknown")
     node_ids = list(db.execute(
-        select(SensorReading.node_id).where(SensorReading.farm_id == farm_id).distinct()
+        select(SensorReading.node_id).where(SensorReading.farm_id == farm_id, known_time).distinct()
     ).scalars())
     lookback = timedelta(hours=max(STUCK_HOURS.values()) + 1)
     nodes, stuck = [], []
     for node_id in sorted(node_ids):
         latest_at = db.execute(
             select(SensorReading.timestamp).where(SensorReading.farm_id == farm_id,
-                                                  SensorReading.node_id == node_id)
+                                                  SensorReading.node_id == node_id, known_time)
             .order_by(SensorReading.timestamp.desc()).limit(1)
         ).scalar_one()
         recent = list(db.execute(
             select(SensorReading).where(SensorReading.farm_id == farm_id, SensorReading.node_id == node_id,
-                                        SensorReading.timestamp >= latest_at - lookback)
+                                        SensorReading.timestamp >= latest_at - lookback, known_time)
             .order_by(SensorReading.timestamp, SensorReading.id)
         ).scalars())
         channels = check(recent)

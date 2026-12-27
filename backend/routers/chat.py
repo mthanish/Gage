@@ -42,9 +42,9 @@ def chat(
         raise HTTPException(503, f"The assistant could not answer right now: {exc}") from exc
     return ChatResponse(question=req.question, answer=result.answer, language=result.language,
                         fact_check_note=result.fact_check_note or None,
-                        unsupported_claims=result.unsupported, fact_check=result.fact_check,
+                        unsupported_claims=[] if result.withheld else result.unsupported, fact_check=result.fact_check,
                         provider=result.provider, answer_seconds=result.answer_seconds,
-                        fact_check_seconds=result.fact_check_seconds, raw_answer=result.raw_answer,
+                        fact_check_seconds=result.fact_check_seconds, raw_answer=None if result.withheld else result.raw_answer,
                         sources=[{"source": d.source, "section": d.title, "score": d.score,
                                   "via": d.via} for d in result.docs],
-                        retry=result.retry)
+                        retry=None if result.withheld else result.retry)

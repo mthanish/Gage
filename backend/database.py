@@ -67,3 +67,7 @@ def init_db() -> None:
 
     Base.metadata.create_all(bind=engine)
     _sync_missing_columns()
+    # Existing databases also need the unique index after the column exists.
+    for index in models.SensorReading.__table__.indexes:
+        if index.name == "uq_sensor_node_reading_id":
+            index.create(bind=engine, checkfirst=True)

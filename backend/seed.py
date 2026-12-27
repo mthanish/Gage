@@ -39,7 +39,7 @@ def seed_demo(db: Session) -> None:
     ))
     db.add(NodeHealth(
         node_id=DEMO_NODE_ID, status="online", last_seen=_now(),
-        battery=100.0, wifi_strength=-55, firmware_version="1.0.0",
+        battery=None, wifi_strength=-55, firmware_version="1.0.0",
     ))
     db.commit()
     logger.info("seeded demo farmer/farm/node (phone=%s, node_key=%s)",

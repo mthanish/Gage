@@ -67,9 +67,9 @@ const fmt = (v, u = "") => (v === null || v === undefined ? "—" : `${(+v).toFi
 function soilLabel(v) {
   if (v === null || v === undefined) return "—";
   if (v < 15) return "Very dry";
-  if (v < 30) return "Dry";
+  if (v < 20) return "Dry";
   if (v < 60) return "Moist";
-  if (v < 80) return "Wet";
+  if (v <= 80) return "Wet";
   return "Saturated";
 }
 // Photos require auth, and <img src> cannot send an Authorization header, so images
@@ -136,7 +136,7 @@ const invalidate = () => cache.clear();
 const jpost = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 // ---------- health helpers (client-side, mirrors backend thresholds) ----------
-const TH = { soilMin: 20, humMax: 85, tempMax: 40 };
+const TH = { soilMin: 20, soilMax: 80, humMax: 85, tempMax: 40 };
 // FlyBrain, in plain words: is the field's pattern normal, are alerts on, when it last checked.
 // The technical details (graph, mapping, scores, thresholds) stay in GET /farm/{id}/anomaly.
 function flyBrainCard(fb) {
@@ -181,8 +181,13 @@ function stuckSensorCard(st) {
 }
 
 function clientHealth(o, alerts = []) {
+  if ([o.temperature, o.humidity, o.soil_moisture].some(v => v == null) ||
+      o.sensor_timestamp_quality === "unknown" ||
+      (o.soil_moisture === 0 && o.sensor_timestamp_quality !== "device")) {
+    return { score: null, label: "Unknown", cls: "watch" };
+  }
   let s = 100;
-  if (o.soil_moisture != null && o.soil_moisture < TH.soilMin) s -= 20;
+  if (o.soil_moisture != null && (o.soil_moisture < TH.soilMin || o.soil_moisture > TH.soilMax)) s -= 20;
   if (o.humidity != null && o.humidity > TH.humMax) s -= 15;
   if (o.temperature != null && o.temperature > TH.tempMax) s -= 15;
   s -= Math.min(alerts.length * 5, 25);
@@ -193,7 +198,7 @@ function clientHealth(o, alerts = []) {
 }
 // Five segments beat five stars: stars imply a rating, segments imply a measurement.
 function meter(score, cls) {
-  const n = Math.max(1, Math.round(score / 20));
+  const n = score == null ? 0 : Math.max(1, Math.round(score / 20));
   return `<div class="meter ${cls}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>`;
 }
 
@@ -278,7 +283,7 @@ function gaugeArc() {
   return { d, len: ((a0 - a1) / 360) * 2 * Math.PI * r };
 }
 function gauge(score, cls) {
-  const pct = Math.max(0, Math.min(100, score)) / 100;
+  const pct = score == null ? 0 : Math.max(0, Math.min(100, score)) / 100;
   const { d, len } = gaugeArc();
   const col = cls === "good" ? "var(--g-500)" : cls === "watch" ? "var(--warn)" : "var(--danger)";
   return `<div class="gauge"><svg viewBox="0 0 116 80">
@@ -286,7 +291,7 @@ function gauge(score, cls) {
       <path class="val" d="${d}" fill="none" stroke="${col}" stroke-width="9"
         stroke-dasharray="${len.toFixed(1)}" stroke-dashoffset="${len.toFixed(1)}"
         data-off="${(len * (1 - pct)).toFixed(1)}"/>
-    </svg><div class="num"><b>${score}</b><span>health</span></div></div>`;
+    </svg><div class="num"><b>${score ?? "—"}</b><span>health</span></div></div>`;
 }
 VIEWS.home = async () => {
   if (!state.farmId) return `<div class="card" style="text-align:center;padding:32px 20px">
@@ -301,13 +306,22 @@ VIEWS.home = async () => {
   const fb = await cachedGet(`/farm/${state.farmId}/anomaly`).catch(() => null);
   const stuck = await cachedGet(`/farm/${state.farmId}/stuck-sensors`).catch(() => null);
   state.lastSummary = s; state.node = nodes[0] || state.node;
-  const nh = state.node?.health || {};
   const snap = s.sensor_snapshot || {}, o = s.latest_observation || {};
+  const sensorNode = nodes.find(n => n.id === snap.node_id) || state.node;
+  const nh = sensorNode?.health || {};
+  const sensorStatus = snap.status || "unavailable";
+  const statusText = {
+    fresh: "Recent sensor readings",
+    partial: "Some readings unavailable. Check the sensor connections.",
+    stale: "No recent readings. Current field conditions are unknown.",
+    unavailable: "No valid sensor readings available."
+  }[sensorStatus];
   const trend = {}; (s.trends || []).forEach((t) => (trend[t.metric] = t));
   const arrow = (m) => trend[m] ? `<span class="trend ${trend[m].direction}">${icon(trend[m].direction === "up" ? "arrowUp" : trend[m].direction === "down" ? "arrowDown" : "minus")}${Math.abs(trend[m].delta)}${trend[m].unit}</span>` : "";
-  const H = s.health, cls = H.status === "Healthy" ? "good" : H.status === "Watch" ? "watch" : "crit";
-  const emLabel = H.score >= 90 ? "Excellent" : H.score >= 80 ? "Very good" : H.score >= 60 ? "Fair" : "Needs care";
-  state.lastObsTime = o.timestamp || null;
+  const H = s.health, cls = H.status === "Healthy" ? "good" : ["Watch","Unknown"].includes(H.status) ? "watch" : "crit";
+  const score = H.status === "Unknown" ? null : H.score;
+  const emLabel = score == null ? "Unknown" : score >= 90 ? "Excellent" : score >= 80 ? "Very good" : score >= 60 ? "Fair" : "Needs care";
+  state.lastObsTime = snap.timestamp || null;
   const chk = (ok, label) => `<li class="${ok ? "" : "off"}"><span class="check ${ok ? "" : "no"}">${ok ? icon("check") : ""}</span>${label}</li>`;
 
   return `
@@ -318,11 +332,11 @@ VIEWS.home = async () => {
     </div>
 
     <div class="card hero" id="health-card">
-      ${gauge(H.score, cls)}
+      ${gauge(score, cls)}
       <div class="info">
         <div class="status ${cls}">${esc(emLabel)}</div>
         <div class="label-em">${esc(H.status)} · updated <span id="home-updated">${ago(state.lastObsTime)}</span></div>
-        ${meter(H.score, cls)}
+        ${meter(score, cls)}
       </div>
     </div>
 
@@ -336,11 +350,12 @@ VIEWS.home = async () => {
       </ul>
     </div>
 
-    <div class="section-title">Today's report</div>
+    <div class="section-title">Latest saved report</div>
     <div class="card ai-card"><div class="head">${icon("sparkle")}Gage · ${esc(state.farmName)}</div>
-      <p>${esc(s.ai_summary || "No field summary yet. Ask Gage about your field any time.")}</p></div>
+      <p>${esc(sensorStatus === "fresh" ? (s.ai_summary || "No field summary yet.") : "Current sensor data is incomplete or stale. A saved report is not a current assessment.")}</p></div>
 
     <div class="section-title">Conditions</div>
+    <p class="muted" id="sensor-data-state">${esc(statusText)}${snap.timestamp ? " · last sample " + esc(ago(snap.timestamp)) : ""}</p>
     <div class="grid">
       <div class="sensor m-temp"><div class="top"><span class="ic">${icon("thermometer")}</span>${arrow("temperature")}</div><span class="v">${fmt(snap.temperature)}<small>°C</small></span><span class="l">Temperature</span></div>
       <div class="sensor m-hum"><div class="top"><span class="ic">${icon("droplet")}</span>${arrow("humidity")}</div><span class="v">${fmt(snap.humidity)}<small>%</small></span><span class="l">Humidity</span></div>
@@ -353,7 +368,7 @@ VIEWS.home = async () => {
 
     ${flyBrainCard(fb)}
 
-    ${(s.active_alerts || []).length ? `<div class="section-title">Active alerts</div>${[...s.active_alerts].sort((a, b) => (b.severity === "critical") - (a.severity === "critical")).map((a) => `
+    ${(s.active_alerts || []).length ? `<div class="section-title">Active alerts</div>${sensorStatus !== "fresh" ? '<p class="muted">These are open alerts from prior measurements; current field health is unknown.</p>' : ""}${[...s.active_alerts].sort((a, b) => (b.severity === "critical") - (a.severity === "critical")).map((a) => `
       <div class="alert ${a.severity === "critical" ? "crit" : ""}"><span class="ic">${icon("warning")}</span>
       <div style="flex:1"><div class="sev">${esc(a.severity)}</div><div class="msg">${esc(a.message)}</div></div>
       <button class="btn ghost sm" onclick="resolveAlert(${a.id})">Resolve</button></div>`).join("")}` : ""}
@@ -390,9 +405,9 @@ VIEWS.timeline = async () => {
     const img = imgUrl(o.image_path), h = clientHealth(o);
     return `<div class="card tl tap" onclick="go('detail','${o.id}')">
       ${img ? lazyImg(img, "") : `<div class="thumb">${icon("leaf")}</div>`}
-      <div class="body"><div class="when">${new Date(o.timestamp).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${ago(o.timestamp)}</div>
+      <div class="body"><div class="when">${o.sensor_timestamp_quality === "unknown" ? "Capture time unknown · received " + esc(ago(o.timestamp)) : new Date(tsMs(o.timestamp)).toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · " + ago(o.timestamp)}</div>
         <div class="sum">${esc(o.ai_summary || "Observation")}</div>
-        <div class="mini"><span class="health-pill ${h.cls}">${h.label} ${h.score}</span><span>${icon("sprout")}${soilLabel(o.soil_moisture)}</span></div>
+        <div class="mini"><span class="health-pill ${h.cls}">${h.label}${h.score == null ? "" : " " + h.score}</span><span>${icon("sprout")}${soilLabel(o.soil_moisture)}</span></div>
       </div><span class="go">${icon("chevron")}</span></div>`;
   }).join("");
 };
@@ -400,10 +415,18 @@ VIEWS.timeline = async () => {
 // ---------- OBSERVATION DETAIL (stored data only — no /chat) ----------
 function buildAnalysis(o, alerts) {
   const recs = [], why = [];
+  const captured = tsMs(o.sensor_timestamp || o.timestamp);
+  const limit = (state.lastSummary?.sensor_snapshot?.fresh_seconds || 180) * 1000;
+  if (o.sensor_timestamp_quality === "unknown" || captured == null || Date.now() - captured > limit ||
+      [o.temperature, o.humidity, o.soil_moisture].some(v => v == null) ||
+      (o.soil_moisture === 0 && o.sensor_timestamp_quality !== "device")) {
+    return { recs: ["Check the latest valid sensor readings before taking action."],
+      why: ["This capture is historical, incomplete, or its measurement time is unknown."], conf: "Low" };
+  }
   if (o.soil_moisture != null && o.soil_moisture < TH.soilMin) {
     recs.push("Irrigate within the next 24 hours — soil moisture is low.");
     why.push(`soil moisture is ${o.soil_moisture}% (below ${TH.soilMin}%)`);
-  } else if (o.soil_moisture != null && o.soil_moisture > 60) {
+  } else if (o.soil_moisture != null && o.soil_moisture > TH.soilMax) {
     recs.push("Hold irrigation — the soil is already very wet.");
     why.push(`soil moisture is ${o.soil_moisture}% (high)`);
   }
@@ -433,7 +456,7 @@ VIEWS.detail = async (id) => {
     <button class="btn ghost sm" onclick="go('timeline')">${icon("chevron", "flip")} Back</button>
     <div class="card" style="padding:12px;margin-top:12px">
       ${img ? `<div class="scan-wrap" style="margin-bottom:9px">${lazyImg(img, "obs-image")}<span class="scan-tag">${icon("camera")}Photo</span></div>` : ""}
-      <div class="when muted" style="font-size:12.5px">${new Date(o.timestamp).toLocaleString()} · node ${esc(o.node_id)}</div>
+      <div class="when muted" style="font-size:12.5px">${o.sensor_timestamp_quality === "unknown" ? "Capture time unknown · received " + esc(new Date(tsMs(o.timestamp)).toLocaleString()) : new Date(tsMs(o.timestamp)).toLocaleString()} · node ${esc(o.node_id)}</div>
     </div>
 
     <div class="card hero">
@@ -449,7 +472,7 @@ VIEWS.detail = async (id) => {
       <div class="sensor"><div class="top"><span class="ic">${icon("pin")}</span></div><span class="v word">${o.gps_lat != null ? (+o.gps_lat).toFixed(3) + ", " + (+o.gps_long).toFixed(3) : "—"}</span><span class="l">Location</span></div>
     </div>
 
-    ${o.ai_summary ? `<div class="section-title">AI summary</div><div class="card ai-card"><div class="head">${icon("sparkle")}Gage</div><p>${esc(o.ai_summary)}</p></div>` : ""}
+    ${o.ai_summary ? `<div class="section-title">Saved AI summary (at capture)</div><div class="card ai-card"><div class="head">${icon("sparkle")}Gage</div><p>${esc(o.ai_summary)}</p></div>` : ""}
 
     <div class="section-title">Recommendations</div>
     <div class="card ai-card"><div class="doc-section rec" style="margin-top:0"><div class="lab">What to do</div>
@@ -537,9 +560,15 @@ function docInline(answer) {
 }
 
 // ---------- REPORTS ----------
+function reportValue(o, k) {
+  if (o.sensor_timestamp_quality === "unknown") return null;
+  if (k === "soil_moisture" && o[k] === 0 && o.sensor_timestamp_quality !== "device") return null;
+  return o[k];
+}
 function aggregate(obs, days) {
-  const cut = Date.now() - days * 86400000, r = obs.filter((o) => new Date(o.timestamp).getTime() >= cut);
-  const avg = (k) => { const v = r.map((o) => o[k]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const cut = Date.now() - days * 86400000, r = obs.filter(o =>
+    o.sensor_timestamp_quality !== "unknown" && tsMs(o.sensor_timestamp || o.timestamp) >= cut);
+  const avg = (k) => { const v = r.map((o) => reportValue(o, k)).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   return { count: r.length, temp: avg("temperature"), hum: avg("humidity"), soil: avg("soil_moisture") };
 }
 const repCard = (title, a) => `<div class="card"><div class="calc-title" style="margin-bottom:12px">${title}</div>
@@ -555,7 +584,7 @@ VIEWS.reports = async () => {
   let stats = null; try { stats = await cachedGet("/dataset/stats"); } catch {}
   const bars = stats ? Object.entries(stats.daily_rate || {}) : [];
   const max = Math.max(1, ...bars.map(([, n]) => n));
-  const soils = obs.slice(0, 12).reverse().map((o) => o.soil_moisture).filter((x) => x != null);
+  const soils = obs.map((o) => reportValue(o, "soil_moisture")).filter((x) => x != null).slice(0, 12).reverse();
   const smax = Math.max(1, ...soils);
   const pts = soils.map((v, i) => `${((i / (soils.length - 1)) * 296 + 2).toFixed(1)},${(84 - (v / smax) * 74).toFixed(1)}`);
   return `
@@ -735,6 +764,8 @@ function connectWS() {
         showAnalyzing();
         setTimeout(async () => { await go("home"); ["#health-card"].forEach((s) => $(s)?.classList.add("flash")); document.querySelectorAll(".sensor").forEach((el) => el.classList.add("flash")); }, 1100);
       } else toast("New observation captured");
+    } else if (m.event === "observation_history") {
+      invalidate(); // don't announce historical replay as a current capture
     } else if (["alert", "alert_resolved", "node_health"].includes(m.event) && state.view === "home") { invalidate(); go("home"); }
   };
   ws.onclose = () => { if (state.token) setTimeout(connectWS, 4000); };
@@ -743,7 +774,16 @@ function connectWS() {
 let clockTimer = null;
 function startClock() {
   if (clockTimer) clearInterval(clockTimer); // no duplicate ticker after re-login
-  clockTimer = setInterval(() => { const el = $("#home-updated"); if (el && state.lastObsTime) el.textContent = ago(state.lastObsTime); }, 10000);
+  clockTimer = setInterval(() => {
+    const el = $("#home-updated");
+    if (el && state.lastObsTime) el.textContent = ago(state.lastObsTime);
+    const snap = state.lastSummary?.sensor_snapshot;
+    if (state.view === "home" && state.token && el && snap && ["fresh","partial"].includes(snap.status) &&
+        tsMs(snap.timestamp) != null && Date.now() - tsMs(snap.timestamp) > snap.fresh_seconds * 1000) {
+      invalidate();
+      go("home"); // stale data cannot remain presented as live when the node goes quiet
+    }
+  }, 10000);
 }
 
 // ---------- pull to refresh ----------

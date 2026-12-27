@@ -15,7 +15,6 @@ from backend.schemas import (
     FarmSummaryOut,
     HealthOut,
     ObservationOut,
-    SensorSnapshot,
     TrendOut,
 )
 from backend.services import anomaly, farm_context, health_score, stuck_sensor
@@ -35,7 +34,8 @@ def farm_summary(
 ) -> FarmSummaryOut:
     farm = owned_farm(db, farmer, farm_id)
     ctx = farm_context.build(db, farm)
-    hs = health_score.compute(ctx)
+    snap = health_score.sensor_snapshot(ctx)
+    hs = health_score.compute(ctx, snap)
     latest = ctx.latest
     return FarmSummaryOut(
         farm_id=farm.id,
@@ -44,15 +44,11 @@ def farm_summary(
         location=ctx.location,
         health=_health_out(hs),
         last_observation_time=latest.timestamp if latest else None,
-        sensor_snapshot=SensorSnapshot(
-            temperature=latest.temperature if latest else None,
-            humidity=latest.humidity if latest else None,
-            soil_moisture=latest.soil_moisture if latest else None,
-        ),
+        sensor_snapshot=snap,
         trends=[TrendOut(
             metric=t.metric, current=t.current, previous=t.previous,
             delta=t.delta, direction=t.direction, unit=t.unit, days_ago=t.days_ago,
-        ) for t in ctx.trends],
+        ) for t in ctx.trends] if snap.status in ("fresh", "partial") else [],
         active_alerts=[AlertOut.model_validate(a) for a in ctx.active_alerts],
         # The newest stored summary, not necessarily the newest observation's:
         # summaries are written by a background task on a new alert or at most

@@ -75,25 +75,31 @@ invalidating device keys.
 | Sensor-pattern check | FlyBrain (flycns LIF simulation) on a synthetic test graph by default; see `GET /farm/{id}/anomaly` for the graph in use |
 | Frontend | plain HTML/CSS/JS + WebSocket (`frontend/`) |
 
-**Answer engine.** `LLM_PROVIDER` in `.env` sets the default (`groq`). Each chat
-request can choose its engine: `POST /chat` with `"provider": "groq"` or
-`"provider": "sarvam_finetuned"`, or the **Answer engine** dropdown in the Ask
-panel; every answer bubble says which engine wrote it. The fine-tuned Sarvam-1
-adapter (local GPU) is loaded once, on the first request that asks for it, never
-at startup. If its model or GPU is missing, that request gets a clear HTTP 503;
-it is never answered by Groq instead. Both engines get the same retrieval, the
-same local number and name checks and the same fact-check note. (`mock` returns a fixed
-text and is for offline tests only.) How the two compare:
-[docs/FINAL_REPORT.md](docs/FINAL_REPORT.md). Gage does not analyse
-photos: images uploaded by a node are stored with the observation, nothing more.
+**Reliable telemetry.** The node samples even when the Wi-Fi connection is lost,
+buffers failed uploads locally, and retries with a stable reading ID. The server
+validates physical value ranges, stores capture and receipt times independently,
+deduplicates retry IDs, and does not treat stale or unknown-time backlog as live.
+The dashboard distinguishes unavailable readings from a dry field. The updated
+ESP32 sketch requires a LittleFS partition and should be bench-tested before a field
+deployment.
 
-How an answer is made (`backend/ai/orchestrator.py`): build the farm context →
-retrieve the top 4 knowledge chunks (the question as written; if that scores
-below 0.87, also a Sarvam translation and a Groq rewrite) → structured prompt
-(knowledge or farm question, number rules, four sections) → Groq answer →
-local checks + Groq fact check. The farmer sees the model's answer only; if
-anything was flagged, one soft line under it (`fact_check_note`, with a ⚠ icon).
-The caveat naming what was flagged (`qa_review`) goes to the answer-trace log only.
+**Answer engine.** `LLM_PROVIDER` in `.env` sets the default (`groq`). For general
+agronomy questions, choose Groq or the local fine-tuned Sarvam-1 adapter via
+`POST /chat` or the **Answer engine** dropdown. The adapter loads on its first
+use; unavailable models return HTTP 503 rather than silently switching engines.
+
+Questions about a farmer's current field are first handled by deterministic rules
+using recent sensor captures, configured thresholds and the status of each node.
+Gage abstains when measurements are stale, unavailable, invalid, or disagree.
+It stores photos but does not analyse them, so it cannot diagnose disease from
+photos or readings alone.
+
+General agronomy answers use retrieved reference documents and the selected model.
+Unsupported claims or unavailable verification result in a safe fallback instead
+of exposing unverified advice to the farmer. See
+[grounded field advice](docs/GROUNDED_FIELD_ADVICE.md) for supported question types,
+validation and limitations. Historical model evaluations are in
+[docs/FINAL_REPORT.md](docs/FINAL_REPORT.md).
 
 ---
 
@@ -131,7 +137,8 @@ curl -X POST http://localhost:8000/chat \
 ```
 
 The response has the answer, `sources` (retrieved documents and scores),
-`fact_check` (`checked`, `skipped` or `unavailable`) and `unsupported_claims`.
+`fact_check` (including `deterministic` for rule-based answers) and
+`unsupported_claims`. Unsupported generation is withheld from the farmer.
 
 ---
 

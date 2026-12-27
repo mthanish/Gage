@@ -2,7 +2,9 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from backend.telemetry_time import valid_capture_time
 
 _orm = ConfigDict(from_attributes=True)
 
@@ -84,16 +86,44 @@ class NodeOut(BaseModel):
 
 # --- node telemetry inputs (device -> backend) ---
 class SensorIn(BaseModel):
-    temperature: float | None = None
-    humidity: float | None = None
-    soil_moisture: float | None = None
-    battery: float | None = None
+    temperature: float | None = Field(default=None, ge=-40, le=80, allow_inf_nan=False)
+    humidity: float | None = Field(default=None, ge=0, le=100, allow_inf_nan=False)
+    soil_moisture: float | None = Field(default=None, ge=0, le=100, allow_inf_nan=False)
+    battery: float | None = Field(default=None, ge=0, le=100, allow_inf_nan=False)
     timestamp: datetime | None = None
+    reading_id: str | None = Field(default=None, min_length=1, max_length=64,
+                                  pattern=r"^[A-Za-z0-9._-]+$")
+    timestamp_quality: Literal["device", "received", "unknown"] | None = None
+
+    @field_validator("temperature", "humidity", "soil_moisture", "battery", mode="before")
+    @classmethod
+    def reject_boolean_measurements(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("sensor measurements must be numeric or null, not boolean")
+        return value
+
+    @field_validator("timestamp")
+    @classmethod
+    def normalize_timestamp(cls, value: datetime | None) -> datetime | None:
+        return valid_capture_time(value) if value is not None else None
+
+    @model_validator(mode="after")
+    def validate_capture(self) -> "SensorIn":
+        if self.timestamp_quality is None:
+            self.timestamp_quality = ("device" if self.timestamp is not None else
+                                      "unknown" if self.reading_id else "received")
+        if self.timestamp_quality == "device" and self.timestamp is None:
+            raise ValueError("device timestamp quality requires a timestamp")
+        if self.timestamp_quality != "device" and self.timestamp is not None:
+            raise ValueError("a capture timestamp requires device timestamp quality")
+        if self.timestamp_quality == "received" and self.reading_id is not None:
+            raise ValueError("identified samples need device or unknown timestamp quality")
+        return self
 
 
 class HeartbeatIn(BaseModel):
     source: str = "esp32"  # esp32 | phone
-    battery: float | None = None
+    battery: float | None = Field(default=None, ge=0, le=100, allow_inf_nan=False)
     wifi_strength: int | None = None
     firmware_version: str | None = None
     gps_available: bool | None = None
@@ -112,6 +142,9 @@ class SensorReadingOut(BaseModel):
     battery: float | None
     timestamp: datetime
     observation_id: str | None
+    reading_id: str | None = None
+    received_at: datetime | None = None
+    timestamp_quality: str | None = None
 
 
 class AlertOut(BaseModel):
@@ -143,6 +176,8 @@ class ObservationOut(BaseModel):
     humidity: float | None
     soil_moisture: float | None
     ai_summary: str | None
+    sensor_timestamp: datetime | None = None
+    sensor_timestamp_quality: str | None = None
 
 
 # --- chat ---
@@ -216,6 +251,11 @@ class SensorSnapshot(BaseModel):
     temperature: float | None
     humidity: float | None
     soil_moisture: float | None
+    timestamp: datetime | None = None
+    timestamp_quality: str | None = None
+    status: Literal["fresh", "partial", "stale", "unavailable"] = "unavailable"
+    node_id: str | None = None
+    fresh_seconds: int = 180
 
 
 class FarmSummaryOut(BaseModel):

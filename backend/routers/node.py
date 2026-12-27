@@ -8,10 +8,13 @@ observation (see services.observation_service). Never anonymous: get_node
 requires a valid API key.
 """
 import logging
+import time
 from datetime import datetime
 
-from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
+from fastapi.responses import PlainTextResponse
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
@@ -33,6 +36,7 @@ from backend.schemas import (
     SensorReadingOut,
 )
 from backend.services import alerts, anomaly, observation_service
+from backend.telemetry_time import valid_capture_time
 
 logger = logging.getLogger("gage.node")
 router = APIRouter(prefix="/node", tags=["node"])
@@ -42,11 +46,20 @@ def _obs_json(obs: Observation) -> dict:
     return ObservationOut.model_validate(obs).model_dump(mode="json")
 
 
-def _seen(db: Session, node) -> list[Alert]:
-    """Any contact from the device proves it is online (see alerts.mark_seen)."""
-    _health, back_online = alerts.mark_seen(db, node.id)
-    db.commit()
-    return back_online
+def _seen(db: Session, node, live_sample: SensorIn | None = None) -> list[Alert]:
+    """Any contact proves the node is reachable, not that sensors are current."""
+    def update() -> list[Alert]:
+        health, back_online = alerts.mark_seen(db, node.id)
+        if live_sample is not None and "battery" in live_sample.model_fields_set:
+            health.battery = live_sample.battery
+        db.commit()
+        return back_online
+    try:
+        return update()
+    except IntegrityError:
+        # Two first contacts can race to create the one-to-one health row.
+        db.rollback()
+        return update()
 
 
 async def _announce_resolved(closed: list[Alert], owner: int) -> None:
@@ -65,6 +78,11 @@ async def upload_image(
     node=Depends(get_node),
     db: Session = Depends(get_db),
 ) -> Observation:
+    if timestamp is not None:
+        try:
+            timestamp = valid_capture_time(timestamp)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
     raw = await image.read()
     obs = observation_service.ingest_image(
         db, node, raw, image.filename, gps_lat, gps_long, timestamp
@@ -82,19 +100,22 @@ async def upload_sensors(
     node=Depends(get_node),
     db: Session = Depends(get_db),
 ) -> Observation:
-    obs, reading, raised = observation_service.ingest_sensors(
-        db, node, req.temperature, req.humidity, req.soil_moisture,
-        req.battery, req.timestamp,
-    )
-    back_online = _seen(db, node)
-    # FlyBrain pattern check: queued on its own thread, rate-limited per farm.
-    anomaly.schedule(node.farm_id, reading.id)
-    if observation_service.summary_due(db, obs, raised):
+    try:
+        result = observation_service.ingest_sensor_sample(db, node, req)
+    except observation_service.ReadingConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    obs, reading, raised = result.observation, result.reading, result.raised
+    back_online = _seen(db, node, req if result.is_live else None)
+    owner = node.farm.farmer_id
+    if result.is_live:
+        anomaly.schedule(node.farm_id, reading.id)
+    if result.is_live and observation_service.summary_due(db, obs, raised):
         # Runs after the response is sent, in a worker thread: the device never
         # waits on the model.
         background.add_task(observation_service.generate_summary, obs.id)
-    owner = node.farm.farmer_id
-    await broadcaster.broadcast("observation", _obs_json(obs), owner)
+    if result.is_new:
+        event = "observation" if result.is_live else "observation_history"
+        await broadcaster.broadcast(event, _obs_json(obs), owner)
     for a in raised:
         await broadcaster.broadcast(
             "alert", AlertOut.model_validate(a).model_dump(mode="json"), owner
@@ -114,7 +135,7 @@ async def heartbeat(
     for field in ("battery", "wifi_strength", "firmware_version",
                   "gps_available", "camera_available", "storage_available"):
         val = getattr(req, field)
-        if val is not None:
+        if val is not None or (field == "battery" and field in req.model_fields_set):
             setattr(health, field, val)
     db.add(health)
     db.add(NodeHeartbeat(
@@ -138,6 +159,12 @@ async def heartbeat(
         )
     await _announce_resolved(back_online, owner)
     return health
+
+
+@router.get("/time", response_class=PlainTextResponse)
+def node_time(node=Depends(get_node)) -> str:
+    """Authenticated server UTC for LAN deployments without NTP."""
+    return str(int(time.time()))
 
 
 @router.get("/status")

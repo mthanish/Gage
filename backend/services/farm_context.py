@@ -9,8 +9,8 @@ conversation (memory), and computed sensor trends (latest vs previous observatio
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session, aliased
 
 from backend.models import (
     Alert,
@@ -20,6 +20,7 @@ from backend.models import (
     Farmer,
     Observation,
     SensorReading,
+    NodeHealth,
 )
 
 RECENT_OBSERVATIONS = 10
@@ -57,6 +58,8 @@ class FarmContext:
     conversation: list[Conversation]          # oldest first (chat memory)
     trends: list[Trend] = field(default_factory=list)
     latest_anomaly: AnomalyScore | None = None   # FlyBrain score of a recent reading
+    node_readings: list[SensorReading] = field(default_factory=list)
+    node_health: dict[str, NodeHealth | None] = field(default_factory=dict)
 
     @property
     def crop_type(self) -> str:
@@ -69,10 +72,11 @@ class FarmContext:
 
 
 def _gap_days(a: datetime, b: datetime) -> int:
+    from datetime import timezone
     if a.tzinfo is not None:
-        a = a.replace(tzinfo=None)
+        a = a.astimezone(timezone.utc).replace(tzinfo=None)
     if b.tzinfo is not None:
-        b = b.replace(tzinfo=None)
+        b = b.astimezone(timezone.utc).replace(tzinfo=None)
     return max(0, (a - b).days)
 
 
@@ -93,20 +97,32 @@ def _trends(recent: list[Observation]) -> list[Trend]:
     return out
 
 
+def _known_capture(model, column_name: str) -> tuple:
+    """Legacy server-timed rows are usable; explicit unknown-clock are not."""
+    quality = getattr(model, column_name, None)
+    return () if quality is None else (or_(quality.is_(None), quality != "unknown"),)
+
+
 def build(db: Session, farm: Farm) -> FarmContext:
     recent = list(db.execute(
         select(Observation)
-        .where(Observation.farm_id == farm.id)
+        .where(Observation.farm_id == farm.id, *_known_capture(Observation, "sensor_timestamp_quality"))
         .order_by(Observation.timestamp.desc())
         .limit(RECENT_OBSERVATIONS)
     ).scalars())
 
-    latest_reading = db.execute(
-        select(SensorReading)
-        .where(SensorReading.farm_id == farm.id)
-        .order_by(SensorReading.timestamp.desc())
-        .limit(1)
-    ).scalar_one_or_none()
+    # Latest known-time capture per node; do not collapse separate plots or
+    # mistake unknown-clock historical backlog for current evidence.
+    other = aliased(SensorReading)
+    newest_id = (select(other.id).where(
+        other.farm_id == farm.id, other.node_id == SensorReading.node_id,
+        *_known_capture(other, "timestamp_quality"),
+    ).order_by(other.timestamp.desc(), other.id.desc()).limit(1).correlate(SensorReading).scalar_subquery())
+    node_readings = list(db.execute(select(SensorReading).where(
+        SensorReading.farm_id == farm.id, SensorReading.id == newest_id,
+    ).order_by(SensorReading.timestamp.desc(), SensorReading.id.desc())).scalars())
+    latest_reading = node_readings[0] if node_readings else None
+    node_health = {node.id: node.health for node in farm.nodes}
 
     active_alerts = list(db.execute(
         select(Alert)
@@ -137,4 +153,6 @@ def build(db: Session, farm: Farm) -> FarmContext:
         conversation=conversation,
         trends=_trends(recent),
         latest_anomaly=latest_anomaly,
+        node_readings=node_readings,
+        node_health=node_health,
     )

@@ -1,6 +1,8 @@
 """DatasetRepository — all dataset queries live here (filtering, stats, lookups).
 The service and exporter go through this; routers never query directly.
 """
+from __future__ import annotations
+
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timedelta

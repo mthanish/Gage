@@ -28,7 +28,8 @@ except ImportError:  # optional: falls back to certifi
 
 from fastapi import Depends, FastAPI, HTTPException, WebSocket, WebSocketDisconnect  # noqa: E402
 from fastapi.concurrency import run_in_threadpool  # noqa: E402
-from fastapi.responses import FileResponse  # noqa: E402
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from sqlalchemy import select  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
@@ -61,6 +62,13 @@ from backend.services import alerts  # noqa: E402
 
 
 app = FastAPI(title="Gage", description="AI agricultural field assistant")
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_request, exc: RequestValidationError) -> JSONResponse:
+    # NaN/Infinity in an invalid input cannot itself be encoded by JSONResponse.
+    detail = [{k: error[k] for k in ("type", "loc", "msg")} for error in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": detail})
 
 app.include_router(auth.router)
 app.include_router(alerts_router.router)

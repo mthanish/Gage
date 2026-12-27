@@ -431,3 +431,15 @@ def build(ctx: FarmContext, docs: list[KnowledgeDoc], question: str) -> str:
         f"{_conversation_block(ctx)}\n\n"
         f"# USER QUESTION\n{question}"
     )
+
+
+def build_knowledge(docs: list[KnowledgeDoc], question: str) -> str:
+    """General agronomy prompt with no live field data or previous generated answers."""
+    return (f"{_PERSONA}\n\n{_RESPONSE_CONTRACT}\n\n"
+            "GENERAL REFERENCE QUESTION. No live farm readings or visual assessment are available "
+            "in this prompt. Answer from the reference text only; do not guess the farmer's "
+            "current soil, sensor values, crop health, disease or irrigation need. "
+            "User-provided symptoms are not a confirmed diagnosis.\n\n"
+            f"{_QUESTION_TYPE_RULES['knowledge']}\n\n"
+            f"# AGRICULTURAL KNOWLEDGE\n{_knowledge_block(docs)}\n\n"
+            f"# USER QUESTION\n{question}")

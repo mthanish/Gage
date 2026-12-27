@@ -10,11 +10,9 @@ Local checks, always run (no network; ai/number_check.py and below):
 Groq check, when the token budget allows: one call that lists each factual
 claim and marks it supported, unsupported or contradicted (strict JSON).
 
-All findings are merged into one short caveat naming them: `review`, for the
-server log (answer trace) only. The farmer never sees that QA text: they get the
-model's answer unchanged, plus `note`, one soft line, when anything was flagged.
-The checks never block the answer: if the Groq call is skipped, fails or times
-out, `review` records that only the local checks ran.
+All findings are merged into internal `review` diagnostics. The orchestrator
+uses them to withhold flagged or unverified generation, including when external
+checking could not run. The checker itself never certifies the answer.
 """
 import logging
 import re
@@ -134,9 +132,10 @@ def _grounding(answer: str, context: str) -> list[dict]:
         raise groq_client.GroqUnavailable("JSON has no 'claims' list")
     out = []
     for c in claims:
-        if isinstance(c, dict) and c.get("status") in ("supported", "unsupported", "contradicted"):
-            out.append({"claim": str(c.get("claim", "")).strip(), "status": c["status"],
-                        "reason": str(c.get("reason", "")).strip()})
+        if not isinstance(c, dict) or c.get("status") not in ("supported", "unsupported", "contradicted") or not str(c.get("claim", "")).strip():
+            raise groq_client.GroqUnavailable("Malformed grounding verdict")
+        out.append({"claim": str(c["claim"]).strip(), "status": c["status"],
+                    "reason": str(c.get("reason", "")).strip()})
     return out
 
 
@@ -172,7 +171,7 @@ def check(answer: str, context: str, language: str = "en", *, sources: str | Non
     local_numbers = {d for kind, item in local if kind == "number"
                      for d in re.findall(r"\d+", number_check._normalise_text(item))}
 
-    # 2. grounding call; never blocks the answer
+    # 2. grounding call; return status for the orchestrator enforcement gate
     t0 = time.perf_counter()
     from backend.ai.groq_client import GroqSkipped
 

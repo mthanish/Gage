@@ -350,15 +350,16 @@ def test_health_score() -> None:
     db = _memory_session()
     farm, node = _farm_with_node(db)
 
+    now = datetime.utcnow()
     # Healthy snapshot -> high score.
-    db.add(_obs(farm.id, node.id, "h1", datetime(2026, 7, 25, 8, 0),
+    db.add(_obs(farm.id, node.id, "h1", now - timedelta(seconds=30),
                temperature=28.0, humidity=60.0, soil_moisture=45.0))
     db.commit()
     good = health_score.compute(farm_context.build(db, farm))
     assert good.score >= 80 and good.status == "Healthy"
 
     # Stressed snapshot: dry soil + high humidity + heat + alert -> low score.
-    db.add(_obs(farm.id, node.id, "h2", datetime(2026, 7, 25, 9, 0),
+    db.add(_obs(farm.id, node.id, "h2", now,
                temperature=42.0, humidity=90.0, soil_moisture=12.0))
     db.add(Alert(farm_id=farm.id, node_id=node.id, type="soil_low",
                  severity="warning", message="Low soil moisture", value=12.0))

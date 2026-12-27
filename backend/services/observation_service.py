@@ -20,18 +20,22 @@ the sensor request.
 import logging
 import threading
 import uuid
-from datetime import datetime
+from dataclasses import dataclass
+from datetime import datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.ai import claim_check, summarize_observation
 from backend.config import get_settings
 from backend.database import SessionLocal
 from backend.dataset.service import DatasetService
-from backend.models import Alert, Farm, Observation, SensorReading, _now
+from backend.models import Alert, Farm, Node, Observation, SensorReading
+from backend.schemas import SensorIn
 from backend.services import alerts
+from backend.telemetry_time import capture_age_seconds, is_fresh, utc_naive, utc_now
 
 logger = logging.getLogger("gage.observation_service")
 
@@ -42,6 +46,9 @@ def _build_dataset_entry(db: Session, obs: Observation) -> None:
     try:
         DatasetService.build_from_observation(db, obs)
     except Exception:
+        # Ingest itself has already committed; recover this session if the
+        # optional dataset side-effect failed.
+        db.rollback()
         logger.exception("dataset entry build failed for observation %s", obs.id)
 
 _IMAGE_DIR = Path(get_settings().image_dir)
@@ -49,31 +56,32 @@ _IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _age_seconds(dt: datetime | None) -> float | None:
-    if dt is None:
-        return None
-    if dt.tzinfo is not None:
-        dt = dt.replace(tzinfo=None)
-    return (datetime.utcnow() - dt).total_seconds()
+    return capture_age_seconds(dt) if dt is not None else None
 
 
-def _mergeable(db: Session, node_id: str, adding: str) -> Observation | None:
-    """Most recent observation for this node that still needs `adding`
-    ('image' | 'sensors') and is within the merge window, else None."""
-    latest = db.execute(
-        select(Observation)
-        .where(Observation.node_id == node_id)
-        .order_by(Observation.timestamp.desc())
-        .limit(1)
-    ).scalar_one_or_none()
-    if latest is None:
-        return None
-    age = _age_seconds(latest.timestamp)
-    if age is None or age > get_settings().merge_window_seconds:
-        return None
-    if adding == "image" and latest.image_path is None:
-        return latest
-    if adding == "sensors" and latest.temperature is None:
-        return latest
+def _mergeable(db: Session, node_id: str, adding: str, captured_at: datetime) -> Observation | None:
+    """Match by capture time, not arrival time; never merge unknown-time samples."""
+    window = timedelta(seconds=get_settings().merge_window_seconds)
+    candidates = list(db.execute(select(Observation).where(
+        Observation.node_id == node_id,
+        Observation.timestamp >= captured_at - window,
+        Observation.timestamp <= captured_at + window,
+        or_(Observation.sensor_timestamp_quality.is_(None),
+            Observation.sensor_timestamp_quality != "unknown"),
+    )).scalars())
+    for obs in sorted(candidates, key=lambda o: (
+        abs((utc_naive(o.timestamp) - captured_at).total_seconds()), o.id
+    )):
+        if adding == "image" and obs.image_path is None:
+            return obs
+        if adding == "sensors" and obs.sensor_timestamp_quality is None and all(
+            v is None for v in (obs.temperature, obs.humidity, obs.soil_moisture)
+        ):
+            linked = db.execute(select(SensorReading.id).where(
+                SensorReading.observation_id == obs.id
+            ).limit(1)).scalar_one_or_none()
+            if linked is None:
+                return obs
     return None
 
 
@@ -92,6 +100,8 @@ def _obs_context(obs: Observation, farm: Farm | None, open_alerts: list[str]) ->
 
 def summary_due(db: Session, obs: Observation, raised: list[Alert]) -> bool:
     """Whether this sensor observation should get an AI summary (see module doc)."""
+    if obs.sensor_timestamp_quality == "unknown":
+        return False
     if all(v is None for v in (obs.temperature, obs.humidity, obs.soil_moisture)):
         return False
     if obs.ai_summary:
@@ -161,11 +171,12 @@ def ingest_image(
     gps_long: float | None,
     timestamp: datetime | None,
 ) -> Observation:
-    obs = _mergeable(db, node.id, "image")
+    captured_at = utc_naive(timestamp) if timestamp is not None else utc_now()
+    obs = _mergeable(db, node.id, "image", captured_at)
     if obs is None:
         obs = Observation(
             id=uuid.uuid4().hex, farm_id=node.farm_id, node_id=node.id,
-            timestamp=timestamp or _now(),
+            timestamp=captured_at,
         )
         db.add(obs)
         db.flush()
@@ -186,42 +197,107 @@ def ingest_image(
     return obs
 
 
-def ingest_sensors(
-    db: Session,
-    node,
-    temperature: float | None,
-    humidity: float | None,
-    soil_moisture: float | None,
-    battery: float | None,
-    timestamp: datetime | None,
-) -> tuple[Observation, SensorReading, list[Alert]]:
+class ReadingConflict(ValueError):
+    """The same device-generated ID was reused for different content."""
+
+
+@dataclass(frozen=True)
+class SensorIngestResult:
+    observation: Observation
+    reading: SensorReading
+    raised: list[Alert]
+    is_new: bool
+    is_live: bool
+
+
+def _existing_reading(db: Session, node_id: str, reading_id: str | None) -> SensorReading | None:
+    if reading_id is None:
+        return None
+    return db.execute(select(SensorReading).where(
+        SensorReading.node_id == node_id, SensorReading.reading_id == reading_id
+    )).scalar_one_or_none()
+
+
+def _retry_result(db: Session, reading: SensorReading, req: SensorIn) -> SensorIngestResult:
+    if any(getattr(reading, field) != getattr(req, field)
+           for field in ("temperature", "humidity", "soil_moisture", "battery", "timestamp_quality")):
+        raise ReadingConflict("reading_id already exists with different sensor values")
+    if req.timestamp is not None and utc_naive(reading.timestamp) != req.timestamp:
+        raise ReadingConflict("reading_id already exists with a different capture timestamp")
+    obs = db.get(Observation, reading.observation_id)
+    if obs is None:
+        raise RuntimeError("existing reading has no observation")
+    return SensorIngestResult(obs, reading, [], is_new=False, is_live=False)
+
+
+def ingest_sensor_sample(db: Session, node: Node, req: SensorIn) -> SensorIngestResult:
+    """Persist a sample once; old clients can still omit the ID and timestamp."""
+    existing = _existing_reading(db, node.id, req.reading_id)
+    if existing is not None:
+        return _retry_result(db, existing, req)
+
+    received_at = utc_now()
+    captured_at = req.timestamp or received_at
+    quality = req.timestamp_quality
+    # PostgreSQL row lock; SQLite serializes writes at flush. The unique index
+    # independently prevents races on reading_id.
+    db.execute(select(Node.id).where(Node.id == node.id).with_for_update())
     reading = SensorReading(
         node_id=node.id, farm_id=node.farm_id,
-        temperature=temperature, humidity=humidity,
-        soil_moisture=soil_moisture, battery=battery,
-        timestamp=timestamp or _now(),
+        temperature=req.temperature, humidity=req.humidity,
+        soil_moisture=req.soil_moisture, battery=req.battery,
+        timestamp=captured_at, received_at=received_at, reading_id=req.reading_id,
+        timestamp_quality=quality,
     )
     db.add(reading)
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        existing = _existing_reading(db, node.id, req.reading_id)
+        if existing is None:
+            raise
+        return _retry_result(db, existing, req)
 
-    obs = _mergeable(db, node.id, "sensors")
+    newer = db.execute(select(SensorReading.id).where(
+        SensorReading.node_id == node.id, SensorReading.id != reading.id,
+        or_(SensorReading.timestamp_quality.is_(None), SensorReading.timestamp_quality != "unknown"),
+        SensorReading.timestamp > captured_at,
+    ).limit(1)).scalar_one_or_none()
+    live = quality != "unknown" and newer is None and is_fresh(
+        captured_at, get_settings().sensor_fresh_seconds, received_at
+    )
+    obs = None if quality == "unknown" else _mergeable(db, node.id, "sensors", captured_at)
     if obs is None:
-        obs = Observation(
-            id=uuid.uuid4().hex, farm_id=node.farm_id, node_id=node.id,
-            timestamp=timestamp or _now(),
-        )
+        obs = Observation(id=uuid.uuid4().hex, farm_id=node.farm_id,
+                          node_id=node.id, timestamp=captured_at)
         db.add(obs)
         db.flush()
-    obs.temperature = temperature
-    obs.humidity = humidity
-    obs.soil_moisture = soil_moisture
-    db.flush()
+    obs.temperature, obs.humidity, obs.soil_moisture = req.temperature, req.humidity, req.soil_moisture
+    obs.sensor_timestamp = captured_at if quality != "unknown" else None
+    obs.sensor_timestamp_quality = quality
     reading.observation_id = obs.id
-
-    raised = alerts.evaluate_reading(db, reading)
+    db.flush()
+    raised = alerts.evaluate_reading(db, reading) if live else []
     db.commit()
     db.refresh(obs)
     db.refresh(reading)
-    _build_dataset_entry(db, obs)
-    logger.info("sensors merged into observation %s (node=%s, %d alert(s))",
-                obs.id, node.id, len(raised))
-    return obs, reading, raised
+    # Historical labels must not accidentally incorporate today's active alerts.
+    if live:
+        _build_dataset_entry(db, obs)
+    logger.info("sensor sample stored: %s node=%s live=%s", obs.id, node.id, live)
+    return SensorIngestResult(obs, reading, raised, is_new=True, is_live=live)
+
+
+def ingest_sensors(db: Session, node: Node, temperature: float | None,
+                   humidity: float | None, soil_moisture: float | None,
+                   battery: float | None, timestamp: datetime | None,
+                   reading_id: str | None = None, timestamp_quality: str | None = None
+                   ) -> tuple[Observation, SensorReading, list[Alert]]:
+    """Compatibility helper for scripts that call the service directly."""
+    r = ingest_sensor_sample(db, node, SensorIn(
+        temperature=temperature, humidity=humidity, soil_moisture=soil_moisture,
+        battery=battery, timestamp=timestamp, reading_id=reading_id,
+        timestamp_quality=timestamp_quality,
+    ))
+    return r.observation, r.reading, r.raised

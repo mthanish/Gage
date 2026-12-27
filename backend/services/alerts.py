@@ -18,25 +18,23 @@ farmer resolves it by hand. `resolution` records which.
 import logging
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from backend.config import get_settings
 from backend.models import Alert, NodeHealth, SensorReading, _now
 
+from backend.telemetry_time import capture_age_seconds, is_fresh, utc_naive
+
 logger = logging.getLogger("gage.alerts")
 
 
 def _age_seconds(dt: datetime | None) -> float | None:
-    if dt is None:
-        return None
-    if dt.tzinfo is not None:  # stored values may be naive (sqlite) or aware
-        dt = dt.replace(tzinfo=None)
-    return (datetime.utcnow() - dt).total_seconds()
+    return capture_age_seconds(dt) if dt is not None else None
 
 
 def _naive(dt: datetime) -> datetime:
-    return dt.replace(tzinfo=None) if dt.tzinfo is not None else dt
+    return utc_naive(dt)
 
 
 def _open(db: Session, node_id: str | None, type_: str) -> list[Alert]:
@@ -106,8 +104,11 @@ def evaluate_reading(db: Session, reading: SensorReading) -> list[Alert]:
     open ones this reading shows are over. Returns the newly raised alerts.
     Caller commits."""
     s = get_settings()
+    soil = reading.soil_moisture
+    if soil == 0 and reading.timestamp_quality != "device":
+        soil = None  # old firmware's 0% could be a disconnected probe
     _resolve_recovered(db, reading.node_id, _recovered_types(
-        reading.humidity, reading.soil_moisture, reading.temperature, reading.battery))
+        reading.humidity, soil, reading.temperature, reading.battery))
 
     out: list[Alert] = []
 
@@ -118,14 +119,14 @@ def evaluate_reading(db: Session, reading: SensorReading) -> list[Alert]:
     if reading.humidity is not None and reading.humidity > s.humidity_max:
         add(_raise(db, reading.farm_id, reading.node_id, "humidity_high", "warning",
                    f"High humidity {reading.humidity:.0f}% (disease risk)", reading.humidity))
-    if reading.soil_moisture is not None and reading.soil_moisture < s.soil_moisture_min:
+    if soil is not None and soil < s.soil_moisture_min:
         add(_raise(db, reading.farm_id, reading.node_id, "soil_low", "warning",
-                   f"Low soil moisture {reading.soil_moisture:.0f}% (water stress)",
-                   reading.soil_moisture))
-    if reading.soil_moisture is not None and reading.soil_moisture > s.soil_moisture_max:
+                   f"Low soil moisture {soil:.0f}% (water stress)",
+                   soil))
+    if soil is not None and soil > s.soil_moisture_max:
         add(_raise(db, reading.farm_id, reading.node_id, "soil_high", "warning",
-                   f"High soil moisture {reading.soil_moisture:.0f}% (waterlogging risk)",
-                   reading.soil_moisture))
+                   f"High soil moisture {soil:.0f}% (waterlogging risk)",
+                   soil))
     if reading.temperature is not None and reading.temperature > s.temperature_max:
         add(_raise(db, reading.farm_id, reading.node_id, "temp_high", "warning",
                    f"High temperature {reading.temperature:.0f}C (heat stress)",
@@ -158,15 +159,21 @@ def reconcile_open_alerts(db: Session) -> list[Alert]:
     ).scalars()}
     for node_id in nodes:
         latest = db.execute(
-            select(SensorReading).where(SensorReading.node_id == node_id)
-            .order_by(SensorReading.timestamp.desc()).limit(1)
+            select(SensorReading).where(
+                SensorReading.node_id == node_id,
+                or_(SensorReading.timestamp_quality.is_(None), SensorReading.timestamp_quality != "unknown"),
+            ).order_by(SensorReading.timestamp.desc(), SensorReading.id.desc()).limit(1)
         ).scalar_one_or_none()
-        if latest is not None:
+        if latest is not None and is_fresh(latest.timestamp, get_settings().sensor_fresh_seconds):
+            soil = latest.soil_moisture
+            if soil == 0 and latest.timestamp_quality != "device":
+                soil = None
             closed += _resolve_recovered(db, node_id, _recovered_types(
-                latest.humidity, latest.soil_moisture, latest.temperature, latest.battery),
+                latest.humidity, soil, latest.temperature, latest.battery),
                 newer_than=latest.timestamp)
         health = db.get(NodeHealth, node_id)
-        if health is not None and health.battery is not None:
+        if (health is not None and health.battery is not None and health.last_seen is not None
+                and is_fresh(health.last_seen, get_settings().offline_seconds)):
             closed += _resolve_recovered(db, node_id, _recovered_types(
                 None, None, None, health.battery), newer_than=health.updated_at)
     return closed

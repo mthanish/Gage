@@ -50,7 +50,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 import numpy as np
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from backend.config import get_settings
@@ -351,6 +351,7 @@ def fit_farm(db: Session, farm_id: int) -> FarmBaseline | None:
             select(SensorReading).where(
                 SensorReading.farm_id == farm_id, SensorReading.temperature.is_not(None),
                 SensorReading.humidity.is_not(None), SensorReading.soil_moisture.is_not(None),
+                or_(SensorReading.timestamp_quality.is_(None), SensorReading.timestamp_quality != "unknown"),
             ).order_by(SensorReading.timestamp)
         ).scalars())
         return _fit_live(db, farm_id, history)
@@ -358,6 +359,7 @@ def fit_farm(db: Session, farm_id: int) -> FarmBaseline | None:
         select(SensorReading).where(
             SensorReading.farm_id == farm_id, SensorReading.temperature.is_not(None),
             SensorReading.humidity.is_not(None), SensorReading.soil_moisture.is_not(None),
+                or_(SensorReading.timestamp_quality.is_(None), SensorReading.timestamp_quality != "unknown"),
         ).order_by(SensorReading.timestamp)
     ).scalars())
     clean, counts = clean_rows(history)

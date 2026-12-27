@@ -11,7 +11,7 @@ Design notes:
 """
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database import Base
@@ -122,6 +122,7 @@ class SensorReading(Base):
     """Raw ESP32 sensor push. Linked to the Observation it was merged into (if any)."""
 
     __tablename__ = "sensor_readings"
+    __table_args__ = (Index("uq_sensor_node_reading_id", "node_id", "reading_id", unique=True),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     node_id: Mapped[str] = mapped_column(ForeignKey("nodes.id"), index=True)
@@ -134,6 +135,11 @@ class SensorReading(Base):
     observation_id: Mapped[str | None] = mapped_column(
         ForeignKey("observations.id"), nullable=True
     )
+    reading_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    received_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # device = capture UTC; received = legacy server-time fallback; unknown =
+    # device clock unavailable (timestamp is receipt placeholder; history only).
+    timestamp_quality: Mapped[str | None] = mapped_column(String(12), nullable=True)
 
 
 class Observation(Base):
@@ -149,6 +155,8 @@ class Observation(Base):
     temperature: Mapped[float | None] = mapped_column(Float, nullable=True)
     humidity: Mapped[float | None] = mapped_column(Float, nullable=True)
     soil_moisture: Mapped[float | None] = mapped_column(Float, nullable=True)
+    sensor_timestamp: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    sensor_timestamp_quality: Mapped[str | None] = mapped_column(String(12), nullable=True)
     ai_summary: Mapped[str | None] = mapped_column(Text, nullable=True)  # LLM, on merge
 
     farm: Mapped[Farm] = relationship(back_populates="observations")
